@@ -1,0 +1,35 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ubaas-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - ubaas_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - ubaas_network
+
+volumes:
+  ubaas_postgres_data:
+
+networks:
+  ubaas_network:
+    driver: bridge
