@@ -88,10 +88,24 @@ class VideoStorageManager:
 
     def delete_project_directory(self, project_id: int) -> bool:
 
-        project_dir = self.get_project_directory(project_id)
+        if isinstance(project_id, bool) or not isinstance(project_id, int):
+            raise VideoError("Invalid project ID.")
+
+        if project_id <= 0:
+            raise VideoError("Project ID must be positive.")
+
+        project_dir = (
+            self.video_root / str(project_id)
+        ).resolve()
+
+        if not project_dir.is_relative_to(self.video_root):
+            raise VideoError("Invalid project storage path.")
 
         if not project_dir.exists():
             return False
+
+        if not project_dir.is_dir():
+            raise VideoError("Project storage path is not a directory.")
 
         shutil.rmtree(project_dir)
 
