@@ -2326,3 +2326,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - The current installation uses the single `requirements.txt`; the historical mention of `requirements-yolo.txt` above reflects the previous milestone and is superseded. No new runtime dependency was added in this phase.
 - See [Detection database schema](docs/DETECTION_DATABASE_SCHEMA.md). Repository-based writes and cross-table bounding-box limits are the next step; raw observations are not approved ground truth.
 - Next: 6.3.2 — Detection Repository.
+
+### Phase 6.3.2 — Detection Repository (2026-12-20)
+
+- User-reported Windows regression at Phase 6.3.1: 305 passed in 29.12 s.
+- Added a caller-transaction-owned repository for detector run creation and atomic per-frame raw-result storage, including zero-detection frames.
+- Added model/run consistency, original-frame bounding-box validation, nominal-FPS timestamp checks, explicit PTS/provided timestamp preservation, duplicate rejection and terminal-run protection.
+- Added run-scoped, ordered, paginated frame and observation queries, confidence/class/time filters, and reconstruction of the original DetectionResult.
+- Added 52 PostgreSQL integration tests; the full review suite passed **357 tests**, including the existing real YOLO CPU inference tests.
+- Preserved the existing schema, Alembic head and single requirements.txt without new dependencies. This is the data access layer, not a video inference pipeline or approved annotation service.
+- See [Detection repository](docs/DETECTION_REPOSITORY.md).
+- Next: 6.3.3 — Detection Persistence Service.
