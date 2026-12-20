@@ -159,3 +159,12 @@ their writes, including the deliberate child CHECK failure.
 Next: **6.3.3 — Detection Persistence Service**: run lifecycle, provenance
 capture, explicit transaction boundaries and orchestration. Video inference
 pipeline and evaluation remain subsequent phases.
+
+## Phase 6.3.3 integration update
+
+The service layer now owns production-orchestration transactions, run lifecycle
+and bounded batches. The repository retains its caller-owned transaction and
+pending/running compatibility contract; new lock_run and get_run_statistics
+operations support serialized transitions and consistent progress summaries.
+See [Detection persistence service](DETECTION_PERSISTENCE_SERVICE.md). The
+Phase 6.3.2 Windows regression was confirmed by the user: 357 passed in 36.08 s.

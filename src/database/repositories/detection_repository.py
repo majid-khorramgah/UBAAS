@@ -4,7 +4,7 @@ import json
 import math
 import re
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
@@ -124,6 +124,44 @@ class DetectionRepository:
     def get_run(self, run_id: int) -> DetectionRun | None:
         return self.session.get(DetectionRun, _integer(run_id, "Run ID", 1))
 
+    def lock_run(self, run_id: int) -> DetectionRun:
+        """Lock and refresh a run for a caller-owned write transaction."""
+        run_id = _integer(run_id, "Run ID", 1)
+        run = self.session.scalar(
+            select(DetectionRun).where(DetectionRun.id == run_id)
+            .with_for_update().execution_options(populate_existing=True)
+        )
+        if run is None:
+            raise DetectionRunNotFoundError(f"Detection run {run_id} does not exist.")
+        return run
+
+    def get_run_statistics(self, run_id: int):
+        """One statement: run and counts from a consistent database snapshot."""
+        run_id = _integer(run_id, "Run ID", 1)
+        counts = (
+            select(DetectionRecord.frame_id, func.count(DetectionRecord.id).label("total"))
+            .join(DetectionRecord.frame)
+            .where(DetectionFrame.run_id == run_id)
+            .group_by(DetectionRecord.frame_id)
+            .subquery()
+        )
+        statement = (
+            select(
+                DetectionRun,
+                func.count(DetectionFrame.id),
+                func.coalesce(func.sum(counts.c.total), 0),
+                func.count(DetectionFrame.id).filter(counts.c.total.is_(None)),
+                func.coalesce(func.sum(DetectionFrame.processing_time_ms), 0),
+                func.max(DetectionFrame.frame_index),
+            )
+            .outerjoin(DetectionFrame, DetectionFrame.run_id == DetectionRun.id)
+            .outerjoin(counts, counts.c.frame_id == DetectionFrame.id)
+            .where(DetectionRun.id == run_id)
+            .group_by(DetectionRun.id)
+            .execution_options(populate_existing=True)
+        )
+        return self.session.execute(statement).one_or_none()
+
     def list_runs(self, video_id: int) -> list[DetectionRun]:
         statement = (
             select(DetectionRun)
@@ -174,12 +212,7 @@ class DetectionRepository:
         result = self._validated_result(result)
         try:
             with self.session.begin_nested():
-                run = self.session.scalar(
-                    select(DetectionRun).where(DetectionRun.id == run_id)
-                    .with_for_update().execution_options(populate_existing=True)
-                )
-                if run is None:
-                    raise DetectionRunNotFoundError(f"Detection run {run_id} does not exist.")
+                run = self.lock_run(run_id)
                 if run.status not in ("pending", "running"):
                     raise DetectionRepositoryError("Cannot append to a terminal detection run.")
                 if run.model_name != result.model_name:

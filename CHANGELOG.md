@@ -49,3 +49,11 @@ verification status; they do not imply a public release or scientific validation
 - Added 52 PostgreSQL repository tests covering round-trip, errors, transaction isolation and rollback.
 - Full review regression: 357 passed in 8.64 s with real YOLO CPU inference; prior Windows baseline confirmed by user: 305 passed in 29.12 s.
 - No schema, migration or package changes. Persistence-service lifecycle and pipeline integration are next-stage work.
+
+### Phase 6.3.3 — Detection Persistence Service (2026-12-21)
+
+- Added run lifecycle, service-owned transactions, bounded atomic batch writes and persisted progress summaries.
+- Added generic provenance and YOLO checkpoint/source SHA-256 capture, configuration and installed package metadata.
+- Added managed-run completion/failure/cancellation with preservation of the original exception and already committed batches.
+- Added 44 tests, including actual YOLO output persistence/round-trip and two-thread concurrency checks; full review regression: 401 passed in 5.78 s.
+- Prior Windows baseline confirmed: 357 passed in 36.08 s. Schema and consolidated requirements unchanged.

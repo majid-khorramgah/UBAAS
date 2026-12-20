@@ -145,3 +145,13 @@ official YOLO11n checkpoint and an upstream sample image, including a generated
 CFR video. See [YOLO integration testing](YOLO_INTEGRATION_TESTING.md) for
 exact commands, reports, additional acceptance gates and the timestamp caveat.
 The generic adapter and database schema are unchanged.
+
+## Phase 6.3.3 — Persistence integration update
+
+Raw detector results can now be committed through DetectionPersistenceService.
+The service manages run status, transactions, bounded result batches and
+progress summaries. The YOLO provenance helper records local source/checkpoint
+hashes and configuration before inference. A genuine YOLO11n CPU result has
+been persisted and reconstructed in a disposable PostgreSQL test. See
+[Detection persistence service](DETECTION_PERSISTENCE_SERVICE.md) for API,
+commands, verification and the remaining video-pipeline/PTS limitations.

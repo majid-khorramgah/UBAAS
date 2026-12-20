@@ -17,7 +17,14 @@ from src.detection.models import (
     FrameInput,
 )
 
+from src.detection.provenance import (
+    DetectionRunProvenance, capture_yolo_provenance, file_sha256,
+)
+
 __all__ = [
+    "DetectionRunProvenance",
+    "capture_yolo_provenance",
+    "file_sha256",
     "BoundingBox",
     "Detection",
     "DetectionError",

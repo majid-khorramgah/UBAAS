@@ -127,3 +127,27 @@ Run the supplied migration once on the user's actual development database (backu
 ### Acceptance / next
 
 Run Alembic current/check and repository/full test suites against the existing migrated development database. See docs/DETECTION_REPOSITORY.md. Next: **6.3.3 Detection Persistence Service**.
+
+## Phase 6.3.3 — Detection Persistence Service (2026-12-21)
+
+### Implementation
+
+- Added DetectionPersistenceService using fresh caller-configured session factories and explicit commit/rollback per operation.
+- Added pending/running/completed/failed/cancelled state handling with UTC lifecycle timestamps and parent row locking; no terminal run edits through the service.
+- Added bounded atomic batch persistence (default 128 results); failed batch rollback does not erase prior commits. Added single-statement summary with frame/detection/empty counts, detector processing time and maximum frame index.
+- Added generic provenance and YOLO capture helper (streaming local SHA-256, actual normalized configuration, installed package versions, supplied runtime details).
+- Added managed run context with explicit cancellation, error propagation and terminal-state uncertainty note if finalization also fails. No schema expansion for error text or automatic recovery.
+- No schema, migration, Docker or requirements changes. Inference and source decoding are still caller tasks; next pipeline connects them.
+
+### Actual verification
+
+- User-reported prior Windows suite: 357 passed in 36.08 s.
+- Temporary isolated PostgreSQL 16.2 UTF-8 database, existing migrations applied; Alembic check reported no new upgrade operations.
+- New tests: **44 passed in 3.61 s** (including genuine checkpoint persistence); whole project: **401 passed in 5.78 s**.
+- Verified run state, batch atomicity, preservation of earlier commits, concurrency of duplicate writes and terminal transition, progress, provenance hashes and full result reconstruction from a real YOLO11n CPU inference on a generated one-frame video.
+- Real checkpoint SHA-256: 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1.
+- Windows/GPU for this phase, actual VFR timing, production throughput and abrupt-crash recovery remain unverified. Service tests create and clean up their own committed test projects; use a dedicated development/test database.
+
+### Acceptance / next
+
+Run current/check, provenance/service tests and complete regression with the same prior YOLO opt-in. See docs/DETECTION_PERSISTENCE_SERVICE.md. Next: **6.3.4 Video Detection Pipeline**.
