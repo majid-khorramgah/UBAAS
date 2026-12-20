@@ -1,6 +1,8 @@
-
 # ==========================================
-# UBAAS - Core Dependencies
+# UBAAS - Project Dependencies
+# Urban Behaviour Analysis and Annotation System
+# Development Stage: 6.2.3
+# Python: 3.11+
 # ==========================================
 
 # 1. Desktop GUI
@@ -26,6 +28,13 @@ matplotlib>=3.9,<4
 pandas>=2.2,<4
 openpyxl>=3.1,<4
 
-# 7. Testing
+# 7. Testing and Quality Assurance
 pytest>=8.0,<10
 pytest-qt>=4.4,<5
+
+# 8. Deep Learning Framework
+torch>=2.6,<3
+torchvision>=0.21,<1
+
+# 9. Object Detection
+ultralytics>=8.3,<9

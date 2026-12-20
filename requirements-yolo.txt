@@ -1,3 +1,0 @@
-# Optional object-detection backend; install after requirements.txt.
-# Record the resolved environment before research experiments.
-ultralytics>=8.3,<9

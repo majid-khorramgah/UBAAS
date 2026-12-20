@@ -21,3 +21,13 @@ verification status; they do not imply a public release or scientific validation
 
 - Baseline snapshot contains validated immutable YOLO options.
 - User-reported complete test suite: 221 passed in 49.26 seconds.
+
+### Phase 6.2.3 — YOLO Integration Testing (2026-12-20)
+
+- Added diagnostic image and bounded sequential-video smoke runner using the existing adapter and playback engine.
+- Added new JSON report and optional annotated image without replacing existing files.
+- Added 11 deterministic and 2 opt-in real-checkpoint integration tests.
+- Verified real YOLO11n CPU runs on the public upstream image and generated repeated-frame video.
+- Relevant combined subset: 239 passed with real weights enabled.
+- Documented environment, model hash, real verification reports and VFR limitation.
+- Full Windows/PostgreSQL and GPU validation remain pending.

@@ -54,3 +54,26 @@ full regression results, technical and research documentation, dependency or
 migration changes, data integrity/privacy, known limitations, and acceptance
 criteria. A software test result is not proof of scientific validity. Record
 commit history and keep prior approved research data traceable.
+
+## 2026-12-20 — Phase 6.2.3 YOLO Integration Testing
+
+- Implemented `scripts/run_yolo_smoke.py`, using the actual detector service and existing video engine.
+- Added `tests/test_yolo_integration.py`, a reproducible installation and test guide, and real diagnostic JSON reports.
+- No database migration or changes to the existing YOLO adapter, video engine or source media.
+
+### Verification
+
+- 11 deterministic tests passed; 2 real-backend tests skipped with no checkpoint opt-in.
+- Downloaded the official YOLO11n checkpoint to temporary storage; SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`.
+- Linux CPU, Python 3.12.16, Ultralytics 8.4.250, torch 2.16.0+cpu, torchvision 0.29.2+cpu, NumPy 2.3.5, OpenCV 4.14.0.
+- All 13 new tests passed with checkpoint/sample opt-in; combined Detection/YOLO tests: 182 passed in 3.07 s.
+- Relevant combined detection and independent video tests: **239 passed in 3.67 s**.
+- Real CLI: 4 person detections on the upstream sample image; 4 observations each at source indices 0, 2, 4 of a generated 10 FPS constant-frame-rate video.
+- Result JSON retained under `docs/verification/`. No checkpoint or source video is distributed.
+
+### Acceptance gate and limits
+
+- Confirm the full local Windows test suite; GPU, actual diverse urban footage and PostgreSQL regression were not tested in this review.
+- No model accuracy claim; observations are not unique people or approved labels. Existing video timestamps are nominal frame index divided by FPS, not verified VFR PTS.
+- Existing adapter `half` parameter caused a nonfatal upstream deprecation warning.
+- Next: Phase 6.3 — Detection Data Management and Evaluation.

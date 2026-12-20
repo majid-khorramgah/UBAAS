@@ -1,0 +1,200 @@
+{
+  "source_name": "demo.avi",
+  "source_kind": "video",
+  "source_size_bytes": 433002,
+  "fps": 10.0,
+  "timestamp_basis": "nominal_frame_index_divided_by_fps",
+  "frames_processed": 3,
+  "frame_step": 2,
+  "total_detection_observations": 12,
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "frame_width": 640,
+      "frame_height": 480,
+      "model_name": "yolo11n.pt",
+      "processing_time_ms": 268.53383099995654,
+      "detections": [
+        {
+          "bbox_xyxy": [
+            177.2786865234375,
+            179.63116455078125,
+            270.9407958984375,
+            380.76702880859375
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8840842843055725
+        },
+        {
+          "bbox_xyxy": [
+            529.318359375,
+            177.0267333984375,
+            639.8916015625,
+            388.0743408203125
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8812971115112305
+        },
+        {
+          "bbox_xyxy": [
+            39.09046936035156,
+            175.40090942382812,
+            183.078369140625,
+            403.3293762207031
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8795763850212097
+        },
+        {
+          "bbox_xyxy": [
+            0.09593582153320312,
+            247.03402709960938,
+            60.1938362121582,
+            385.9958801269531
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.6901718378067017
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "timestamp_seconds": 0.2,
+      "frame_width": 640,
+      "frame_height": 480,
+      "model_name": "yolo11n.pt",
+      "processing_time_ms": 46.64232400000401,
+      "detections": [
+        {
+          "bbox_xyxy": [
+            529.1842041015625,
+            176.57659912109375,
+            639.890869140625,
+            388.7908935546875
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8896237015724182
+        },
+        {
+          "bbox_xyxy": [
+            38.68809509277344,
+            174.84686279296875,
+            183.78416442871094,
+            403.6517333984375
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8867524266242981
+        },
+        {
+          "bbox_xyxy": [
+            177.38748168945312,
+            179.41604614257812,
+            270.9341125488281,
+            381.3600158691406
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8819378018379211
+        },
+        {
+          "bbox_xyxy": [
+            0.09728240966796875,
+            248.09671020507812,
+            60.030399322509766,
+            386.2877502441406
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.6240954399108887
+        }
+      ]
+    },
+    {
+      "frame_index": 4,
+      "timestamp_seconds": 0.4,
+      "frame_width": 640,
+      "frame_height": 480,
+      "model_name": "yolo11n.pt",
+      "processing_time_ms": 66.3041450000037,
+      "detections": [
+        {
+          "bbox_xyxy": [
+            529.1842041015625,
+            176.57659912109375,
+            639.890869140625,
+            388.7908935546875
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8896237015724182
+        },
+        {
+          "bbox_xyxy": [
+            38.68809509277344,
+            174.84686279296875,
+            183.78416442871094,
+            403.6517333984375
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8867524266242981
+        },
+        {
+          "bbox_xyxy": [
+            177.38748168945312,
+            179.41604614257812,
+            270.9341125488281,
+            381.3600158691406
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8819378018379211
+        },
+        {
+          "bbox_xyxy": [
+            0.09728240966796875,
+            248.09671020507812,
+            60.030399322509766,
+            386.2877502441406
+          ],
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.6240954399108887
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "name": "yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+  },
+  "configuration": {
+    "device_requested": "cpu",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "image_size": 640,
+    "classes": [
+      0
+    ],
+    "max_detections": 300,
+    "half": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "ultralytics": "8.4.250",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.3.5",
+    "opencv": "4.14.0"
+  },
+  "require_person": true,
+  "note": "Detection observations are per-frame predictions, not unique people or approved labels."
+}

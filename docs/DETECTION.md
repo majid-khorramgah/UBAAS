@@ -137,3 +137,11 @@ Use approved, ethically sourced video and retain only necessary research data.
 - https://docs.ultralytics.com/modes/predict/
 - https://docs.ultralytics.com/usage/cfg/
 - https://docs.ultralytics.com/tasks/detect/
+
+## Phase 6.2.3 verification update
+
+Real CPU inference is now verified in the Linux review workspace using the
+official YOLO11n checkpoint and an upstream sample image, including a generated
+CFR video. See [YOLO integration testing](YOLO_INTEGRATION_TESTING.md) for
+exact commands, reports, additional acceptance gates and the timestamp caveat.
+The generic adapter and database schema are unchanged.
