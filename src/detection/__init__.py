@@ -1,4 +1,5 @@
 from src.detection.yolo_config import YOLODetectorConfig
+from src.detection.yolo_detector import YOLODetector
 from src.detection.detector_service import DetectionService
 from src.detection.exceptions import (
     DetectionError,
@@ -29,5 +30,6 @@ __all__ = [
     "FrameInput",
     "InvalidDetectionResultError",
     "InvalidFrameError",
+    "YOLODetector",
     "YOLODetectorConfig",
 ]
