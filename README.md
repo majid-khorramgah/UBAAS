@@ -2306,3 +2306,12 @@ Upon successful completion and validation of all 23 engineering phases, UBAAS is
 - See [Detection backend documentation](docs/DETECTION.md), [Development log](docs/DEVELOPMENT_LOG.md), and [Changelog](CHANGELOG.md).
 
 Next planned stage: 6.2.3 — YOLO Integration Testing.
+
+### Phase 6.2.3 — YOLO Integration Testing (2026-12-20)
+
+- Added a diagnostic image and video inference CLI with structured JSON and optional annotated PNG output.
+- Verified genuine YOLO11n CPU inference on the upstream sample image and a generated constant-frame-rate video.
+- Added 13 integration tests (11 offline, 2 explicitly opt-in real-checkpoint tests); the combined relevant detection and video subset passed 239 tests with real weights enabled.
+- See [YOLO integration testing](docs/YOLO_INTEGRATION_TESTING.md) and its recorded verification outputs.
+- Windows/full database regression and GPU execution remain unverified in the review workspace. Nominal index/FPS timing is not verified PTS for VFR recordings.
+- Next: Phase 6.3 — Detection Data Management and Evaluation.
