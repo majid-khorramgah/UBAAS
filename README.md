@@ -2337,3 +2337,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - Preserved the existing schema, Alembic head and single requirements.txt without new dependencies. This is the data access layer, not a video inference pipeline or approved annotation service.
 - See [Detection repository](docs/DETECTION_REPOSITORY.md).
 - Next: 6.3.3 — Detection Persistence Service.
+
+### Phase 6.3.3 — Detection Persistence Service (2026-12-21)
+
+- User-reported Windows regression at Phase 6.3.2: 357 passed in 36.08 s.
+- Added a session-factory-owned persistence service, validated run lifecycle (pending/running/completed/failed/cancelled), bounded atomic batches and persisted progress summaries.
+- Added model-independent run provenance and a YOLO helper that captures local checkpoint/source SHA-256, configuration and installed runtime versions.
+- Added managed run completion, failure and cancellation; previously committed batches remain durable, and unexpected errors propagate.
+- Added 44 tests, including genuine YOLO CPU inference persisted and reconstructed from PostgreSQL, plus concurrent writers and terminal-state transition checks. Full review suite: **401 passed**.
+- No new dependencies, requirements file or schema migration. Automatic video decoding/inference orchestration, VFR PTS, production throughput and crash recovery remain subsequent work; raw detections are not approved ground truth.
+- See [Detection persistence service](docs/DETECTION_PERSISTENCE_SERVICE.md).
+- Next: 6.3.4 — Video Detection Pipeline.
