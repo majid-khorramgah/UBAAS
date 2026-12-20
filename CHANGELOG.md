@@ -40,3 +40,12 @@ verification status; they do not imply a public release or scientific validation
 - Full suite with real YOLO checkpoint/sample opt-in: 305 passed in 4.97 s in the Linux review workspace.
 - Consolidated dependencies in `requirements.txt` and corrected stale installation references. No new project runtime package.
 - Detection write repository and cross-table coordinate validation remain next-stage work.
+
+### Phase 6.3.2 — Detection Repository (2026-12-20)
+
+- Added DetectionRepository and public validation/missing-run/duplicate-frame exceptions.
+- Added atomic frame and observation writes with savepoints, run locking and duplicate rejection.
+- Added metadata, model, coordinates, dimension and timestamp-basis validation and deterministic filtered retrieval.
+- Added 52 PostgreSQL repository tests covering round-trip, errors, transaction isolation and rollback.
+- Full review regression: 357 passed in 8.64 s with real YOLO CPU inference; prior Windows baseline confirmed by user: 305 passed in 29.12 s.
+- No schema, migration or package changes. Persistence-service lifecycle and pipeline integration are next-stage work.

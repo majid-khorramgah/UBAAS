@@ -105,3 +105,25 @@ including the real-model opt-in tests. This is the new confirmed user baseline.
 ### Acceptance / next
 
 Run the supplied migration once on the user's actual development database (backup first), verify current revision and rerun full tests locally. No GPU or user's real research database was tested in the review environment. Migration downgrade deletes new detection data. No production writes from inference are implemented yet. Next: **6.3.2 Detection Repository**.
+
+## Phase 6.3.2 — Detection Repository (2026-12-20)
+
+### Implementation
+
+- Implemented the repository against the existing DetectionRun, DetectionFrame and DetectionRecord ORM models and immutable detection-domain results.
+- Run creation snapshots metadata; persistence verifies model, frame geometry, source dimensions when known, and nominal-FPS timestamp consistency; PTS/provided timestamps are retained as supplied.
+- Per-frame savepoint and parent run row lock ensure transactional writes; duplicate frames and terminal run appends are rejected. Caller owns commit/rollback. Raw observations are not approved data.
+- Added run-scoped queries with inclusive frame/time bounds, confidence/class filters, pagination, and domain-result reconstruction.
+- No new dependency or migration; existing revision 30b6c3d00101 remains head.
+
+### Actual verification
+
+- User-reported prior Windows suite: 305 passed in 29.12 s.
+- Disposable PostgreSQL 16.2 database: upgraded existing migrations and checked schema drift; no new upgrade operations.
+- New repository suite: **52 passed in 1.84 s**. A deliberate child insert CHECK failure verified complete frame rollback and continued use of the caller transaction.
+- Complete suite with genuine YOLO11n CPU checkpoint/sample: **357 passed in 8.64 s**.
+- No access to the user's actual research database; Windows acceptance, GPU, PTS reconstruction and multi-writer performance are not verified in this review.
+
+### Acceptance / next
+
+Run Alembic current/check and repository/full test suites against the existing migrated development database. See docs/DETECTION_REPOSITORY.md. Next: **6.3.3 Detection Persistence Service**.

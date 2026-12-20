@@ -10,7 +10,18 @@ from src.database.repositories.behavioural_event_repository import (
     BehaviouralEventRepository,
 )
 
+from src.database.repositories.detection_repository import (
+    DetectionRepository,
+    DetectionRepositoryError,
+    DetectionRunNotFoundError,
+    DuplicateDetectionFrameError,
+)
+
 __all__ = [
+    "DetectionRepository",
+    "DetectionRepositoryError",
+    "DetectionRunNotFoundError",
+    "DuplicateDetectionFrameError",
     "ProjectRepository",
     "VideoRepository",
     "SubjectRepository",
