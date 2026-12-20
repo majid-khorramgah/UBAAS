@@ -1855,3 +1855,439 @@ The long-term vision is to establish a reliable and extensible platform that sup
 **UBAAS — Urban Behaviour Analysis and Annotation System**
 
 *AI proposes. Researchers validate. Knowledge improves.*
+
+---
+
+## 29. Complete Engineering Development Roadmap — Phase 1 to Phase 23
+
+This supplementary roadmap expands the engineering implementation into 23 phases. It does not replace the five functional phases in Section 17 or the earlier Phase 6 breakdown in Section 18. The expanded engineering numbering separates tracking, identity management and subsequent research modules into independent phases. Earlier Phase 6.4–6.6 responsibilities are carried forward into the tracking and integration phases below. The phases describe planned work and acceptance targets, not a declaration that all functionality has been implemented.
+
+Each phase requires review of existing code, implementation, automated testing, compatibility checks, documentation and researcher or developer acceptance before dependent work proceeds. Existing working functionality should be retained rather than rewritten unnecessarily.
+
+### 29.1 Phase Overview
+
+| Phase | Engineering focus |
+|---|---|
+| 1 | Database Foundation |
+| 2 | Annotation Data Architecture |
+| 3 | Media Data Architecture |
+| 4 | Video Processing Foundation |
+| 5 | Video Management and Navigation |
+| 6 | Pedestrian Detection |
+| 7 | Tracking Architecture |
+| 8 | Tracking Evaluation and Optimisation |
+| 9 | Person Re-Identification |
+| 10 | Subject and Track Management |
+| 11 | Trajectory Analysis |
+| 12 | Behaviour Annotation Architecture |
+| 13 | Manual Annotation Tools |
+| 14 | Behaviour Recognition Models |
+| 15 | Human-in-the-Loop Learning |
+| 16 | Dataset and Data Management |
+| 17 | Spatial and Temporal Analysis |
+| 18 | GUI Integration |
+| 19 | Database Integration |
+| 20 | Export and Reporting |
+| 21 | Quality Assurance and System Testing |
+| 22 | Deployment and Documentation |
+| 23 | Research Validation and Publication |
+
+### Phase 1 — Database Foundation
+
+**Objective:** Establish reliable persistent storage.
+
+**Implementation stages:**
+
+- **1.1** — Project setup and configuration.
+- **1.2** — PostgreSQL and Docker Compose configuration.
+- **1.3** — SQLAlchemy engine and sessions.
+- **1.4** — Core project models and repositories.
+- **1.5** — Alembic migrations.
+- **1.6** — Transaction and database tests.
+
+**Expected outcome and acceptance target:** A tested database foundation with reproducible migrations. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 2 — Annotation Data Architecture
+
+**Objective:** Establish structured research annotations.
+
+**Implementation stages:**
+
+- **2.1** — Subject and track domain models.
+- **2.2** — Behaviour categories and initial Ethogram.
+- **2.3** — Behavioural event models and participant relationships.
+- **2.4** — Annotation repositories and services.
+- **2.5** — Timestamp and relationship validation.
+- **2.6** — Annotation tests.
+
+**Expected outcome and acceptance target:** Structured manual annotation data with explicit research identities. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 3 — Media Data Architecture
+
+**Objective:** Establish immutable media references.
+
+**Implementation stages:**
+
+- **3.1** — Video metadata models.
+- **3.2** — Video and project relationships.
+- **3.3** — Spatial segment models.
+- **3.4** — Media storage paths.
+- **3.5** — Repository and migration integration.
+- **3.6** — Data integrity tests.
+
+**Expected outcome and acceptance target:** Traceable video and location records without storing media blobs. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 4 — Video Processing Foundation
+
+**Objective:** Provide reliable access to original video frames.
+
+**Implementation stages:**
+
+- **4.1** — OpenCV and FFprobe integration.
+- **4.2** — Metadata extraction.
+- **4.3** — Frame decoding.
+- **4.4** — Timestamp semantics and variable-frame-rate handling.
+- **4.5** — Processing exceptions.
+- **4.6** — Unit tests.
+
+**Expected outcome and acceptance target:** A tested video processing layer preserving source timing. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 5 — Video Management and Navigation
+
+**Objective:** Provide video registration and inspection workflows.
+
+**Implementation stages:**
+
+- **5.1** — Video import service.
+- **5.2** — Storage and duplicate handling.
+- **5.3** — Playback controls.
+- **5.4** — Frame stepping and seeking.
+- **5.5** — Spatial segment creation and editing.
+- **5.6** — Session recovery and integration tests.
+
+**Expected outcome and acceptance target:** Video management and navigation with logical spatial segments. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 6 — Pedestrian Detection
+
+**Objective:** Integrate replaceable pedestrian detection backends.
+
+**Implementation stages:**
+
+#### 6.1 — Detection Architecture
+
+- 6.1.1 — Detection Data Models
+- 6.1.2 — Detector Interface
+- 6.1.3 — Detection Exceptions
+- 6.1.4 — Detection Service
+- 6.1.5 — Detection Unit Tests
+- 6.1.6 — Architecture Integration Review
+
+#### 6.2 — YOLO Detector Integration
+
+- 6.2.1 — YOLO Model Configuration
+- 6.2.2 — YOLO Detector Implementation
+- 6.2.3 — YOLO Integration Testing
+
+#### 6.3 — Detection Data Management and Evaluation
+
+- Design detection persistence and bounding box relationships.
+- Implement repositories, migrations and integration tests.
+- Evaluate precision, recall, F1-score and mAP on appropriate reference data.
+- Benchmark inference performance and document model configurations.
+
+Preserve original-frame XYXY coordinates, frame indices, timestamps and valid empty detection results when passing observations to tracking.
+
+**Expected outcome and acceptance target:** Frame-level pedestrian observations with original coordinates, timestamps and confidence. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 7 — Tracking Architecture
+
+**Objective:** Associate detections across frames through replaceable trackers.
+
+**Implementation stages:**
+
+- **7.1** — Tracking data models.
+- **7.2** — Tracker interface and exceptions.
+- **7.3** — Tracking service.
+- **7.4** — ByteTrack integration.
+- **7.5** — BoT-SORT integration.
+- **7.6** — Track lifecycle and empty-frame handling.
+- **7.7** — Tracking persistence and integration tests.
+
+**Expected outcome and acceptance target:** Sequential tracking outputs with algorithm IDs distinct from research identities. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 8 — Tracking Evaluation and Optimisation
+
+**Objective:** Measure and improve tracking reliability.
+
+**Implementation stages:**
+
+- **8.1** — Reference tracking datasets.
+- **8.2** — IDF1 and HOTA evaluation.
+- **8.3** — ID switch and fragmentation analysis.
+- **8.4** — Occlusion and lost-track scenarios.
+- **8.5** — Tracker comparison and parameter tuning.
+- **8.6** — Performance regression tests.
+
+**Expected outcome and acceptance target:** Documented tracking benchmarks and reproducible configurations. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 9 — Person Re-Identification
+
+**Objective:** Generate candidate identity relationships without automatic confirmation.
+
+**Implementation stages:**
+
+- **9.1** — Re-ID interface.
+- **9.2** — OSNet or compatible backend.
+- **9.3** — Appearance feature extraction.
+- **9.4** — Track-level feature aggregation.
+- **9.5** — Similarity scoring.
+- **9.6** — Candidate review and decision persistence.
+- **9.7** — Re-ID evaluation.
+
+**Expected outcome and acceptance target:** Reviewable identity suggestions with recorded researcher decisions. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 10 — Subject and Track Management
+
+**Objective:** Manage research identities and editable track relationships.
+
+**Implementation stages:**
+
+- **10.1** — Subject lifecycle.
+- **10.2** — Track lifecycle.
+- **10.3** — Track-to-subject assignment and detachment.
+- **10.4** — Track split and approved merge.
+- **10.5** — Manual bounding box creation and correction.
+- **10.6** — Occlusion, lost and uncertain states.
+- **10.7** — Revision history and undo/redo.
+- **10.8** — Integrity tests.
+
+**Expected outcome and acceptance target:** Researcher-controlled identity and track management. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 11 — Trajectory Analysis
+
+**Objective:** Provide editable and analysable pedestrian trajectories.
+
+**Implementation stages:**
+
+- **11.1** — Trajectory data models.
+- **11.2** — Centre-point and direction calculation.
+- **11.3** — Entry and exit points.
+- **11.4** — Single and multiple trajectory visualisation.
+- **11.5** — Point editing and deletion.
+- **11.6** — Trajectory revision and recovery.
+- **11.7** — Calibration-aware movement analysis.
+- **11.8** — Tests.
+
+**Expected outcome and acceptance target:** Traceable trajectories and movement measures with explicit coordinate units. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 12 — Behaviour Annotation Architecture
+
+**Objective:** Establish extensible behavioural event semantics.
+
+**Implementation stages:**
+
+- **12.1** — Behaviour domain interfaces.
+- **12.2** — Editable Ethogram definitions and shortcuts.
+- **12.3** — Instantaneous and duration-based events.
+- **12.4** — Multi-subject events.
+- **12.5** — Distinct SOCIAL and GROUP operational definitions.
+- **12.6** — Segment association.
+- **12.7** — Validation and revision contracts.
+
+**Expected outcome and acceptance target:** A consistent behavioural annotation framework. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 13 — Manual Annotation Tools
+
+**Objective:** Enable researchers to create and correct behavioural observations.
+
+**Implementation stages:**
+
+- **13.1** — Subject and track selection.
+- **13.2** — Event creation and editing.
+- **13.3** — Timeline event operations.
+- **13.4** — Batch annotation and keyboard shortcuts.
+- **13.5** — Notes and confidence fields.
+- **13.6** — Validation and approval.
+- **13.7** — Undo/redo and revision history.
+- **13.8** — Workflow tests.
+
+**Expected outcome and acceptance target:** A complete manual annotation workflow suitable for dataset creation. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 14 — Behaviour Recognition Models
+
+**Objective:** Generate candidate behavioural predictions.
+
+**Implementation stages:**
+
+- **14.1** — Model-independent behaviour interface.
+- **14.2** — Subject-centred clip and pose extraction.
+- **14.3** — Scikit-learn baselines.
+- **14.4** — YOLO-Pose and temporal model integration.
+- **14.5** — VideoMAE or compatible model experiments.
+- **14.6** — Confidence and temporal event generation.
+- **14.7** — Per-class evaluation.
+- **14.8** — Prediction provenance.
+
+**Expected outcome and acceptance target:** Replaceable behaviour recognition backends with measurable performance. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 15 — Human-in-the-Loop Learning
+
+**Objective:** Connect researcher feedback to controlled model improvement.
+
+**Implementation stages:**
+
+- **15.1** — Review Queue.
+- **15.2** — Uncertainty, diversity and importance scoring.
+- **15.3** — Accept, reject, change, uncertain and skip actions.
+- **15.4** — Approved-label eligibility.
+- **15.5** — Active learning experiments.
+- **15.6** — Training and evaluation orchestration.
+- **15.7** — MLflow tracking.
+- **15.8** — Model approval, versioning and rollback.
+
+**Expected outcome and acceptance target:** A controlled feedback loop in which only approved observations become ground truth. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 16 — Dataset and Data Management
+
+**Objective:** Create versioned and reproducible research datasets.
+
+**Implementation stages:**
+
+- **16.1** — Dataset manifests and sample references.
+- **16.2** — Approved annotation extraction.
+- **16.3** — Clip and pose dataset preparation.
+- **16.4** — Video, subject and independent-range splitting.
+- **16.5** — Leakage checks.
+- **16.6** — Class distribution analysis.
+- **16.7** — Dataset versioning and provenance.
+- **16.8** — Dataset validation tests.
+
+**Expected outcome and acceptance target:** Versioned datasets with independent evaluation partitions. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 17 — Spatial and Temporal Analysis
+
+**Objective:** Provide research-oriented analysis of validated observations.
+
+**Implementation stages:**
+
+- **17.1** — Behaviour frequency and duration.
+- **17.2** — Subject-level summaries.
+- **17.3** — Spatial segment comparisons.
+- **17.4** — Temporal distributions.
+- **17.5** — Trajectory and entry/exit analysis.
+- **17.6** — Social interaction analysis.
+- **17.7** — Heatmaps and research plots.
+- **17.8** — Statistical and coordinate validity checks.
+
+**Expected outcome and acceptance target:** Reproducible spatial, temporal and behavioural analytical outputs. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 18 — GUI Integration
+
+**Objective:** Unify the processing and research modules in a desktop workspace.
+
+**Implementation stages:**
+
+- **18.1** — Main window and video viewer.
+- **18.2** — Subjects and Tracks panels.
+- **18.3** — Behaviour and Ethogram panels.
+- **18.4** — Timeline and spatial segments.
+- **18.5** — Review Queue and Research Tools.
+- **18.6** — Independent overlay toggles and colours.
+- **18.7** — Background processing and progress reporting.
+- **18.8** — Keyboard shortcuts and session recovery.
+- **18.9** — GUI integration tests.
+
+**Expected outcome and acceptance target:** An integrated responsive PySide6 research workspace. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 19 — Database Integration
+
+**Objective:** Complete persistence and consistency across all modules.
+
+**Implementation stages:**
+
+- **19.1** — Schema and relationship audit.
+- **19.2** — Detection and trajectory persistence.
+- **19.3** — Behaviour and social interaction persistence.
+- **19.4** — Annotation revisions and review decisions.
+- **19.5** — Model runs, versions and datasets.
+- **19.6** — Transaction boundaries.
+- **19.7** — Indexing and query performance.
+- **19.8** — Migration and recovery tests.
+
+**Expected outcome and acceptance target:** Consistent end-to-end persistence building on the database foundation. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 20 — Export and Reporting
+
+**Objective:** Produce traceable research deliverables.
+
+**Implementation stages:**
+
+- **20.1** — CSV, XLSX and JSON exporters.
+- **20.2** — Subject, behaviour and location summaries.
+- **20.3** — Track and trajectory exports.
+- **20.4** — Annotated video export.
+- **20.5** — Model evaluation reports.
+- **20.6** — Original timestamps and project/video/segment identifiers.
+- **20.7** — Export schema and consistency tests.
+
+**Expected outcome and acceptance target:** Structured research datasets and reports suitable for downstream analysis. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 21 — Quality Assurance and System Testing
+
+**Objective:** Validate the integrated application and research workflows.
+
+**Implementation stages:**
+
+- **21.1** — Unit and integration regression tests.
+- **21.2** — End-to-end workflow tests.
+- **21.3** — Missing, duplicate, overlap and invalid timestamp checks.
+- **21.4** — Identity and trajectory consistency checks.
+- **21.5** — Inter-annotator agreement tools.
+- **21.6** — Performance and resource profiling.
+- **21.7** — Privacy and security review.
+- **21.8** — Recovery and failure tests.
+
+**Expected outcome and acceptance target:** Documented engineering quality and known limitations. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 22 — Deployment and Documentation
+
+**Objective:** Prepare reproducible installation and practical research use.
+
+**Implementation stages:**
+
+- **22.1** — Dependency and environment documentation.
+- **22.2** — Database setup and migrations.
+- **22.3** — Model asset management.
+- **22.4** — Desktop packaging and launch procedures.
+- **22.5** — User guide and annotation manual.
+- **22.6** — Developer and API documentation.
+- **22.7** — Backup and restore instructions.
+- **22.8** — Clean-environment installation tests.
+
+**Expected outcome and acceptance target:** A documented, installable research application. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### Phase 23 — Research Validation and Publication
+
+**Objective:** Evaluate scientific contributions with behaviour recognition as the initial research priority.
+
+**Implementation stages:**
+
+- **23.1** — Research questions and literature review.
+- **23.2** — Ethics and data governance.
+- **23.3** — Operational Ethogram and annotation protocol.
+- **23.4** — Dataset collection and independent splits.
+- **23.5** — Baselines and methodological experiments.
+- **23.6** — Ablation and cross-location generalisation studies.
+- **23.7** — Annotation agreement and human review efficiency.
+- **23.8** — Reproducibility package.
+- **23.9** — Manuscript preparation and venue selection.
+
+**Expected outcome and acceptance target:** Evidence-based research outputs and publication-ready materials where results support the claims. Confirm the applicable unit and integration tests, review the documented outputs against the phase objective, and record unresolved limitations before marking this phase complete.
+
+### 29.2 Development Status and Completion Policy
+
+The repository history, actual source code and latest test results are the authoritative evidence of implementation progress. Roadmap entries alone do not establish completion. Detection configuration and integration must be verified before advancing to dependent tracking work.
+
+### 29.3 Final Deliverable
+
+Upon successful completion and validation of all 23 engineering phases, UBAAS is intended to provide an extensible desktop research platform for video management, pedestrian detection, tracking, researcher-approved identity management, editable trajectories, behavioural annotation, human-in-the-loop learning, spatial and temporal analysis, and reproducible research exports. Scientific validity, operational performance and publication suitability must be established through independent evaluation; software completion does not guarantee publication acceptance.
