@@ -1,7 +1,7 @@
 # ==========================================
 # UBAAS - Project Dependencies
 # Urban Behaviour Analysis and Annotation System
-# Development Stage: 6.2.3
+# Development Stage: 6.3.1
 # Python: 3.11+
 # ==========================================
 

@@ -17,7 +17,7 @@ do not replace a working GPU installation just to test on CPU.
 
 ```powershell
 python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements-yolo.txt
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 

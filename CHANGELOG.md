@@ -31,3 +31,12 @@ verification status; they do not imply a public release or scientific validation
 - Relevant combined subset: 239 passed with real weights enabled.
 - Documented environment, model hash, real verification reports and VFR limitation.
 - Full Windows/PostgreSQL and GPU validation remain pending.
+
+### Phase 6.3.1 — Detection Database Architecture (2026-12-20)
+
+- Added three ORM tables for independent detector runs, processed frames and raw observations.
+- Added additive migration `30b6c3d00101` preserving the existing core schema.
+- Added 42 PostgreSQL schema tests and verified upgrade/downgrade/re-upgrade against a disposable PostgreSQL 16.2 database.
+- Full suite with real YOLO checkpoint/sample opt-in: 305 passed in 4.97 s in the Linux review workspace.
+- Consolidated dependencies in `requirements.txt` and corrected stale installation references. No new project runtime package.
+- Detection write repository and cross-table coordinate validation remain next-stage work.

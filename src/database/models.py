@@ -6,14 +6,18 @@ from sqlalchemy import (
     String,
     Text,
     Integer,
+    BigInteger,
     Float,
     Boolean,
     DateTime,
     ForeignKey,
     CheckConstraint,
     UniqueConstraint,
+    Index,
+    text,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database.base import Base
@@ -128,6 +132,12 @@ class Video(Base, TimestampMixin):
     tracks: Mapped[list["Track"]] = relationship(
         back_populates="video",
         cascade="all, delete-orphan",
+    )
+
+    detection_runs: Mapped[list["DetectionRun"]] = relationship(
+        back_populates="video",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )
 
 
@@ -373,3 +383,107 @@ class BehaviouralEvent(Base, TimestampMixin):
     )
 
     notes: Mapped[Optional[str]] = mapped_column(Text)
+
+
+class DetectionRun(Base, TimestampMixin):
+    """One independent detector execution on one video, with provenance."""
+
+    __tablename__ = "detection_runs"
+    __table_args__ = (
+        CheckConstraint("length(trim(model_name)) > 0", name="ck_detection_run_model_name"),
+        CheckConstraint("length(trim(model_version)) > 0", name="ck_detection_run_model_version"),
+        CheckConstraint("length(trim(backend)) > 0", name="ck_detection_run_backend"),
+        CheckConstraint("weights_sha256 IS NULL OR weights_sha256 ~ '^[0-9a-f]{64}$'",
+                        name="ck_detection_run_weights_hash"),
+        CheckConstraint("source_sha256 IS NULL OR source_sha256 ~ '^[0-9a-f]{64}$'",
+                        name="ck_detection_run_source_hash"),
+        CheckConstraint("jsonb_typeof(configuration) = 'object'", name="ck_detection_run_configuration"),
+        CheckConstraint("jsonb_typeof(environment) = 'object'", name="ck_detection_run_environment"),
+        CheckConstraint("timestamp_basis IN ('nominal_fps', 'pts', 'provided')",
+                        name="ck_detection_run_timestamp_basis"),
+        CheckConstraint("status IN ('pending', 'running', 'completed', 'failed', 'cancelled')",
+                        name="ck_detection_run_status"),
+        CheckConstraint("finished_at IS NULL OR (started_at IS NOT NULL AND finished_at >= started_at)",
+                        name="ck_detection_run_time_order"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    video_id: Mapped[int] = mapped_column(ForeignKey("videos.id", ondelete="CASCADE"), index=True)
+    backend: Mapped[str] = mapped_column(String(100))
+    model_name: Mapped[str] = mapped_column(String(255))
+    model_version: Mapped[str] = mapped_column(String(255))
+    weights_sha256: Mapped[str | None] = mapped_column(String(64))
+    source_sha256: Mapped[str | None] = mapped_column(String(64))
+    configuration: Mapped[dict] = mapped_column(JSONB)
+    environment: Mapped[dict] = mapped_column(JSONB)
+    timestamp_basis: Mapped[str] = mapped_column(String(30))
+    status: Mapped[str] = mapped_column(String(20), server_default=text("'pending'"))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    video: Mapped["Video"] = relationship(back_populates="detection_runs")
+    frames: Mapped[list["DetectionFrame"]] = relationship(
+        back_populates="run", cascade="all, delete-orphan", passive_deletes=True,
+        order_by="DetectionFrame.frame_index",
+    )
+
+
+class DetectionFrame(Base):
+    """A successfully processed frame, including frames with zero detections."""
+
+    __tablename__ = "detection_frames"
+    __table_args__ = (
+        UniqueConstraint("run_id", "frame_index", name="uq_detection_frame_run_index"),
+        Index("ix_detection_frames_run_timestamp", "run_id", "timestamp_seconds"),
+        CheckConstraint("frame_index >= 0", name="ck_detection_frame_index"),
+        CheckConstraint("timestamp_seconds >= 0 AND timestamp_seconds < 'Infinity'::double precision",
+                        name="ck_detection_frame_timestamp"),
+        CheckConstraint("frame_width > 0 AND frame_height > 0", name="ck_detection_frame_dimensions"),
+        CheckConstraint("processing_time_ms >= 0 AND processing_time_ms < 'Infinity'::double precision",
+                        name="ck_detection_frame_processing_time"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    run_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("detection_runs.id", ondelete="CASCADE"))
+    frame_index: Mapped[int] = mapped_column(BigInteger)
+    timestamp_seconds: Mapped[float] = mapped_column(Float)
+    frame_width: Mapped[int] = mapped_column(Integer)
+    frame_height: Mapped[int] = mapped_column(Integer)
+    processing_time_ms: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    run: Mapped["DetectionRun"] = relationship(back_populates="frames")
+    detections: Mapped[list["DetectionRecord"]] = relationship(
+        back_populates="frame", cascade="all, delete-orphan", passive_deletes=True,
+        order_by="DetectionRecord.detection_index",
+    )
+
+
+class DetectionRecord(Base):
+    """A raw detector proposal in a frame; never a Track or Subject identity."""
+
+    __tablename__ = "detections"
+    __table_args__ = (
+        UniqueConstraint("frame_id", "detection_index", name="uq_detection_frame_ordinal"),
+        CheckConstraint("detection_index >= 0", name="ck_detection_ordinal"),
+        CheckConstraint("class_id >= 0", name="ck_detection_class_id"),
+        CheckConstraint("length(trim(class_name)) > 0", name="ck_detection_class_name"),
+        CheckConstraint("confidence >= 0 AND confidence <= 1", name="ck_detection_confidence"),
+        CheckConstraint("x1 >= 0 AND y1 >= 0 AND x2 > x1 AND y2 > y1 "
+                        "AND x2 < 'Infinity'::double precision AND y2 < 'Infinity'::double precision",
+                        name="ck_detection_bbox_geometry"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    frame_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("detection_frames.id", ondelete="CASCADE"))
+    detection_index: Mapped[int] = mapped_column(Integer)
+    class_id: Mapped[int] = mapped_column(Integer)
+    class_name: Mapped[str] = mapped_column(String(150))
+    confidence: Mapped[float] = mapped_column(Float)
+    x1: Mapped[float] = mapped_column(Float)
+    y1: Mapped[float] = mapped_column(Float)
+    x2: Mapped[float] = mapped_column(Float)
+    y2: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    frame: Mapped["DetectionFrame"] = relationship(back_populates="detections")

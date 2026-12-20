@@ -77,3 +77,31 @@ commit history and keep prior approved research data traceable.
 - No model accuracy claim; observations are not unique people or approved labels. Existing video timestamps are nominal frame index divided by FPS, not verified VFR PTS.
 - Existing adapter `half` parameter caused a nonfatal upstream deprecation warning.
 - Next: Phase 6.3 — Detection Data Management and Evaluation.
+
+## 2026-12-20 — Phase 6.3.1 Detection Database Architecture
+
+### Confirmed preceding milestone
+
+The user reported **263 passed in 18.12 s** on Windows at the end of Phase 6.2.3,
+including the real-model opt-in tests. This is the new confirmed user baseline.
+
+### Implementation
+
+- Reviewed existing SQLAlchemy models, core migration and video relationships.
+- Added `DetectionRun`, `DetectionFrame` and `DetectionRecord`; raw predictions remain separate from Track, Subject and approved annotations.
+- Added `30b6c3d00101_add_detection_schema.py`; the previous migration is unchanged.
+- Used bigint PKs for growing detection tables, explicit version/configuration metadata, finite-number checks, JSONB only for flexible metadata and FK cascades.
+- Kept bounding-box coordinates inline with the raw observation; parent-frame bounds validation is intentionally required in the next repository.
+- The user's single-requirements policy is now reflected in `requirements.txt`, docs and detector dependency message. No new runtime package needed.
+
+### Actual verification
+
+- Isolated Linux test database: PostgreSQL 16.2 UTF-8. Existing core row preserved when upgrading/downgrading/re-upgrading; no schema drift reported by `alembic check`.
+- 42 new PostgreSQL schema tests: **42 passed in 0.66 s**.
+- Full test suite: **305 passed in 4.97 s** using PostgreSQL and real YOLO11n CPU opt-in.
+- Environment: Python 3.12.16, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, NumPy 2.3.5, OpenCV 4.14.0, Ultralytics 8.4.250, torch 2.16.0+cpu, torchvision 0.29.2+cpu. The isolated PostgreSQL server was for review only; the project continues using the user's existing Docker PostgreSQL.
+- Tested checkpoint: official YOLO11n hash `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`.
+
+### Acceptance / next
+
+Run the supplied migration once on the user's actual development database (backup first), verify current revision and rerun full tests locally. No GPU or user's real research database was tested in the review environment. Migration downgrade deletes new detection data. No production writes from inference are implemented yet. Next: **6.3.2 Detection Repository**.

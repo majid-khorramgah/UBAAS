@@ -86,7 +86,7 @@ class YOLODetector(DetectorInterface):
             raise
         except ImportError as exc:
             raise DetectionModelError(
-                "YOLO dependencies are unavailable. Install requirements-yolo.txt."
+                "YOLO dependencies are unavailable. Install requirements.txt."
             ) from exc
         except Exception as exc:
             raise DetectionModelError(f"Could not load {self.model_name}.") from exc

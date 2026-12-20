@@ -13,14 +13,14 @@ From the repository root in the Windows development environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-yolo.txt
+python -m pip install -r requirements.txt
 python -m pip freeze
 ```
 
-The backend is optional: importing `src.detection` and running mock-backed unit
-tests does not import Ultralytics or PyTorch. The dependency range in
-`requirements-yolo.txt` is an intended compatibility range, not a fully tested
-lockfile. Record the exact resolved package versions before model experiments.
+The backend is loaded lazily at runtime: importing `src.detection` and running
+mock-backed unit tests does not import Ultralytics or PyTorch. The unified
+`requirements.txt` now lists all project dependencies, including YOLO. Its
+version ranges are intended compatibility ranges, not a fully tested lockfile. Record the exact resolved package versions before model experiments.
 
 Use a trusted local object-detection `.pt` checkpoint. Do not load checkpoints
 from untrusted sources; Python-based checkpoint formats may execute code. The
