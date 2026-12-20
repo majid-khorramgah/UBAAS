@@ -2315,3 +2315,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - See [YOLO integration testing](docs/YOLO_INTEGRATION_TESTING.md) and its recorded verification outputs.
 - Windows/full database regression and GPU execution remain unverified in the review workspace. Nominal index/FPS timing is not verified PTS for VFR recordings.
 - Next: Phase 6.3 — Detection Data Management and Evaluation.
+
+### Phase 6.3.1 — Detection Database Architecture (2026-12-20)
+
+- User-reported Windows regression at Phase 6.2.3: 263 passed in 18.12 s.
+- Added `detection_runs`, `detection_frames` and `detections` with model provenance, original frame metadata, explicit timestamp basis, empty-frame support, geometry/confidence validation, uniqueness, indexes and cascading relationships.
+- Added Alembic revision `30b6c3d00101` above the unchanged core migration.
+- Tested PostgreSQL 16.2 migration upgrade, disposable downgrade/re-upgrade, existing-row retention and schema drift check.
+- Added 42 database tests; full review-workspace suite passed **305 tests**, including real YOLO CPU inference.
+- The current installation uses the single `requirements.txt`; the historical mention of `requirements-yolo.txt` above reflects the previous milestone and is superseded. No new runtime dependency was added in this phase.
+- See [Detection database schema](docs/DETECTION_DATABASE_SCHEMA.md). Repository-based writes and cross-table bounding-box limits are the next step; raw observations are not approved ground truth.
+- Next: 6.3.2 — Detection Repository.
