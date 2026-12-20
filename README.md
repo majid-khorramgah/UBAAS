@@ -2291,3 +2291,18 @@ The repository history, actual source code and latest test results are the autho
 ### 29.3 Final Deliverable
 
 Upon successful completion and validation of all 23 engineering phases, UBAAS is intended to provide an extensible desktop research platform for video management, pedestrian detection, tracking, researcher-approved identity management, editable trajectories, behavioural annotation, human-in-the-loop learning, spatial and temporal analysis, and reproducible research exports. Scientific validity, operational performance and publication suitability must be established through independent evaluation; software completion does not guarantee publication acceptance.
+
+---
+
+## 30. Engineering Milestone Updates
+
+### Phase 6.2.2 — YOLO Detector Implementation (2026-12-20)
+
+- Added a model-independent YOLO adapter with lazy local-checkpoint loading.
+- Added optional dependencies in `requirements-yolo.txt`.
+- Preserved original frame coordinates, timing and existing detection interfaces.
+- Added 29 mock-backed adapter tests; the combined detection test subset passed (169 tests in the review workspace).
+- Full Windows regression testing and real-checkpoint inference remain acceptance gates.
+- See [Detection backend documentation](docs/DETECTION.md), [Development log](docs/DEVELOPMENT_LOG.md), and [Changelog](CHANGELOG.md).
+
+Next planned stage: 6.2.3 — YOLO Integration Testing.
