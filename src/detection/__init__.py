@@ -1,4 +1,5 @@
 
+from src.detection.detector_service import DetectionService
 from src.detection.exceptions import (
     DetectionError,
     DetectionInferenceError,
@@ -22,6 +23,7 @@ __all__ = [
     "DetectionInferenceError",
     "DetectionModelError",
     "DetectionResult",
+    "DetectionService",
     "DetectorConfigurationError",
     "DetectorInterface",
     "FrameInput",
