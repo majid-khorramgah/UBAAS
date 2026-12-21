@@ -252,3 +252,16 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 - Added `src/reid` model-independent appearance extraction contract, observation provenance, BGR crop validation, immutable L2-normalized embeddings and same-model cosine similarity.
 - No automatic identity linking, model weights, database writes, or new dependencies. Model fingerprint is supplied by the adapter; actual weight verification is deferred.
 - 31 focused mock-backed tests passed locally; full-suite and real-model validation remain pending. See `docs/REID_INTERFACE.md`.
+
+
+## Phase 9.2 — OSNet Integration (initial)
+
+- Researcher confirmed 1562 tests at Phase 9.1. Added a trusted TorchScript OSNet embedding adapter with SHA-256 verification, explicit CPU/CUDA selection, RGB preprocessing and validated output.
+- 41 focused tests passed (10 new); synthetic model only. Actual pretrained OSNet, CUDA hardware and full-suite validation remain outstanding. No dependencies or schema changes. See `docs/REID_OSNET.md` and `docs/verification/PHASE_9_2.md`.
+
+
+## Phase 9.2 — ExportedProgram revision
+
+- Supersedes the initial TorchScript adapter above with `torch.export.export`, `torch.export.save`, `torch.export.load` and `ExportedProgram.module()` using `.pt2` artifacts.
+- Fixed input contract, trusted digest verification and explicit device selection retained; export for the target device. No automatic identity links.
+- Local CPU PyTorch 2.10.0: 44 focused tests passed, one deserialization warning. Real OSNet, CUDA, PyTorch 2.16 and full suite remain unverified. Expected full total: 1575. See `docs/REID_OSNET.md`.
