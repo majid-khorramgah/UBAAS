@@ -15,7 +15,7 @@ class FixtureNet(torch.nn.Module):
 @pytest.fixture
 def config(tmp_path):
     path = tmp_path / 'fixture.pt2'
-    torch.export.save(torch.export.export(FixtureNet().eval(), (torch.ones(1, 3, 256, 128),)), path)
+    torch.export.save(torch.export.export(FixtureNet().eval(), (torch.ones(1, 3, 256, 128),), strict=False), path)
     return OSNetConfig(path, hashlib.sha256(path.read_bytes()).hexdigest(), 'fixture', dimension=3)
 
 
@@ -65,6 +65,6 @@ def test_exported_parameter_model(tmp_path, config):
         def forward(self, x):
             return x.mean(dim=(2, 3)) * self.weight
     path = tmp_path / 'parameter.pt2'
-    torch.export.save(torch.export.export(Net().eval(), (torch.ones(1, 3, 256, 128),)), path)
+    torch.export.save(torch.export.export(Net().eval(), (torch.ones(1, 3, 256, 128),), strict=False), path)
     with OSNetExtractor(replace(config, model_path=path, sha256=hashlib.sha256(path.read_bytes()).hexdigest())) as extractor:
         assert extractor.model.dimension == 3

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "architecture": "osnet_x1_0",
+  "architecture_source_sha256": "c7c1c29187d6330f859c91da229271531920464c7011aec13842a086b2263cae",
+  "version": "osnet-x1-0-msmt17",
+  "checkpoint_sha256": "15fa2471543770fca293de4d9a5080c24cdb11919c298ba4798fcc01c13882fd",
+  "export_sha256": "62c1247c636a6bc96774ac3216ff701387c2e16aff13c698b3de72b8699bfe66",
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "input_shape": [
+    1,
+    3,
+    256,
+    128
+  ],
+  "embedding_dimension": 512,
+  "export_strict": false,
+  "preprocessing": "rgb256x128-imagenet-v1",
+  "loaded_feature_tensors": 565,
+  "ignored_classifier_keys": [
+    "classifier.bias",
+    "classifier.weight"
+  ],
+  "repack": {
+    "source_sha256": "48df972f72887b95cf3b43b3a07c3a7d2398381aea0f9cae64a7ef11d512b727",
+    "repack_torch_version": "2.6.0+cpu"
+  },
+  "parity": {
+    "atol": 1e-05,
+    "rtol": 0.0001,
+    "probes": [
+      {
+        "max_abs_error": 0.0,
+        "cosine_similarity": 0.9999998211860657
+      },
+      {
+        "max_abs_error": 0.0,
+        "cosine_similarity": 1.0
+      },
+      {
+        "max_abs_error": 0.0,
+        "cosine_similarity": 1.0
+      }
+    ]
+  },
+  "adapter_embedding_norm": 0.9999999999999999,
+  "scope": "checkpoint and numerical export verification; not Re-ID accuracy"
+}

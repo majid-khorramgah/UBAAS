@@ -1,0 +1,6 @@
+{
+  "source_sha256": "48df972f72887b95cf3b43b3a07c3a7d2398381aea0f9cae64a7ef11d512b727",
+  "repack_torch_version": "2.6.0+cpu",
+  "checkpoint_sha256": "15fa2471543770fca293de4d9a5080c24cdb11919c298ba4798fcc01c13882fd",
+  "tensors": 567
+}

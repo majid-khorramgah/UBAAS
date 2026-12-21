@@ -502,3 +502,13 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 - Supersedes the initial TorchScript adapter above with `torch.export.export`, `torch.export.save`, `torch.export.load` and `ExportedProgram.module()` using `.pt2` artifacts.
 - Fixed input contract, trusted digest verification and explicit device selection retained; export for the target device. No automatic identity links.
 - Local CPU PyTorch 2.10.0: 44 focused tests passed, one deserialization warning. Real OSNet, CUDA, PyTorch 2.16 and full suite remain unverified. Expected full total: 1575. See `docs/REID_OSNET.md`.
+
+
+## Phase 9.2 Part 2 — Pretrained OSNet export and validation
+
+- Researcher confirmed the revised adapter on Windows with PyTorch 2.16.0+cpu: 44 focused and 1575 total tests passed.
+- Added the attributed native OSNet x1.0 architecture, SHA-256-gated checkpoint loading, strict feature-tensor validation, a local checkpoint-to-PT2 export CLI and a reproducible parity manifest. Only the optional training classifier is excluded. All 565 feature tensors loaded from the upstream MSMT17 checkpoint.
+- Export validation checks eager and reloaded outputs on three controlled probes and the production 512-dimensional normalized embedding contract. No model weights are bundled; no automatic downloads or identity linking, database migrations or new dependencies.
+- See `docs/REID_OSNET.md`, `docs/verification/PHASE_9_2.md` and `docs/verification/phase_9_2_osnet_export.json`. Recognition accuracy and CUDA remain to be evaluated. Next: Phase 9.3 — Appearance Feature Extraction.
+- PyTorch 2.16 rejects the older official checkpoint container in safe-loading mode. A separate one-time tensor-only repack produces the modern ZIP-format checkpoint without changing the main environment. The original source hash is preserved in provenance.
+- Final local Linux CPU verification using PyTorch 2.16.0+cpu and torchvision 0.29.2+cpu: 64 focused and 1595 full-suite tests passed (20 additional tests); one unrelated AnyIO deprecation warning. All 567 tensors survived repacking exactly, and all three export parity probes had zero maximum absolute error. Alembic check clean. Windows verification of this part remains pending.

@@ -106,3 +106,9 @@ data/exports/*
 
 .DS_Store
 Thumbs.db
+
+# OSNet exported programs and local export manifests
+*.pt2
+*.pth.tar
+models/reid/*.pt2.json
+.venv-osnet-legacy/
