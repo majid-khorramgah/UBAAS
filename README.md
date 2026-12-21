@@ -2545,3 +2545,16 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - Added **118 tests**, including native JSON validation, MOT parsing and real ByteTrack reference-alignment PostgreSQL integration. Full review regression: **1265 passed, 1 warning in 132.11 s**, including actual YOLO opt-in; Alembic check reported no new upgrade operations.
 - No new dependencies, database changes or model assets. See [Tracking Reference Datasets](docs/TRACKING_REFERENCE_DATASETS.md), [synthetic example](docs/examples/tracking_reference_dataset.example.json) and [verification record](docs/verification/PHASE_8_1.md).
 - Next: **8.2 — IDF1 and HOTA Evaluation**.
+
+
+### Phase 8.2 — IDF1 and HOTA Evaluation (2026-12-21)
+
+- Phase 8.1 Windows acceptance: 118 focused tests passed in 71.59 s and **1265 full tests passed in 125.51 s**; synthetic reference validation CLI returned the expected dataset hash and counts.
+- Added a tracker-independent, versioned IoU evaluation protocol with global identity matching (IDTP, IDFP, IDFN, IDP, IDR, IDF1) and 19-threshold HOTA, DetA, AssA, DetRe, DetPr, AssRe, AssPr, LocA and OWTA. Per-class metrics and class-isolated detection-weighted pooling retain counts and per-threshold results.
+- Default evaluation includes confirmed detection-associated boxes only. Tentative and predicted boxes are explicit opt-in choices; all exclusions are counted. Unobserved and removed observations never provide fabricated geometry. The evaluator preserves separate reference, tracker and research subject IDs.
+- Added provenance-checked, read-only evaluation of a completed persisted tracking run with dataset/reference hashes, run configuration, source detector details and coverage. JSON evaluation CLI supports synthetic demonstration and real aligned runs.
+- Independently compared the implementation against TrackEval 1.3.0 on **300 synthetic scenes / 70,200 scalar comparisons** (maximum absolute difference 2.22e-16, tolerance 1e-12).
+- Added **83 tests**; complete review regression: **1348 passed, 1 external pytest-plugin warning in 13.83 s**. Alembic check clean.
+- Added SciPy as an explicit direct dependency in the single requirements.txt; no new model assets, schema or migration. The demonstration is mathematical verification, not real-world tracking/behaviour performance or official MOTChallenge benchmarking. Long-interval resource limits and dataset-wide aggregation remain later work.
+- See [Tracking Evaluation](docs/TRACKING_EVALUATION.md) and [verification record](docs/verification/PHASE_8_2.md).
+- Next: **8.3 — ID Switch and Fragmentation Analysis**.
