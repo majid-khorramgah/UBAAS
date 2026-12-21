@@ -2405,3 +2405,84 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - No dependency, schema or migration changes. Actual MOT, trajectory/track storage, subject assignment, accuracy and long-video performance remain subsequent work.
 - See [Tracking service](docs/TRACKING_SERVICE.md).
 - Next: **7.4 — ByteTrack Integration**.
+
+### Phase 7.4 — ByteTrack Integration (2026-12-21)
+
+- User-reported Windows regression at Phase 7.3: 814 passed in 24.69 s.
+- Implemented ByteTrackConfig and actual Ultralytics BYTETracker adapter consuming existing DetectionResult and returning verified TrackingResult through TrackerInterface and TrackingService.
+- Added local tracker ID allocation, original detection ordinal propagation across confidence subsets/class filtering, validated/clipped XYXY estimates, exact original class and detector confidence, and no fabricated tracking confidence.
+- Internal ByteTrack high/low score associations, Kalman motion, empty-frame aging, recovery and reset tested with real backend. Only confirmed detection-associated results are emitted; explicit lost/removed/predicted output and lifecycle review remain Phase 7.6.
+- Updated the single requirements.txt with lap>=0.5.12,<1 and packaging>=23 (version checking); preserved existing YOLO configuration defaults. ByteTrack tests verified with Ultralytics 8.3.0, 8.3.200 and 8.4.251.
+- Added 102 non-weight tests and one opt-in actual YOLO plus actual ByteTrack test. Final full review regression: **917 passed in 34.03 s**.
+- No schema or migration changes. Research accuracy, real-video evaluation, BoT-SORT, explicit lifecycle output, persistence and identity review remain subsequent work.
+- See [ByteTrack integration](docs/BYTETRACK.md).
+- Next: **7.5 — BoT-SORT Integration**.
+
+---
+
+## 31. Research Alignment — Automated Health-Related Behavioural Observation
+
+**Research basis (reviewed 2026-12-21):** [Automating behavioural observation to understand the effects of the environment on health](https://www.findaphd.com/phds/project/?p201308).
+
+This research description informs the scientific priorities of UBAAS independently of any specific institution or supervisory team. Its central application is to measure observable, health-related behaviour in public space at scale and use those observations to evaluate environmental change. Detection, tracking, trajectory analysis and human-supervised annotation are enabling capabilities rather than the final research outcome. UBAAS remains a general-purpose, extensible research platform.
+
+This section adds research acceptance requirements to the existing 23-phase engineering roadmap (Section 29). It does not replace existing objectives, change phase numbering, or claim that the requirements below are implemented or scientifically validated.
+
+### 31.1 MOHAWk-Compatible Observation Profile
+
+The priority research profile is compatibility with MOHAWk (Method for Observing pHysical Activity and Wellbeing), a structured observational instrument. The required domains include physical activity, interaction with other people, and taking notice of the surroundings.
+
+- Retain the existing editable Ethogram. In Phases 12–13, add an optional protocol-specific, versioned profile with operational definitions, coding rules, inclusion/exclusion criteria and mappings from UBAAS event categories to MOHAWk observations. Do not equate the current generic Ethogram with a validated MOHAWk codebook.
+- Support simultaneous observations across distinct behavioural dimensions where the protocol permits them; distinguish visible interaction from simple co-presence, and observable indicators of engagement with the surroundings from unobservable attention, intention or emotion.
+- Represent the protocol-defined observation unit, target area, time window or sampling scheme, eligibility and uncertainty. Distinguish an observed absence from an unassessable, missing or occluded observation. Include eligible stationary people and other modes of activity, not only people who are moving.
+- Produce protocol-compatible counts and summaries without double-counting people across frames or overlapping tracks. Retain the link from each summary to its original video, observation unit and approved annotation version.
+- Finalise the exact codebook, observation procedure, activity categories and reference annotation rules only after reviewing the authoritative MOHAWk materials and applicable research papers. This project description alone is not sufficient to specify them.
+
+### 31.2 Study 1 — Development of an Automated Observation System
+
+Build on the existing detection/tracking, behaviour recognition and human-in-the-loop modules to recognise protocol-defined behaviours from permitted, previously recorded and expert-coded video. Preserve both subject-centred visual evidence and relevant scene/group context for spatiotemporal action and interaction recognition.
+
+- In Phase 14, compare existing pose/temporal baselines with adaptable open-source pretrained video foundation models. Consider multimodal language-and-video models as optional experimental backends if they are suitable for the research task. Keep interfaces model-independent; do not make a particular large model or external API a prerequisite.
+- Preserve evidence intervals, model/dataset versions and prediction uncertainty. Use the existing review queue for ambiguous and low-confidence cases, with explicit abstention rather than a forced label where the available evidence is insufficient.
+- For model development, use approved expert-coded reference observations and document their protocol, eligibility and provenance. Use legitimately accessible existing footage where permitted; availability of external datasets is not assumed.
+
+### 31.3 Study 2 — Independent Validation, Robustness and Bias Assessment
+
+Establish scientific validity against independent expert manual coding, beyond software tests and detection/tracking benchmark scores.
+
+- In Phases 15–16 and 23, reserve an independent expert-coded test partition. Prevent leakage by grouping related footage, subjects, clips and observation sites as appropriate. Do not use the test labels for model fitting, active learning, prompt tuning or threshold selection; seal reference labels and model configurations before the final test.
+- Match predictions and references on the protocol-defined observation units. In addition to existing per-class classification measures, implement appropriate agreement and aggregate count/rate error measures (for example, Cohen's kappa where applicable, count MAE and signed bias). Report uncertainty intervals, sample sizes, denominators, missingness and coverage where applicable.
+- In Phases 16–17 and 21–23, capture relevant recording context: location, camera viewpoint, crowding/density, illumination and weather. Evaluate held-out locations and reported context strata, analyse errors systematically and examine differences in performance and review burden. Treat unknown contextual attributes explicitly; do not infer sensitive personal traits simply to populate a bias audit.
+- Measure predictive uncertainty and calibration where appropriate; assess the accuracy–coverage trade-off under review or abstention. Compare unreviewed automation, researcher-assisted outcomes and independent reference coding on matching units, including correction burden and time saved against manual coding. Define acceptance thresholds and when expert review is required before final testing; do not presume universal reliability.
+
+### 31.4 Study 3 — Real-World Environmental Intervention Evaluation
+
+Use independently validated observation outputs to support a natural-experiment study of an urban environmental change. A key design is measurement at both an intervention site and a matched comparison site, before and after the change. Examples include altered walking or cycling facilities, seating, planting and other public-space improvements.
+
+- In Phases 16–17 and 19–20, support stable site identifiers, intervention metadata and dates, site role (intervention/comparison), study period (before/after), actual recording date/time where available, observation windows, context and recorded effort/exposure. Keep original video-relative timestamps and all existing segment references.
+- Export comparable behaviour outcomes by site and period, with protocol-defined counts, proportions or rates, observation denominators and missing/uncertain data indicators. Use equivalent observation definitions and comparable time windows at all sites; retain full analytical provenance.
+- In Phase 23, support transparent comparison of change over time between intervention and comparison sites, with appropriate statistical uncertainty and consideration of contextual differences and confounding. A difference-in-differences analysis is one possible downstream method if its design assumptions are justified; it is not prescribed by the project description.
+- Interpret the results as changes in observed behaviour relevant to health and public-space use. UBAAS does not diagnose health conditions or establish causal health effects from video alone.
+
+### 31.5 Responsible AI and Reusable Research Outputs
+
+Apply the existing privacy and reproducibility principles (Section 22) to this research profile: minimise personal data collection, retained images and appearance features; use pseudonymous research identifiers scoped to the task, restrict access and sharing, and avoid unnecessary cross-recording identification. Person re-identification remains a separate, optional research capability, not a prerequisite for protocol-level behavioural counts. Process recordings and use local or external model services only within the approved data-governance arrangement.
+
+The publication strategy retains behaviour recognition as its initial priority. Evidence should characterise performance, generalisation, limitations, review effort and the practical value of environmental-intervention analysis. Prepare a reusable software and reproducibility release as a goal, subject to the project licence decision (Section 27) and authorisation for sharing media, labels, model assets and other restricted research data.
+
+### 31.6 Integration with the Existing 23-Phase Roadmap
+
+The following are targeted additions to existing phase acceptance criteria, not new top-level phases.
+
+| Existing phase | Additional research acceptance focus |
+|---|---|
+| 7–11 — Tracking, evaluation, identity and trajectories | Maintain the original tracking plan; support behaviour evidence continuity and capture tracking-related observation error without requiring persistent person identity. |
+| 12–13 — Behaviour annotation | Add a versioned MOHAWk-compatible profile, independent behavioural dimensions, protocol observation units and expert coding. |
+| 14–15 — Recognition and human-in-the-loop learning | Compare suitable video foundation models and context-aware interaction approaches; assess uncertainty, abstention and researcher review. |
+| 16 — Dataset management | Retain expert reference provenance, independent held-out sites, observation context and study assignment. |
+| 17 — Spatial and temporal analysis | Add protocol-level counts/rates, context-stratified analysis and matched-site before/after study summaries. |
+| 18–20 — GUI, persistence and export | Expose profile and review controls; persist and export observation protocols, context, study metadata, counts and provenance. |
+| 21–22 — Quality assurance and documentation | Verify aggregate calculations, missingness handling, reference isolation, contextual performance reports and data-minimisation controls; document limitations and reproducible use. |
+| 23 — Research validation and publication | Map studies to system development, independent expert validation and an environmental-intervention evaluation; prioritise observable behaviour and report evidence rather than assumed scientific validity. |
+
+No completed engineering phase needs to be redesigned merely to adopt this research focus. Proceed with Phase 7.5 — BoT-SORT Integration under the existing plan. Review any necessary schema extensions when the corresponding research requirements are implemented; do not create speculative migrations or prescribe an unverified MOHAWk codebook now.
