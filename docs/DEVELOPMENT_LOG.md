@@ -240,3 +240,26 @@ Run tracking model and complete regression tests. See docs/TRACKING_MODELS.md. N
 ### Acceptance / next
 
 Run interface/exception tests and full regression. See docs/TRACKER_INTERFACE.md. Next: **7.3 Tracking Service**.
+
+## Phase 7.3 — Tracking Service (2026-12-21)
+
+### Implementation
+
+- Implemented TrackingService as synchronous, model-independent orchestration, accepting DetectionResult/TrackingInput or running the existing DetectionService on original FrameInput.
+- Added cross-frame preflight: default contiguous index sequence, explicit fixed stride, strictly increasing original timestamps, stable frame dimensions and detection model name; true empty results are forwarded.
+- Added exclusive tracker adoption after successful reset, optional borrowed detector, immutable successful-prefix progress counters, lazy iterator with session/interleaving checks, and terminal cleanup.
+- Failed stateful backend update or invalid output blocks subsequent updates until reset. Detector/input/sequence errors prior to tracker advancement retain the successful prefix.
+- Source/video identity and checkpoint consistency beyond model name remain caller responsibilities. No decoder loop, actual MOT adapter, track persistence, identity approval or GUI work in this phase.
+
+### Actual verification
+
+- User-reported Windows full suite for 7.2: **727 passed in 58.77 s**.
+- New offline suite: **86 passed in 0.52 s**. With the opt-in genuine YOLO11n CPU connection test: **87 passed in 8.05 s**.
+- Final review regression: **814 passed, 1 warning in 28.70 s**, using a disposable UTF-8 PostgreSQL 16.2 database and previous YOLO weights/sample settings. The warning originates from the installed anyio pytest plugin using a deprecated pytest alias.
+- Existing migrations applied; Alembic check reported no new upgrade operations. No package or schema change.
+- With no real-model opt-in, the five genuine-model tests (four existing and one new) are expected to skip; 809 offline/full non-opt-in tests remain.
+- Phase 7.3 Windows acceptance, real multi-object tracking accuracy, GPU and long-video performance remain unverified.
+
+### Acceptance / next
+
+Run the tracking service suite and full regression. See docs/TRACKING_SERVICE.md. Next: **7.4 ByteTrack Integration**.

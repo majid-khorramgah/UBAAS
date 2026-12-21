@@ -85,3 +85,10 @@ verification status; they do not imply a public release or scientific validation
 - Added optional image capability, automatic session namespace, reset-required error protection, context cleanup and typed tracking errors with preserved causes.
 - Added 92 offline contract tests; full review regression: 727 passed in 14.48 s. Prior Windows regression confirmed: 635 passed in 49.44 s.
 - No schema, migration or package changes; tracking service and concrete algorithms remain later stages.
+
+### Phase 7.3 — Tracking Service (2026-12-21)
+
+- Added sequential TrackingService with precomputed and raw-frame detection inputs, original metadata validation, strict ordering/fixed stride, reset isolation, streaming iteration and progress snapshots.
+- Added explicit tracker ownership and borrowed detector lifecycle, failure containment and iteration guards.
+- Added 86 offline tests and one opt-in real YOLO detection-to-contract-double integration test. Full review regression: 814 passed in 28.70 s. Prior Windows regression: 727 passed in 58.77 s.
+- No schema, requirements or migration changes; concrete tracker algorithms remain subsequent work.

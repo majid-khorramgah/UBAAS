@@ -152,3 +152,18 @@ metadata/associations are validated. Failed backend updates or invalid
 outputs require successful reset before reuse; no automatic retry is done.
 The next service will own cross-frame continuity and sequence policy.
 See [Tracker interface](TRACKER_INTERFACE.md).
+
+## 13. Phase 7.3 tracking service implementation update
+
+TrackingService connects existing DetectionService or precomputed results to
+TrackerInterface. For raw FrameInput it checks sequence metadata before
+inference and forwards the exact detector result plus matching source frame.
+For existing evidence it normalizes DetectionResult or TrackingInput. The
+default sequence is contiguous, with explicit fixed stride available for
+sampled inputs; timestamps strictly increase. True empty detection results
+are forwarded and missing frames are not synthesized. The original source
+frame metadata is preserved. Reset starts an independent tracker session,
+clearing successful-prefix progress. Source identity and exact detector
+configuration must still be managed by the caller. No track storage or
+research identity mapping is performed.
+See [Tracking service](TRACKING_SERVICE.md).

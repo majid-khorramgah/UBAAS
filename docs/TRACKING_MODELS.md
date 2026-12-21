@@ -242,3 +242,12 @@ original association evidence, tracker name and current session. Backend
 failures/invalid outputs require reset before reuse. No model fields have
 changed. See [Tracker interface](TRACKER_INTERFACE.md). Phase 7.1 Windows
 acceptance was confirmed by the user: 635 passed in 49.44 s.
+
+## Phase 7.3 service update
+
+TrackingService now enforces cross-frame ordering, fixed stride, strictly
+increasing timestamps, stable dimensions and detection-model name per
+execution. It consumes the existing models unchanged and reports immutable
+frame-wise progress; it does not infer a subject identity or treat repeated
+tracker IDs as a count of unique research participants. See
+[Tracking service](TRACKING_SERVICE.md).

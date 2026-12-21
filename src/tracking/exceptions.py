@@ -14,7 +14,7 @@ class MissingTrackingImageError(InvalidTrackingInputError):
 
 
 class TrackingSequenceError(InvalidTrackingInputError):
-    """A future sequential tracking service has rejected frame order/timing."""
+    """The sequential tracking service has rejected frame order or source metadata."""
 
 
 class InvalidTrackingResultError(TrackingError):

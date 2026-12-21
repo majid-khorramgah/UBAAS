@@ -219,3 +219,13 @@ python -m pytest tests/ -q
 
 Next: **7.3 — Tracking Service** (sequence validation, orchestration,
 session ownership and progress of tracking updates).
+
+## Phase 7.3 orchestration update
+
+The service described as future above is now implemented in
+[Tracking service](TRACKING_SERVICE.md). It adopts a tracker after successful
+reset and owns its update/reset/close lifecycle; TrackingSequenceError is
+emitted by service-level frame ordering and metadata checks, not the
+per-frame interface. Original tracker session tokens scope every result.
+The base interface remains independent of actual MOT algorithms and
+sequence rules.

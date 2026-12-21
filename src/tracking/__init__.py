@@ -26,7 +26,11 @@ from src.tracking.exceptions import (
 )
 from src.tracking.interfaces import TrackerInterface, normalize_tracking_input
 
+from src.tracking.tracking_service import TrackingProgress, TrackingService
+
 __all__ = [
+    "TrackingService",
+    "TrackingProgress",
     "TrackerInterface",
     "normalize_tracking_input",
     "TrackingError",
