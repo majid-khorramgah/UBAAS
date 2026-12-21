@@ -2502,3 +2502,20 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - No dependency, model asset, schema or migration changes. Actual natural-video performance, scientific tracking/behaviour validation and GUI selection remain later work.
 - See [BoT-SORT integration](docs/BOTSORT.md).
 - Next: **7.6 — Track Lifecycle and Empty-Frame Handling**.
+
+
+### Phase 7.6 — Track Lifecycle and Empty-Frame Handling
+
+- User-confirmed Phase 7.5 Windows regression: 1015 passed in 60.04 s.
+- Added optional lifecycle reporting for ByteTrack and BoT-SORT:
+  tentative, tracked, lost, removed and reactivation transitions.
+- Preserved default confirmed-only behaviour for backward compatibility.
+- Retained original detection associations and timestamps.
+- Lost and removed observations carry no fabricated current evidence.
+- Missing detections do not prove physical occlusion or absence.
+- Added session-scoped transition history through TrackingResult,
+  reset isolation and empty-frame lifecycle tests.
+- No dependency changes, new model assets or database migration.
+- Regression verification is required before accepting this milestone.
+- See [Track Lifecycle](docs/TRACK_LIFECYCLE.md).
+- Next: **7.7 — Tracking Persistence and Integration Tests**.
