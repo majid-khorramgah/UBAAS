@@ -210,3 +210,11 @@ large-scale throughput and abrupt-crash recovery are not verified.
 Next: **6.3.4 — Video Detection Pipeline**: connect source decoding, bounded
 inference batches, progress/cancellation and this persistence service over a
 video, with explicit timestamp/frame-selection policy.
+
+## Phase 6.3.4 integration update
+
+VideoDetectionPipeline now uses this service for short bounded transactions
+around sequential decoding and inference, with source hash, selection policy,
+committed progress and cooperative cancellation. See
+[Video detection pipeline](VIDEO_DETECTION_PIPELINE.md). The previous Windows
+acceptance was confirmed by the user: 401 passed in 73.23 s.

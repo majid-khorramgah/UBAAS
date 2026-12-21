@@ -57,3 +57,10 @@ verification status; they do not imply a public release or scientific validation
 - Added managed-run completion/failure/cancellation with preservation of the original exception and already committed batches.
 - Added 44 tests, including actual YOLO output persistence/round-trip and two-thread concurrency checks; full review regression: 401 passed in 5.78 s.
 - Prior Windows baseline confirmed: 357 passed in 36.08 s. Schema and consolidated requirements unchanged.
+
+### Phase 6.3.4 — Video Detection Pipeline (2026-12-21)
+
+- Added sequential imported-video detection pipeline with explicit frame range/stride/cap, original source metadata and bounded result batches.
+- Added source hash/metadata checks, committed progress, cooperative cancellation, lifecycle failure handling and optional YOLO CLI.
+- Added 43 tests, including genuine YOLO CPU inference from sampled video frames through PostgreSQL, CLI routing and cancellation/failure paths.
+- Full review regression: 444 passed in 7.15 s. Prior Windows regression confirmed: 401 passed in 73.23 s. No schema or package changes.

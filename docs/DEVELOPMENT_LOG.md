@@ -151,3 +151,26 @@ Run Alembic current/check and repository/full test suites against the existing m
 ### Acceptance / next
 
 Run current/check, provenance/service tests and complete regression with the same prior YOLO opt-in. See docs/DETECTION_PERSISTENCE_SERVICE.md. Next: **6.3.4 Video Detection Pipeline**.
+
+## Phase 6.3.4 — Video Detection Pipeline (2026-12-21)
+
+### Implementation
+
+- Implemented synchronous VideoDetectionPipeline using actual imported Video.file_path, existing playback engine, DetectionService and persistence service.
+- Added frame range/relative stride/cap, validation against imported metadata, lazy selection, original indices and explicitly nominal-FPS timestamps. No VFR PTS reconstruction.
+- Hash actual source, capture model provenance and selection configuration, use bounded batches; report committed progress only. Failed or cancelled runs retain prior committed data.
+- Added generic API, YOLO convenience entry point and explicit database-writing CLI with JSON report.
+- No new migration, dependency or Docker change; source bytes and GUI unchanged. Background worker, crash recovery and evaluation are subsequent work.
+
+### Actual verification
+
+- User-reported Windows regression at 6.3.3: 401 passed in 73.23 s.
+- Disposable PostgreSQL 16.2 UTF-8 test database with existing migrations; Alembic check found no new upgrade operations.
+- New pipeline suite: **43 passed in 4.51 s**. Complete regression: **444 passed in 7.15 s** with real YOLO11n CPU checkpoint/sample opt-in.
+- Real pipeline test: generated five-frame video, inferred frames 0, 2, 4, verified nominal timestamps 0, 0.2, 0.4, two batch commits, persisted raw results and SHA-256 provenance.
+- Deterministic tests covered selection, progress, source/decoder mismatches, cancellation, rollback, cleanup and CLI paths. CLI help also executed successfully.
+- Test projects use committed fixtures with per-project cleanup. Dedicated development/test database required; production data, Windows phase acceptance, VFR, GPU and long video throughput not verified in review.
+
+### Acceptance / next
+
+Run Alembic current/check, pipeline-specific and full regression; optional CLI smoke on a known imported test video as documented in docs/VIDEO_DETECTION_PIPELINE.md. Next: **6.3.5 Detection Evaluation**.

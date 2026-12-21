@@ -13,7 +13,17 @@ from src.services.detection_persistence_service import (
     SavedDetectionFrame, InvalidDetectionRunStateError, DetectionRunCancelled,
 )
 
+from src.services.video_detection_pipeline import (
+    VideoDetectionPipeline, VideoDetectionOptions, VideoDetectionProgress,
+    VideoDetectionReport, VideoDetectionPipelineError,
+)
+
 __all__ = [
+    "VideoDetectionPipeline",
+    "VideoDetectionOptions",
+    "VideoDetectionProgress",
+    "VideoDetectionReport",
+    "VideoDetectionPipelineError",
     "DetectionPersistenceService",
     "DetectionRunState",
     "DetectionRunSummary",

@@ -155,3 +155,13 @@ hashes and configuration before inference. A genuine YOLO11n CPU result has
 been persisted and reconstructed in a disposable PostgreSQL test. See
 [Detection persistence service](DETECTION_PERSISTENCE_SERVICE.md) for API,
 commands, verification and the remaining video-pipeline/PTS limitations.
+
+## Phase 6.3.4 — Video pipeline integration
+
+The new VideoDetectionPipeline connects sequential video decoding, original
+frame index/nominal timestamp, DetectionService and committed batches. It
+provides source provenance, selection options, progress and cancellation,
+plus an explicit database-writing YOLO CLI for a registered video. Genuine
+sampled-video CPU inference and PostgreSQL persistence were verified. See
+[Video detection pipeline](VIDEO_DETECTION_PIPELINE.md) for use, acceptance
+and limits; exact VFR PTS and research evaluation remain separate tasks.
