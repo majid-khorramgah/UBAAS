@@ -189,3 +189,11 @@ Actual verification (2026-12-21):
 - Without opt-in weights, one new and four prior real-model tests are
   expected to skip. Windows acceptance for this phase remains pending.
 - Next: **7.4 — ByteTrack Integration**.
+
+## Phase 7.4 concrete backend update
+
+The service can now adopt ByteTrackTracker(ByteTrackConfig()) as the first
+actual MOT algorithm. It remains unchanged and owns the adapter's lifecycle.
+For low-confidence recovery align the detector threshold with the ByteTrack
+low threshold explicitly; no global detector default changed. See
+[ByteTrack](BYTETRACK.md) for executable usage, compatibility and tests.

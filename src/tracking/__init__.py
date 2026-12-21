@@ -28,7 +28,12 @@ from src.tracking.interfaces import TrackerInterface, normalize_tracking_input
 
 from src.tracking.tracking_service import TrackingProgress, TrackingService
 
+from src.tracking.bytetrack_config import ByteTrackConfig
+from src.tracking.bytetrack_tracker import ByteTrackTracker
+
 __all__ = [
+    "ByteTrackConfig",
+    "ByteTrackTracker",
     "TrackingService",
     "TrackingProgress",
     "TrackerInterface",

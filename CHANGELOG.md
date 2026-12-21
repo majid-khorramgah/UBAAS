@@ -92,3 +92,10 @@ verification status; they do not imply a public release or scientific validation
 - Added explicit tracker ownership and borrowed detector lifecycle, failure containment and iteration guards.
 - Added 86 offline tests and one opt-in real YOLO detection-to-contract-double integration test. Full review regression: 814 passed in 28.70 s. Prior Windows regression: 727 passed in 58.77 s.
 - No schema, requirements or migration changes; concrete tracker algorithms remain subsequent work.
+
+### Phase 7.4 — ByteTrack Integration (2026-12-21)
+
+- Added validated class-specific ByteTrack configuration and concrete Ultralytics BYTETracker adapter through the existing tracker interface/service.
+- Preserved session-local IDs, detector ordinals through candidate filtering, exact original evidence and bounded estimated geometry. Genuine empty frames advance backend aging; confirmed detection-associated rows only at this stage.
+- Added LAP solver and explicit packaging dependency to the single requirements.txt. No migration. Added 103 tests; final review regression: 917 passed in 34.03 s; prior Windows regression: 814 passed in 24.69 s.
+- Verified older/current backend interfaces and actual YOLO-to-ByteTrack interoperability; scientific tracking performance remains unmeasured.

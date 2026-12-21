@@ -263,3 +263,26 @@ Run interface/exception tests and full regression. See docs/TRACKER_INTERFACE.md
 ### Acceptance / next
 
 Run the tracking service suite and full regression. See docs/TRACKING_SERVICE.md. Next: **7.4 ByteTrack Integration**.
+
+## Phase 7.4 — ByteTrack Integration (2026-12-21)
+
+### Implementation
+
+- Added immutable validated ByteTrackConfig and ByteTrackTracker backed by the genuine Ultralytics BYTETracker instance. Consumes existing standardized detections/optional original-frame wrapper without re-running YOLO or requiring tracker weights.
+- Configured one detector class per execution, default COCO person (0). Filtered candidate ordinals are preserved through both confidence subsets and mapped to exact original detection evidence; confirmed track boxes clipped to original frame bounds, invalid rows fail closed.
+- Implemented per-instance ID allocation across old/global and new/local-counter backend APIs, independent resets and correct empty-frame forwarding. Backend computes its own association/motion/internal aging. Explicit lost/removed/predicted domain observations remain planned for Phase 7.6.
+- Updated single requirements.txt with lap>=0.5.12,<1 and packaging>=23 for dependency version validation, maintaining all prior requirements.
+- Documented detector confidence threshold alignment, original timestamps, fixed stride vs. sampled motion units, caller-owned detector, model provenance and limitations.
+
+### Actual verification
+
+- User-reported previous Windows suite: 814 passed in 24.69 s.
+- New test suites with actual YOLO11n CPU opt-in and actual ByteTrack: **103 passed in 8.16 s**, Ultralytics 8.4.251, lap 0.5.14, NumPy 2.3.5.
+- Isolated version compatibility runs with Ultralytics 8.3.0: 102 passed, 1 skipped in 4.50 s; Ultralytics 8.3.200: 102 passed, 1 skipped in 3.33 s. Used NumPy 1.26.4/OpenCV 4.11.0 for those older installs; actual MOT synthetic sequence tests ran, only the opt-in YOLO test skipped.
+- Final review regression: **917 passed, 1 warning in 34.03 s** with UTF-8 PostgreSQL 16.2, real-model opt-in enabled, and Ultralytics 8.4.251. The warning originates in the environment's anyio pytest plugin.
+- Existing migrations applied; Alembic check reported no new upgrade operations. With weights opt-in unset, six genuine YOLO tests across the project are expected to skip (911 non-opt-in tests).
+- No scientific benchmark accuracy, long natural-video tracking performance, Windows stage acceptance, GPU performance or every possible Ultralytics version certified. The real-model test uses repeated frames; synthetic moving detections verify MOT contract behavior but are not a research dataset.
+
+### Acceptance / next
+
+Install requirements, run the two ByteTrack suites, and run all tests. See docs/BYTETRACK.md. Next: **7.5 BoT-SORT Integration**.

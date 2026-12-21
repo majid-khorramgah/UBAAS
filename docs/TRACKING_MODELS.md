@@ -251,3 +251,12 @@ execution. It consumes the existing models unchanged and reports immutable
 frame-wise progress; it does not infer a subject identity or treat repeated
 tracker IDs as a count of unique research participants. See
 [Tracking service](TRACKING_SERVICE.md).
+
+## Phase 7.4 ByteTrack adapter update
+
+The first concrete tracker adapter now emits TrackingResult using the
+existing model contracts. Confirmed ByteTrack rows use original detector
+association, class and confidence, and bounded tracker-estimated geometry.
+Independent tracking confidence remains None; visibility remains UNKNOWN.
+Internal lost/removed state is not yet surfaced in domain output (Phase
+7.6). No research identity is assigned. See [ByteTrack](BYTETRACK.md).

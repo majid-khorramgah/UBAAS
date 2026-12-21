@@ -176,3 +176,13 @@ are not ground truth. Reports include scope, provenance and deterministic
 fingerprints. See [Detection evaluation](DETECTION_EVALUATION.md) for
 schema, metrics, usage and limitations. Real research accuracy remains
 unmeasured.
+
+## Phase 7.4 — Detection to ByteTrack
+
+ByteTrack consumes the exact existing DetectionResult, with original
+frame number/timestamp and detector evidence. To make the second low-score
+association stage meaningful, set YOLODetectorConfig(confidence_threshold=0.1)
+for the default ByteTrack low threshold of 0.1, or select a suitable pair
+of thresholds for the dataset. This is an explicit run setting; the
+existing YOLO default is not changed. Record the chosen configurations
+for reproducible research. See [ByteTrack integration](BYTETRACK.md).

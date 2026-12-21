@@ -229,3 +229,11 @@ emitted by service-level frame ordering and metadata checks, not the
 per-frame interface. Original tracker session tokens scope every result.
 The base interface remains independent of actual MOT algorithms and
 sequence rules.
+
+## Phase 7.4 implementation update
+
+ByteTrackTracker now implements the actual Ultralytics BYTETracker backend
+through this abstract interface. It does not need images, preserves exact
+original detection evidence and isolated session-scoped IDs, and emits
+confirmed detection-associated observations. See [ByteTrack](BYTETRACK.md)
+for backend compatibility, configuration, initialization and failure policy.

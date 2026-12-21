@@ -1,7 +1,7 @@
 # ==========================================
 # UBAAS - Project Dependencies
 # Urban Behaviour Analysis and Annotation System
-# Development Stage: 6.3.1
+# Development Stage: 7.4
 # Python: 3.11+
 # ==========================================
 
@@ -38,3 +38,7 @@ torchvision>=0.21,<1
 
 # 9. Object Detection
 ultralytics>=8.3,<9
+
+# 10. Multi-Object Tracking (Ultralytics ByteTrack / BoT-SORT)
+lap>=0.5.12,<1
+packaging>=23

@@ -167,3 +167,15 @@ clearing successful-prefix progress. Source identity and exact detector
 configuration must still be managed by the caller. No track storage or
 research identity mapping is performed.
 See [Tracking service](TRACKING_SERVICE.md).
+
+## 14. Phase 7.4 ByteTrack adapter implementation update
+
+Actual Ultralytics ByteTrack now consumes standardized DetectionResult
+through TrackerInterface and TrackingService. One configured detector
+class is selected per execution; filtered input indices are mapped through
+the confidence subsets back to original DetectionResult ordinals.
+Detector score/class/name remain exact original evidence. Empty actual
+detector frames advance backend state. To enable low-confidence association,
+configure the detector threshold to retain candidates down to the
+ByteTrack lower threshold; previous global detector defaults remain unchanged.
+See [ByteTrack integration](BYTETRACK.md).
