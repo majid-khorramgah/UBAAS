@@ -218,3 +218,25 @@ Run Alembic current/check, evaluation and full test suites. See docs/DETECTION_E
 ### Acceptance / next
 
 Run tracking model and complete regression tests. See docs/TRACKING_MODELS.md. Next: **7.2 Tracker Interface and Exceptions**.
+
+## Phase 7.2 — Tracker Interface and Exceptions (2026-12-21)
+
+### Implementation
+
+- Implemented TrackerInterface abstract backend hooks and common guarded update/reset/close methods; normalized raw or wrapped detector input and optional matching image requirement.
+- Validated returned domain result and tracker/session identity, exact input frame metadata and original detection evidence. Forwarded true empty detector frames.
+- Added UUID session namespace generation and rotation on successful reset. Failed/interrupted backend update or invalid result blocks further updates until successful reset; input preflight errors do not poison a session.
+- Added typed error hierarchy, cause preservation, terminal close and context-manager cleanup that retains primary failures.
+- Existing domain models, database, video pipeline and requirements unchanged. No concrete tracker or sequence-level orchestration yet.
+
+### Actual verification
+
+- User-reported Windows full suite for 7.1: 635 passed in 49.44 s.
+- New offline interface/exception tests: **92 passed in 0.49 s**. Complete review suite: **727 passed in 14.48 s** on disposable PostgreSQL 16.2 UTF-8 with previous real YOLO11n CPU opt-in.
+- Existing migrations applied; Alembic check reported no new upgrade operations.
+- Verified abstract hooks, capabilities and image validation, empty-frame forwarding, input/output evidence/session checks, exceptions, failure/reset recovery, interruption and context close behavior using fake adapters.
+- Real tracker algorithms, chronological sequence enforcement, performance, actual resource release on GPU and phase Windows acceptance remain unverified.
+
+### Acceptance / next
+
+Run interface/exception tests and full regression. See docs/TRACKER_INTERFACE.md. Next: **7.3 Tracking Service**.

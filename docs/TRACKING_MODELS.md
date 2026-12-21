@@ -230,3 +230,15 @@ python -m pytest tests/ -q
 ```
 
 Next: **7.2 — Tracker Interface and Exceptions**.
+
+## Phase 7.2 interface integration update
+
+TrackerInterface now owns generation of the opaque session namespace token
+on initialization and rotation after a successful reset; the future
+TrackingService should use this token rather than create a separate one.
+The public update accepts DetectionResult (with optional matching
+FrameInput) or TrackingInput; output validation checks inherited metadata,
+original association evidence, tracker name and current session. Backend
+failures/invalid outputs require reset before reuse. No model fields have
+changed. See [Tracker interface](TRACKER_INTERFACE.md). Phase 7.1 Windows
+acceptance was confirmed by the user: 635 passed in 49.44 s.

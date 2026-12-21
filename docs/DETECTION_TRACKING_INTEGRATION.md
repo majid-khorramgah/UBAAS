@@ -140,3 +140,15 @@ Track ID or Subject ID. Cross-frame sequence/lifecycle/identity management
 is not implemented by single-frame domain models. Existing detection pipeline
 and database remain unchanged. See [Tracking models](TRACKING_MODELS.md) for
 the actual fields, invariants, examples, verification and acceptance.
+
+## 12. Phase 7.2 interface implementation update
+
+The shared TrackerInterface now defines update(detection_result, *, frame=None)
+accepting either a DetectionResult or TrackingInput, and guarded reset/close.
+A requires_image capability lets pixel-dependent trackers require the actual
+matching FrameInput. True empty detection frames are forwarded to the
+backend. A base-generated session token is used for result scope, and output
+metadata/associations are validated. Failed backend updates or invalid
+outputs require successful reset before reuse; no automatic retry is done.
+The next service will own cross-frame continuity and sequence policy.
+See [Tracker interface](TRACKER_INTERFACE.md).

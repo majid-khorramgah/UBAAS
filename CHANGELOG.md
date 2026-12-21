@@ -78,3 +78,10 @@ verification status; they do not imply a public release or scientific validation
 - Added explicit evidence sources, lifecycle states, visibility and separate detector/tracker confidence, exact source metadata/association checks and empty-frame handling.
 - Added 115 offline tests; full review regression: 635 passed in 9.76 s. Prior Windows regression confirmed: 520 passed in 61.25 s.
 - No schema, migration or package changes; backend interfaces and algorithms remain subsequent work.
+
+### Phase 7.2 — Tracker Interface and Exceptions (2026-12-21)
+
+- Added abstract backend hooks and guarded public tracker update/reset/close, normalizing input and validating original result metadata/evidence.
+- Added optional image capability, automatic session namespace, reset-required error protection, context cleanup and typed tracking errors with preserved causes.
+- Added 92 offline contract tests; full review regression: 727 passed in 14.48 s. Prior Windows regression confirmed: 635 passed in 49.44 s.
+- No schema, migration or package changes; tracking service and concrete algorithms remain later stages.
