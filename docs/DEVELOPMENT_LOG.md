@@ -452,3 +452,5 @@ Next: Phase 8.4 — Occlusion and Lost-Track Scenarios.
 ## Phase 8.4 Part 2 — Recovery window and conditional identity diagnostics
 
 Adds configurable delayed recovery, censoring, timestamp-based mean recovery delay and conditional visibility identity scores (not official IDF1). See docs/TRACKING_OCCLUSION.md. Baseline: 1443 tests confirmed on Windows. Local targeted regression: 168 passed. Two PostgreSQL integration tests added but not executed locally; full-suite verification pending.
+
+Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera ByteTrack and BoT-SORT (GMC disabled), sequence-macro HOTA then IDF1 ranking. Development/validation only; test split rejected. No real-data winner established. Database replay integration and full regression remain to be verified. No new dependency or migration.
