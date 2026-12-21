@@ -171,3 +171,13 @@ No new dependency, database table or migration. The tests involving
 stored tracking runs use the existing phase 7.7 schema.
 
 Next: **8.2 — IDF1 and HOTA Evaluation**.
+
+
+## Phase 8.2 — Evaluation available
+
+The aligned result now feeds the read-only TrackingEvaluationService.
+See [Tracking Evaluation](TRACKING_EVALUATION.md) for IDF1/HOTA
+definitions, explicit observation eligibility, threshold tables and JSON
+reports. Independent reference identity approval remains required;
+the example manifests are development fixtures, not measured accuracy.
+No official challenge-specific ignore/distractor processing was added.

@@ -1,7 +1,7 @@
 # ==========================================
 # UBAAS - Project Dependencies
 # Urban Behaviour Analysis and Annotation System
-# Development Stage: 7.4
+# Development Stage: 8.2
 # Python: 3.11+
 # ==========================================
 
@@ -42,3 +42,6 @@ ultralytics>=8.3,<9
 # 10. Multi-Object Tracking (Ultralytics ByteTrack / BoT-SORT)
 lap>=0.5.12,<1
 packaging>=23
+
+# 11. Tracking Evaluation (global linear assignment)
+scipy>=1.13,<2

@@ -210,3 +210,12 @@ original frame coverage and captured source SHA-256. The preparation
 service is read-only and does not assign research identity or compute
 metrics. See [Tracking Reference Datasets](TRACKING_REFERENCE_DATASETS.md)
 for native JSON, curated MOT subset conversion, split checks and CLI.
+
+
+## Phase 8.2 — Tracking evaluation
+
+IDF1/HOTA compare raw tracker-estimated boxes to independent approved
+reference boxes. The default confirmed detection-associated policy and
+optional tentative/predicted inclusion are recorded in every report;
+unmatched raw detector detections are not tracker predictions.
+See [Tracking Evaluation](TRACKING_EVALUATION.md).

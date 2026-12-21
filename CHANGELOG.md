@@ -159,3 +159,25 @@ verification status; they do not imply a public release or scientific validation
 - Alembic check clean; no new dependencies, migration or model assets.
 
 IDF1/HOTA computation and official challenge-specific ignore/distractor preprocessing are not included yet.
+
+
+## Phase 8.2 — IDF1 and HOTA Evaluation (2026-12-21)
+
+### Added
+
+- Sequence-level identification metrics via global optimal identity assignment.
+- HOTA and diagnostic sub-metrics over the 19 standard IoU thresholds; per-class reports and class-isolated micro pooling.
+- Explicit observation eligibility, mutually exclusive exclusion counts and strict frame/session/taxonomy validation.
+- Read-only persisted run evaluation and JSON report CLI, synthetic demo and optional independent TrackEval comparison script.
+- 83 focused tests, metric protocol documentation and machine-readable verification records.
+
+### Changed
+
+- Declared SciPy directly in the unified requirements.txt for linear assignment.
+
+### Verification
+
+- Phase 8.1 Windows acceptance: 1265 passed; synthetic reference validation succeeded.
+- Full phase 8.2 regression: 1348 passed, 1 external pytest-plugin warning in 13.83 s.
+- TrackEval 1.3.0 comparison: 300 synthetic scenes, 70,200 scalar comparisons, maximum absolute difference 2.22e-16.
+- No new migration, model assets or official benchmark preprocessing; no automatic identity approval.

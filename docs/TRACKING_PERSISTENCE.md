@@ -157,3 +157,12 @@ original frame coverage and captured source SHA-256. The preparation
 service is read-only and does not assign research identity or compute
 metrics. See [Tracking Reference Datasets](TRACKING_REFERENCE_DATASETS.md)
 for native JSON, curated MOT subset conversion, split checks and CLI.
+
+
+## Phase 8.2 — Read-only tracking metrics
+
+Completed run provenance and exact aligned frame coverage are reused by
+TrackingEvaluationService. Reports retain the stored backend, run and
+source detection details and dataset/reference hashes, without inserting
+or updating any database records. See [Tracking Evaluation](TRACKING_EVALUATION.md).
+No schema change or automatic research identity linkage.

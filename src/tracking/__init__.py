@@ -43,7 +43,24 @@ from src.tracking.evaluation_reference import (
 )
 from src.tracking.mot_reference import import_curated_mot_reference
 
+from src.tracking.evaluation import (
+    TrackingEvaluationOptions, TrackingEvaluationMetrics, TrackingMetricScores,
+    IdentityMetrics, HotaMetrics, HotaThresholdMetrics, PredictionCoverage,
+    ClassTrackingMetrics, HOTA_THRESHOLDS, METRIC_PROTOCOL, evaluate_tracking,
+)
+
 __all__ = [
+    "TrackingEvaluationOptions",
+    "TrackingEvaluationMetrics",
+    "TrackingMetricScores",
+    "IdentityMetrics",
+    "HotaMetrics",
+    "HotaThresholdMetrics",
+    "PredictionCoverage",
+    "ClassTrackingMetrics",
+    "HOTA_THRESHOLDS",
+    "METRIC_PROTOCOL",
+    "evaluate_tracking",
     "TrackingReferenceError",
     "ReferenceTrackBox",
     "TrackingReferenceFrame",

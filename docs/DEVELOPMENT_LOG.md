@@ -385,3 +385,30 @@ metric correctness and research validity remain future verification.
 
 See docs/TRACKING_REFERENCE_DATASETS.md and docs/verification/PHASE_8_1.md.
 Next: Phase 8.2 — IDF1 and HOTA Evaluation.
+
+
+## Phase 8.2 — IDF1 and HOTA Evaluation (2026-12-21)
+
+Phase 8.1 Windows acceptance received: 118 dedicated tests passed in
+71.59 s, full regression 1265 passed in 125.51 s; the synthetic dataset
+validation returned the expected hash and sequence coverage.
+
+Implemented model-independent, class-separated IDF1 and HOTA metrics
+with strict frame alignment, global trajectory identity assignment,
+association-weighted frame matching and all 19 localization thresholds.
+Explicit inclusion policy defaults to confirmed detector-associated
+observations; excluded outputs are counted. Added read-only evaluation
+service, provenance-rich JSON CLI and an analytical synthetic example.
+No source, annotation or research identity mutations. Added SciPy to
+the unified dependency file. No database or model asset changes.
+
+Dedicated regression: 83 passed, 1 external warning in 3.37 s.
+Full regression: 1348 passed, 1 external warning in 13.83 s.
+Alembic check clean. Independent TrackEval 1.3.0 differential check:
+300 deterministic synthetic scenes, 70,200 scalar comparisons,
+maximum absolute difference 2.22e-16 (tolerance 1e-12).
+See docs/TRACKING_EVALUATION.md and docs/verification/PHASE_8_2.md.
+The result verifies mathematical implementation, not empirical accuracy.
+Windows acceptance of phase 8.2 remains pending.
+
+Next: Phase 8.3 — ID Switch and Fragmentation Analysis.

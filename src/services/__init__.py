@@ -31,7 +31,13 @@ from src.services.tracking_reference_service import (
     TrackingReferenceService, TrackingReferenceRun, PreparedTrackingReference,
 )
 
+from src.services.tracking_evaluation_service import (
+    TrackingEvaluationReport, TrackingEvaluationService,
+)
+
 __all__ = [
+    "TrackingEvaluationReport",
+    "TrackingEvaluationService",
     "TrackingReferenceService",
     "TrackingReferenceRun",
     "PreparedTrackingReference",
