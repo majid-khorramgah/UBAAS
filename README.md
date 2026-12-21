@@ -2599,3 +2599,8 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 - No new dependencies, migration, models or datasets. Controlled fixtures verify software correctness, not empirical tracker superiority; independent reviewed test data, site/person/split separation and Windows acceptance remain necessary. GMC is limited to matching nominal-FPS original video evidence.
 - See [Tracker Comparison](docs/TRACKER_COMPARISON.md), [example plan](docs/examples/tracker_comparison_plan.example.json) and [verification](docs/verification/PHASE_8_5.md).
 - Next: **8.6 — Performance Regression Tests**.
+
+
+## Phase 8.6 — Performance Regression Tests (initial implementation)
+
+End-to-end comparison benchmarking, explicit machine baseline, configurable regression thresholds and per-candidate quality checks. See `docs/TRACKING_PERFORMANCE.md`. Frame latency, native/GPU memory and full integration verification remain pending.
