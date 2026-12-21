@@ -2580,3 +2580,8 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - Added reference visibility strata, contiguous occlusion and missed-reference episodes, immediate recovery and identity preservation diagnostics, read-only service and CLI.
 - Added 11 passing focused synthetic tests; full regression pending. No dependency or schema changes.
 - See [Tracking Occlusion](docs/TRACKING_OCCLUSION.md) and [verification](docs/verification/PHASE_8_4.md).
+
+
+## Phase 8.4 Part 2 — Recovery window and conditional identity diagnostics
+
+Adds configurable delayed recovery, censoring, timestamp-based mean recovery delay and conditional visibility identity scores (not official IDF1). See docs/TRACKING_OCCLUSION.md. Baseline: 1443 tests confirmed on Windows. Local targeted regression: 168 passed. Two PostgreSQL integration tests added but not executed locally; full-suite verification pending.
