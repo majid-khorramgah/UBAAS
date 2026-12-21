@@ -71,3 +71,10 @@ verification status; they do not imply a public release or scientific validation
 - Added read-only completed-run evaluation with scoped frame coverage, provenance validation, deterministic per-class/per-frame metrics and JSON report CLI.
 - Added synthetic verification example and 76 tests; full review regression: 520 passed in 16.56 s. Prior Windows regression: 444 passed in 55.15 s.
 - No schema or dependency changes. Real research accuracy is not established by software tests.
+
+### Phase 7.1 — Tracking Data Models (2026-12-21)
+
+- Added immutable per-frame tracking input/result/observation contracts and session-scoped algorithm IDs independent of research identities.
+- Added explicit evidence sources, lifecycle states, visibility and separate detector/tracker confidence, exact source metadata/association checks and empty-frame handling.
+- Added 115 offline tests; full review regression: 635 passed in 9.76 s. Prior Windows regression confirmed: 520 passed in 61.25 s.
+- No schema, migration or package changes; backend interfaces and algorithms remain subsequent work.

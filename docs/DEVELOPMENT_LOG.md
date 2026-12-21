@@ -197,3 +197,24 @@ Run Alembic current/check, pipeline-specific and full regression; optional CLI s
 ### Acceptance / next
 
 Run Alembic current/check, evaluation and full test suites. See docs/DETECTION_EVALUATION.md. Phase 6 engineering is implemented; actual independent scientific validation still required. Next: **7.1 Tracking Data Models**.
+
+## Phase 7.1 — Tracking Data Models (2026-12-21)
+
+### Implementation
+
+- Designed and implemented TrackingInput, TrackObservation and TrackingResult in src/tracking, using existing DetectionResult, FrameInput and BoundingBox types.
+- Added source/evidence, proposed visibility and lifecycle enums; detection-associated observations retain original detector ordinal, class and confidence, predicted/unobserved tracks explicitly lack current detector evidence. Optional independent tracking confidence is not fabricated.
+- Added exact source metadata validation, original-coordinate bounds, one observation per tracker ID per frame, one current detection per track association, deterministic ordering, geometry/count/lookup properties and empty-frame support.
+- Algorithm tracker IDs are scoped by an opaque tracking session token, never UBAAS Track or Subject IDs. No database changes, lifecycle transitions, backend integration or identity assignment.
+- Updated the detection/tracking architectural contract and new tracking model documentation without removing previous README content.
+
+### Actual verification
+
+- User-reported Windows regression at 6.3.5: 520 passed in 61.25 s.
+- New offline tracking tests: **115 passed in 0.33 s**; full review suite: **635 passed in 9.76 s** using isolated PostgreSQL 16.2 and previous genuine YOLO11n CPU opt-in.
+- Existing migrations applied; Alembic check reported no new upgrade operations. No package or schema changes.
+- No actual tracking algorithm or ground-truth tracking evaluation is present yet. Windows phase acceptance, tracker behavior, multi-frame accuracy, GPU and long-video performance remain unverified.
+
+### Acceptance / next
+
+Run tracking model and complete regression tests. See docs/TRACKING_MODELS.md. Next: **7.2 Tracker Interface and Exceptions**.

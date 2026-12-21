@@ -116,3 +116,27 @@ AI proposes.
 Researcher reviews.
 Researcher corrects.
 System learns from approved data.
+
+## 11. Phase 7.1 implementation update
+
+The proposed contract above is now implemented through model-independent
+TrackingInput, TrackObservation and TrackingResult. DetectionResult remains
+the required detector evidence; TrackingInput can also carry the matching
+original FrameInput for a pixel-requiring backend. The interface method and
+exception types are specified in Phase 7.2.
+
+The previously proposed generic confidence field is replaced by explicit
+detection_confidence (present only for a current associated detection) and
+optional independent tracking_confidence. ObservationSource distinguishes
+detection, predicted and unobserved; TrackState and VisibilityStatus are
+separate. Original detector ordinal, class and confidence are validated
+against the exact DetectionResult; no fabricated detection evidence is
+attached to a predicted or unobserved track. Unobserved lost/removed tracks
+do not have a bounding box. Tracker-estimated boxes remain original-frame
+XYXY and are validated against the frame dimensions.
+
+tracking_session_id scopes algorithm tracker_id values. Neither is the UBAAS
+Track ID or Subject ID. Cross-frame sequence/lifecycle/identity management
+is not implemented by single-frame domain models. Existing detection pipeline
+and database remain unchanged. See [Tracking models](TRACKING_MODELS.md) for
+the actual fields, invariants, examples, verification and acceptance.
