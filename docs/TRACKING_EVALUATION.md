@@ -211,3 +211,14 @@ modified.
 - TrackEval reference tool: https://github.com/JonathonLuiten/TrackEval
   (version 1.3.0 used as an external differential verification tool;
   no reference tool source code shipped with UBAAS).
+
+
+## Phase 8.3 — Temporal continuity audit
+
+The shared prediction-selection and validation path now supports
+[Tracking Continuity](TRACKING_CONTINUITY.md), a separately versioned
+CLEAR-style frame matching protocol. IDF1 and HOTA reports retain their
+prior meaning/schema; continuity TP/FP/FN can differ because
+matching objectives differ. Frame-level events distinguish missed
+reference evidence, absence-only recovery and ID switches. The
+previous TrackEval differential comparison and demo revalidated.

@@ -181,3 +181,24 @@ IDF1/HOTA computation and official challenge-specific ignore/distractor preproce
 - Full phase 8.2 regression: 1348 passed, 1 external pytest-plugin warning in 13.83 s.
 - TrackEval 1.3.0 comparison: 300 synthetic scenes, 70,200 scalar comparisons, maximum absolute difference 2.22e-16.
 - No new migration, model assets or official benchmark preprocessing; no automatic identity approval.
+
+
+## Phase 8.3 — ID Switch and Fragmentation Analysis (2026-12-21)
+
+### Added
+
+- Versioned CLEAR-style temporal association, ID switches and reference-presence fragmentation with timestamped frame-level audit evidence.
+- Separate absence-only recovery, per-reference coverage and gap statistics, MT/PT/ML classification, count-pooled reports and MOTA-style ratio.
+- Read-only persisted-run continuity analysis, JSON CLI, synthetic demo, optional TrackEval comparator, and 84 tests.
+
+### Changed
+
+- Reused the validated Phase 8.2 alignment and prediction selection path without changing IDF1/HOTA output.
+
+### Verification
+
+- Phase 8.2 Windows acceptance: 1348 passed.
+- Phase 8.3 full review: 1432 passed, 1 external pytest-plugin warning in 15.97 s.
+- Restricted TrackEval CLEAR comparison: 300 scenes, 1,800 scalar comparisons, maximum difference 2.22e-16.
+- Previous IDF1/HOTA comparison and exact synthetic output revalidated.
+- No new dependencies, migrations, model data or automatic identity changes.

@@ -166,3 +166,12 @@ TrackingEvaluationService. Reports retain the stored backend, run and
 source detection details and dataset/reference hashes, without inserting
 or updating any database records. See [Tracking Evaluation](TRACKING_EVALUATION.md).
 No schema change or automatic research identity linkage.
+
+
+## Phase 8.3 — Read-only continuity audit
+
+TrackingContinuityService aligns a completed persisted run through
+the same read-only reference service and exports timestamped switch
+and recovery events plus per-reference/frame summaries. It does not
+mutate raw tracking, database run status, approved Track/Subject IDs
+or source videos. See [Tracking Continuity](TRACKING_CONTINUITY.md).

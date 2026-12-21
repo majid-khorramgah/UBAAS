@@ -181,3 +181,13 @@ definitions, explicit observation eligibility, threshold tables and JSON
 reports. Independent reference identity approval remains required;
 the example manifests are development fixtures, not measured accuracy.
 No official challenge-specific ignore/distractor processing was added.
+
+
+## Phase 8.3 — Continuity analysis
+
+The independently reviewed exhaustive sampled reference is required
+for the continuity audit. A reference identity absent from a sample
+does not by itself constitute erroneous tracking interruption or proof
+of physical occlusion. Recovered gaps with missed reference boxes
+count as fragmentation; absence-only recovery is reported
+separately. See [Tracking Continuity](TRACKING_CONTINUITY.md).

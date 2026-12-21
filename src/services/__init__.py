@@ -35,7 +35,13 @@ from src.services.tracking_evaluation_service import (
     TrackingEvaluationReport, TrackingEvaluationService,
 )
 
+from src.services.tracking_continuity_service import (
+    TrackingContinuityReport, TrackingContinuityService,
+)
+
 __all__ = [
+    "TrackingContinuityReport",
+    "TrackingContinuityService",
     "TrackingEvaluationReport",
     "TrackingEvaluationService",
     "TrackingReferenceService",

@@ -412,3 +412,30 @@ The result verifies mathematical implementation, not empirical accuracy.
 Windows acceptance of phase 8.2 remains pending.
 
 Next: Phase 8.3 — ID Switch and Fragmentation Analysis.
+
+
+## Phase 8.3 — ID Switch and Fragmentation Analysis (2026-12-21)
+
+Phase 8.2 Windows acceptance: 83 dedicated tests passed in 43.91 s,
+1348 full tests passed in 114.78 s.
+
+Added a CLEAR-style UBAAS continuity protocol reusing the strict
+Phase 8.2 selection and alignment logic. Implemented priority for
+valid previous-sample matches, global last-match ID switch events,
+present-reference recovered fragmentation, separate absence-only recovery,
+per-reference coverage and gap statistics, frame-level match/FP/FN
+audit evidence and pooled statistics. Added read-only stored-run
+analysis and exclusive JSON export CLI. No physical occlusion inferred,
+no automatic correction or identity linkage.
+
+Focused run: 84 passed, 1 external warning in 3.24 s. Full run:
+1432 passed, 1 external warning in 15.97 s. Alembic check clean.
+TrackEval CLEAR 1.3.0 restricted comparison: 300 synthetic scenes,
+1,800 scalar comparisons, maximum difference 2.22e-16. Phase 8.2
+numerical comparison repeated successfully; previous demo byte-identical.
+The UBAAS absence and empty-frame rules intentionally differ from
+the reference tool in cases outside the restricted comparison subset.
+No dependency or schema changes. Windows acceptance pending.
+
+See docs/TRACKING_CONTINUITY.md and docs/verification/PHASE_8_3.md.
+Next: Phase 8.4 — Occlusion and Lost-Track Scenarios.

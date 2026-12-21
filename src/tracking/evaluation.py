@@ -254,14 +254,8 @@ def _pool(scores):
     )
 
 
-def evaluate_tracking(reference: TrackingReference, results,
-                      options: TrackingEvaluationOptions | None = None) -> TrackingEvaluationMetrics:
-    """Evaluate one aligned interval; caller must establish source provenance.
-
-    For persisted predictions use TrackingEvaluationService instead of bare
-    results. Each class and each local identity is evaluated only within this
-    sequence. Input order must exactly match approved reference coverage.
-    """
+def _prepare_evaluation_inputs(reference, results, options):
+    """Shared alignment and observation selection for metric/continuity protocols."""
     if not isinstance(reference, TrackingReference):
         raise TypeError("Expected TrackingReference.")
     if options is None:
@@ -313,13 +307,28 @@ def evaluate_tracking(reference: TrackingReference, results,
         for key in taxonomy:
             class_frames[key].append((tuple(b for b in frame.boxes if b.class_id == key),
                                       tuple(selected[key])))
+    summary = PredictionCoverage(*(coverage[key] for key in (
+        "total_observations", "evaluated", "outside_taxonomy", "unobserved", "tentative", "predicted")))
+    return results, options, taxonomy, class_frames, summary
+
+
+def evaluate_tracking(reference: TrackingReference, results,
+                      options: TrackingEvaluationOptions | None = None) -> TrackingEvaluationMetrics:
+    """Evaluate one aligned interval; caller must establish source provenance.
+
+    For persisted predictions use TrackingEvaluationService instead of bare
+    results. Each class and each local identity is evaluated only within this
+    sequence. Input order must exactly match approved reference coverage.
+    """
+    results, options, taxonomy, class_frames, coverage = _prepare_evaluation_inputs(
+        reference, results, options)
+    first = results[0]
     classes = tuple(ClassTrackingMetrics(key, taxonomy[key], _class_metrics(class_frames[key], options))
                     for key in taxonomy)
     return TrackingEvaluationMetrics(
         METRIC_PROTOCOL, options, reference.reference_id, reference.reference_version,
         reference.content_sha256, len(results), reference.empty_frame_count,
         first.tracker_name, first.tracking_session_id, first.detection_model_name,
-        PredictionCoverage(*(coverage[key] for key in (
-            "total_observations", "evaluated", "outside_taxonomy", "unobserved", "tentative", "predicted"))),
+        coverage,
         _pool(tuple(c.scores for c in classes)), classes,
     )

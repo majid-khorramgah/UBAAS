@@ -49,7 +49,23 @@ from src.tracking.evaluation import (
     ClassTrackingMetrics, HOTA_THRESHOLDS, METRIC_PROTOCOL, evaluate_tracking,
 )
 
+from src.tracking.continuity import (
+    CONTINUITY_PROTOCOL, ContinuityMatch, ContinuityFrame, IdentitySwitch, TrackingRecovery,
+    ReferenceContinuity, ContinuityCounts, ClassContinuity, TrackingContinuityAnalysis,
+    analyze_tracking_continuity,
+)
+
 __all__ = [
+    "CONTINUITY_PROTOCOL",
+    "ContinuityMatch",
+    "ContinuityFrame",
+    "IdentitySwitch",
+    "TrackingRecovery",
+    "ReferenceContinuity",
+    "ContinuityCounts",
+    "ClassContinuity",
+    "TrackingContinuityAnalysis",
+    "analyze_tracking_continuity",
     "TrackingEvaluationOptions",
     "TrackingEvaluationMetrics",
     "TrackingMetricScores",
