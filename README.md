@@ -2348,3 +2348,15 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - No new dependencies, requirements file or schema migration. Automatic video decoding/inference orchestration, VFR PTS, production throughput and crash recovery remain subsequent work; raw detections are not approved ground truth.
 - See [Detection persistence service](docs/DETECTION_PERSISTENCE_SERVICE.md).
 - Next: 6.3.4 — Video Detection Pipeline.
+
+### Phase 6.3.4 — Video Detection Pipeline (2026-12-21)
+
+- User-reported Windows regression at Phase 6.3.3: 401 passed in 73.23 s.
+- Connected registered video source, sequential frame decoding, model-independent detection, bounded transactional persistence and run lifecycle.
+- Added validated start-inclusive/end-exclusive frame selection, relative stride, selected-frame cap, original frame index/nominal-FPS timestamp preservation, source provenance and metadata consistency checks.
+- Added committed-progress reporting, cooperative cancellation and error handling with preservation of previously committed batches.
+- Added explicit local YOLO CLI for an imported video, final JSON summary and help documentation.
+- Added 43 pipeline tests including genuine YOLO sampled-video inference and PostgreSQL persistence; full review suite passed **444 tests**.
+- Existing schema and single requirements.txt remain unchanged. VFR PTS, GUI background worker, abrupt-crash recovery, GPU and long-video performance remain unverified or later work. Raw detections remain unapproved predictions.
+- See [Video detection pipeline](docs/VIDEO_DETECTION_PIPELINE.md).
+- Next: 6.3.5 — Detection Evaluation.
