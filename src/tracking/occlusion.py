@@ -1,8 +1,7 @@
 """Reference visibility and missed-track episodes using continuity matching."""
 from dataclasses import dataclass
 from collections import Counter
-import numpy as np
-from scipy.optimize import linear_sum_assignment
+from src.tracking._identity_assignment import maximum_identity_matches
 from src.tracking.continuity import analyze_tracking_continuity
 
 PROTOCOL = 'ubaas-visibility-v2'
@@ -111,11 +110,7 @@ def analyze_tracking_occlusion(reference, results, options=None, *, recovery_win
         tp = 0
         for cls in audit.per_class:
             entries = {(r,t): n for (k,r,t),n in pairs[band].items() if k == cls.class_id}
-            rr = sorted({r for r,t in entries}); tt = sorted({t for r,t in entries})
-            if rr and tt:
-                matrix = np.array([[entries.get((r,t),0) for t in tt] for r in rr])
-                x,y = linear_sum_assignment(matrix, maximize=True)
-                tp += int(matrix[x,y].sum())
+            tp += maximum_identity_matches(entries)
         denominator = c['reference_samples'] + c['matched_samples']
         c['conditional_idf1'] = 2*tp/denominator if denominator else None
         c['conditional_idtp'] = tp

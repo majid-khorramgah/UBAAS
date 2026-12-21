@@ -11,6 +11,7 @@ import math
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from src.tracking._identity_assignment import MAX_SPARSE_PAIRS, maximum_identity_matches
 from src.tracking.evaluation_reference import TrackingReference, TrackingReferenceError
 from src.tracking.models import ObservationSource, TrackingResult, TrackState
 
@@ -20,7 +21,8 @@ HOTA_THRESHOLDS = tuple(i / 20 for i in range(1, 20))
 # report the nominal decimal values, not NumPy arange rounding artifacts.
 _HOTA_MATCH_THRESHOLDS = tuple(np.arange(0.05, 0.99, 0.05))
 _EPS = np.finfo(np.float64).eps
-# Explicit resource guard until long-sequence optimization in phase 8.6.
+# Bound per-frame matrices and individual identity components.
+_DENSE_GLOBAL_CELLS = 250_000
 _MAX_MATRIX_CELLS = 10_000_000
 
 
@@ -179,7 +181,8 @@ def _class_metrics(frames, options):
     gmap = {key: i for i, key in enumerate(sorted(gt_counts))}
     pmap = {key: i for i, key in enumerate(sorted(pr_counts))}
     shape = (len(gmap), len(pmap))
-    _check_size(*shape)
+    if shape[0] * shape[1] > min(_DENSE_GLOBAL_CELLS, _MAX_MATRIX_CELLS):
+        return _sparse_class_metrics(frames, options, gt_counts, pr_counts, gmap, pmap)
     gc = np.array([gt_counts[k] for k in sorted(gmap)], dtype=np.float64)
     pc = np.array([pr_counts[k] for k in sorted(pmap)], dtype=np.float64)
     identity_pairs = np.zeros(shape, dtype=np.int64)
@@ -225,6 +228,68 @@ def _class_metrics(frames, options):
                 matches[i][pair] += 1
                 locations[i] += overlap
 
+    thresholds = []
+    for alpha, pairs, loc in zip(HOTA_THRESHOLDS, matches, locations):
+        tp = sum(pairs.values())
+        association = math.fsum(n * n / (gc[g] + pc[p] - n) for (g, p), n in pairs.items())
+        recall = math.fsum(n * n / gc[g] for (g, p), n in pairs.items())
+        precision = math.fsum(n * n / pc[p] for (g, p), n in pairs.items())
+        thresholds.append(_threshold(alpha, tp, npred - tp, ng - tp,
+                                     association, recall, precision, loc))
+    return TrackingMetricScores(*shape, ng, npred, identity, _hota(thresholds))
+
+
+def _sparse_class_metrics(frames, options, gt_counts, pr_counts, gmap, pmap):
+    """Same two-pass protocol; store only positive global overlap pairs."""
+    shape = (len(gmap), len(pmap))
+    ng, npred = sum(gt_counts.values()), sum(pr_counts.values())
+    gc = np.array([gt_counts[k] for k in sorted(gmap)], dtype=np.float64)
+    pc = np.array([pr_counts[k] for k in sorted(pmap)], dtype=np.float64)
+    identity_pairs, alignment = Counter(), {}
+
+    def inputs(gt, pr):
+        return ([gmap[b.reference_track_id] for b in gt],
+                [pmap[b.tracker_id] for b in pr], _iou(gt, pr))
+
+    for gt, pr in frames:
+        if not gt or not pr:
+            continue
+        gi, pi, sim = inputs(gt, pr)
+        denominator = sim.sum(axis=1)[:, None] + sim.sum(axis=0)[None, :] - sim
+        contribution = np.divide(sim, denominator, out=np.zeros_like(sim), where=denominator > _EPS)
+        for row, col in zip(*np.nonzero(contribution)):
+            pair = (gi[row], pi[col])
+            if pair not in alignment and len(alignment) >= MAX_SPARSE_PAIRS:
+                raise TrackingReferenceError("Sparse alignment exceeds evaluation resource limit.")
+            alignment[pair] = alignment.get(pair, 0.0) + float(contribution[row, col])
+        for row, col in zip(*np.nonzero(sim >= options.identity_iou_threshold)):
+            pair = (gi[row], pi[col])
+            if pair not in identity_pairs and len(identity_pairs) >= MAX_SPARSE_PAIRS:
+                raise TrackingReferenceError("Sparse identity pairs exceed evaluation resource limit.")
+            identity_pairs[pair] += 1
+    identity_tp = maximum_identity_matches(identity_pairs, max_cells=_MAX_MATRIX_CELLS)
+    identity = _identity(identity_tp, npred - identity_tp, ng - identity_tp)
+    del identity_pairs
+    for (g, p), value in alignment.items():
+        alignment[g, p] = value / (gc[g] + pc[p] - value)
+    matches = [Counter() for _ in HOTA_THRESHOLDS]
+    locations = [0.0] * len(HOTA_THRESHOLDS)
+    for gt, pr in frames:
+        if not gt or not pr:
+            continue
+        gi, pi, sim = inputs(gt, pr)
+        weights = np.zeros_like(sim)
+        for row, col in zip(*np.nonzero(sim)):
+            weights[row, col] = alignment.get((gi[row], pi[col]), 0.0) * sim[row, col]
+        rows, cols = linear_sum_assignment(-weights)
+        for row, col in zip(rows, cols):
+            overlap = float(sim[row, col])
+            pair = (gi[row], pi[col])
+            for i, alpha in enumerate(_HOTA_MATCH_THRESHOLDS):
+                if overlap < alpha - _EPS:
+                    break
+                matches[i][pair] += 1
+                locations[i] += overlap
     thresholds = []
     for alpha, pairs, loc in zip(HOTA_THRESHOLDS, matches, locations):
         tp = sum(pairs.values())

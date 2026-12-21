@@ -131,7 +131,9 @@ class TrackingComparisonService:
                 or canonical_sha256(asdict(result)) != record['hashes'].get(index)):
             raise ValueError("Saved detection evidence changed after preflight")
 
-    def compare(self, dataset, sources, grids, *, options=None, recovery_window=5, held_out=()):
+    def compare(self, dataset, sources, grids, *, options=None, recovery_window=5, held_out=(), frame_observer=None):
+        if frame_observer is not None and not callable(frame_observer):
+            raise TypeError('frame_observer must be callable')
         if not isinstance(dataset, TrackingReferenceDataset) or dataset.split not in ('development', 'validation'):
             raise ValueError('Tuning requires development or validation data, never test')
         if len(dataset.sequences[0].classes) != 1 or any(not r.box_count for r in dataset.sequences):
@@ -168,7 +170,7 @@ class TrackingComparisonService:
                          'candidates': [{'tracker': name, 'configuration': asdict(c)} for name, c in candidates]}
         from src.tracking.tracker_factory import create_tracker
         trials, reports = [], []
-        for name, config in candidates:
+        for trial_index, (name, config) in enumerate(candidates):
             current, diagnostics = [], []
             for ref in dataset.sequences:
                 record = evidence[ref.reference_id]
@@ -182,7 +184,10 @@ class TrackingComparisonService:
                     try:
                         summary = self.persistence.run_saved_frames(
                             record['run_id'], tracker, (f.frame_index for f in ref.frames),
-                            frame_step=ref.frame_step, frame_provider=frame_provider)
+                            frame_step=ref.frame_step, frame_provider=frame_provider,
+                            frame_observer=(None if frame_observer is None else
+                                            lambda index, elapsed: frame_observer(
+                                                trial_index, ref.reference_id, index, elapsed)))
                     finally:
                         if not tracker.is_closed:
                             tracker.close()

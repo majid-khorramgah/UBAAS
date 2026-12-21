@@ -45,3 +45,6 @@ packaging>=23
 
 # 11. Tracking Evaluation (global linear assignment)
 scipy>=1.13,<2
+
+# 12. Process memory and performance diagnostics
+psutil>=5.9,<8

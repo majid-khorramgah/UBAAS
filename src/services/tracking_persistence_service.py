@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime
+from time import perf_counter_ns
 from typing import Callable
 
 from sqlalchemy.orm import Session
@@ -124,12 +125,16 @@ class TrackingPersistenceService:
             raise
 
     def run_saved_frames(self, detection_run_id, tracker: TrackerInterface, frame_indices, *,
-                         frame_step=1, frame_provider=None, backend_version=None, configuration=None):
+                         frame_step=1, frame_provider=None, backend_version=None, configuration=None,
+                         frame_observer=None):
         """Track an explicit sequence of saved frame indices, with no redetection.
 
         Transfers tracker ownership to TrackingService on successful adoption.
         The optional frame_provider receives the stored DetectionResult and
-        returns matching FrameInput for GMC. Each frame commits separately.
+        returns matching FrameInput for GMC. The optional frame_observer
+        receives (frame_index, elapsed_ns) for successful TrackingService.update
+        calls only; its overhead and DB/image loading are excluded from that
+        interval. Each frame commits separately.
         A failure/cancellation preserves a committed prefix; never auto-retry.
         """
         if not isinstance(tracker, TrackerInterface):
@@ -141,6 +146,8 @@ class TrackingPersistenceService:
             raise TrackingEvidenceError("Image-based tracking requires a frame_provider.")
         if frame_provider is not None and not callable(frame_provider):
             raise TypeError("frame_provider must be callable.")
+        if frame_observer is not None and not callable(frame_observer):
+            raise TypeError("frame_observer must be callable.")
         actual_version = getattr(tracker, "backend_version", None)
         actual_config = asdict(config) if config is not None else None
         if backend_version is not None and actual_version is not None and backend_version != actual_version:
@@ -161,6 +168,12 @@ class TrackingPersistenceService:
                     if source is None:
                         raise TrackingEvidenceError(f"Missing stored detection frame {index}.")
                     pixels = frame_provider(source) if frame_provider is not None else None
-                    result = tracking.update(source, frame=pixels)
+                    if frame_observer is None:
+                        result = tracking.update(source, frame=pixels)
+                    else:
+                        start = perf_counter_ns()
+                        result = tracking.update(source, frame=pixels)
+                        elapsed = perf_counter_ns() - start
+                        frame_observer(index, elapsed)
                     self.save_result(run_id, result)
             return self.get_summary(run_id)
