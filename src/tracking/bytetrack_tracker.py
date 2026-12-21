@@ -3,6 +3,7 @@
 from importlib.metadata import version
 from time import perf_counter
 
+from src.tracking._mot_lifecycle import MOTLifecycle
 from src.tracking._ultralytics_mot import create_backend, encode_detections, result_observations
 from src.tracking.bytetrack_config import ByteTrackConfig
 from src.tracking.exceptions import TrackerConfigurationError
@@ -18,9 +19,8 @@ class ByteTrackTracker(TrackerInterface):
     """CPU MOT adapter over an actual Ultralytics BYTETracker instance.
 
     ByteTrack uses geometry/detector confidence, not image appearance.
-    Emits confirmed, detection-associated observations only. The backend
-    still ages, loses and reactivates tracks on true empty frames; explicit
-    lost/removed lifecycle output is reserved for Phase 7.6.
+    Confirmed detection observations by default. Enable emit_lifecycle
+    for tentative, lost and terminal removal observations.
     """
 
     def __init__(self, config: ByteTrackConfig | None = None):
@@ -30,6 +30,7 @@ class ByteTrackTracker(TrackerInterface):
             raise TrackerConfigurationError("Expected ByteTrackConfig.")
         super().__init__()
         self._config = config
+        self._lifecycle = MOTLifecycle() if config.emit_lifecycle else None
         self._backend, self._boxes_type, self._backend_version = _create_backend(config)
 
     @property
@@ -52,16 +53,26 @@ class ByteTrackTracker(TrackerInterface):
         # Call even for zero candidates. No re-inference, features or pixels.
         rows = self._backend.update(boxes)
         observations = result_observations(rows, original, ordinals, backend_name="ByteTrack")
+        transitions = None
+        if self._lifecycle is not None:
+            observations, transitions = self._lifecycle.project(
+                self._backend, observations, original, ordinals, backend_name="ByteTrack",
+            )
         return TrackingResult.from_detection_result(
             original,
             tracker_name=self.tracker_name,
             tracking_session_id=self.tracking_session_id,
             observations=observations,
+            lifecycle_transitions=transitions,
             processing_time_ms=(perf_counter() - start) * 1000,
         )
 
     def _reset(self) -> None:
         self._backend.reset()
+        if self._lifecycle is not None:
+            self._lifecycle.reset()
 
     def _close(self) -> None:
         self._backend = None
+        if self._lifecycle is not None:
+            self._lifecycle.reset()

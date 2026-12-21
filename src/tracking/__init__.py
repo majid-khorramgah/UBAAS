@@ -3,6 +3,7 @@
 from src.tracking.models import (
     ObservationSource,
     TrackObservation,
+    TrackLifecycleTransition,
     TrackState,
     TrackingInput,
     TrackingResult,
@@ -60,6 +61,7 @@ __all__ = [
     "TrackerResourceError",
     "ObservationSource",
     "TrackObservation",
+    "TrackLifecycleTransition",
     "TrackState",
     "TrackingInput",
     "TrackingResult",

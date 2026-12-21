@@ -201,3 +201,13 @@ checkpoint unset, seven genuine-YOLO tests across the project are expected
 to skip (1008 non-opt-in tests); the synthetic actual MOT/GMC tests run.
 
 Next: **7.6 — Track Lifecycle and Empty-Frame Handling**.
+
+
+## Phase 7.6 Lifecycle Update
+
+Both MOT adapters support opt-in lifecycle output through
+`emit_lifecycle=True` in their respective configuration.
+
+Existing confirmed-only behaviour remains the default.
+See [Track Lifecycle](TRACK_LIFECYCLE.md) for state semantics,
+transition evidence, reset behaviour and verification commands.

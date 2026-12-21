@@ -1,5 +1,5 @@
 """Validated, backend-independent settings for the ByteTrack adapter."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 
 from src.tracking.exceptions import TrackerConfigurationError
@@ -26,6 +26,7 @@ class _MOTConfig:
     match_thresh: float = 0.8
     fuse_score: bool = True
     class_id: int = 0
+    emit_lifecycle: bool = field(default=False, kw_only=True)
 
     def __post_init__(self):
         for name in ("track_high_thresh", "track_low_thresh", "new_track_thresh", "match_thresh"):
@@ -43,6 +44,8 @@ class _MOTConfig:
         if (isinstance(self.track_buffer, bool) or not isinstance(self.track_buffer, int)
                 or not 1 <= self.track_buffer <= 2**31 - 1):
             raise TrackerConfigurationError("track_buffer must be a positive integer in signed 32-bit range.")
+        if type(self.emit_lifecycle) is not bool:
+            raise TrackerConfigurationError("emit_lifecycle must be boolean.")
         if type(self.fuse_score) is not bool:
             raise TrackerConfigurationError("fuse_score must be boolean.")
         if (isinstance(self.class_id, bool) or not isinstance(self.class_id, int)

@@ -246,3 +246,13 @@ been extracted for reuse by actual BoT-SORT. ByteTrackConfig and
 ByteTrackTracker remain public and unchanged in behavior. Select either
 algorithm through create_tracker or direct construction, always using
 separate sessions. See [BoT-SORT](BOTSORT.md).
+
+
+## Phase 7.6 Lifecycle Update
+
+Both MOT adapters support opt-in lifecycle output through
+`emit_lifecycle=True` in their respective configuration.
+
+Existing confirmed-only behaviour remains the default.
+See [Track Lifecycle](TRACK_LIFECYCLE.md) for state semantics,
+transition evidence, reset behaviour and verification commands.

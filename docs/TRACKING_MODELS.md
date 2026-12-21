@@ -260,3 +260,13 @@ association, class and confidence, and bounded tracker-estimated geometry.
 Independent tracking confidence remains None; visibility remains UNKNOWN.
 Internal lost/removed state is not yet surfaced in domain output (Phase
 7.6). No research identity is assigned. See [ByteTrack](BYTETRACK.md).
+
+
+## Phase 7.6 Lifecycle Update
+
+Both MOT adapters support opt-in lifecycle output through
+`emit_lifecycle=True` in their respective configuration.
+
+Existing confirmed-only behaviour remains the default.
+See [Track Lifecycle](TRACK_LIFECYCLE.md) for state semantics,
+transition evidence, reset behaviour and verification commands.

@@ -107,3 +107,19 @@ verification status; they do not imply a public release or scientific validation
 - Required actual matching uint8 frames when GMC is enabled, preserved input pixels, kept appearance Re-ID disabled until Phase 9 and reset camera history on new sessions.
 - Added 98 tests; final review regression: 1015 passed in 41.64 s. Previous Windows regression confirmed: 917 passed in 30.68 s. Three Ultralytics versions checked.
 - No requirements/schema/migration changes. Explicit lifecycle domain output and research evaluation remain future work.
+
+
+## Phase 7.6 — Track Lifecycle and Empty-Frame Handling
+
+### Added
+
+- Optional lifecycle reporting for both MOT adapters.
+- Immutable session-scoped state transitions.
+- Tentative, lost, removed and reactivation observations.
+- Lifecycle regression tests and dedicated documentation.
+
+### Compatibility
+
+- Existing confirmed-only default preserved.
+- No requirements or schema changes.
+- Full regression verification pending.

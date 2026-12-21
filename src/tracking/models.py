@@ -215,6 +215,53 @@ class TrackObservation:
 
 
 @dataclass(frozen=True)
+class TrackLifecycleTransition:
+    """One algorithm-state change scoped by a TrackingResult."""
+
+    tracker_id: int
+    previous_state: TrackState | None
+    state: TrackState
+
+    def __post_init__(self):
+        _integer(self.tracker_id, "Tracker ID")
+
+        if self.previous_state is not None:
+            object.__setattr__(
+                self, "previous_state",
+                _enum(TrackState, self.previous_state, "Previous state"),
+            )
+
+        object.__setattr__(
+            self, "state",
+            _enum(TrackState, self.state, "Current state"),
+        )
+
+        allowed = {
+            None: (TrackState.TENTATIVE, TrackState.TRACKED),
+            TrackState.TENTATIVE: (
+                TrackState.TRACKED, TrackState.REMOVED,
+            ),
+            TrackState.TRACKED: (
+                TrackState.LOST, TrackState.REMOVED,
+            ),
+            TrackState.LOST: (
+                TrackState.TRACKED, TrackState.REMOVED,
+            ),
+            TrackState.REMOVED: (),
+        }
+
+        if self.state not in allowed[self.previous_state]:
+            raise ValueError("Invalid lifecycle state transition.")
+
+    @property
+    def is_reactivation(self) -> bool:
+        return (
+            self.previous_state == TrackState.LOST
+            and self.state == TrackState.TRACKED
+        )
+
+
+@dataclass(frozen=True)
 class TrackingResult:
     """Immutable output for one processed source frame.
 
@@ -233,6 +280,7 @@ class TrackingResult:
     tracking_session_id: str
     observations: tuple[TrackObservation, ...]
     processing_time_ms: float
+    lifecycle_transitions: tuple[TrackLifecycleTransition, ...] | None = None
 
     def __post_init__(self):
         _integer(self.frame_index, "Frame index")
@@ -263,12 +311,53 @@ class TrackingResult:
                 seen_detections.add(item.detection_index)
         object.__setattr__(self, "observations", tuple(sorted(self.observations, key=lambda x: x.tracker_id)))
 
+        if self.lifecycle_transitions is not None:
+            if not isinstance(self.lifecycle_transitions, (tuple, list)):
+                raise ValueError("Invalid lifecycle transition collection.")
+
+            states = {
+                item.tracker_id: item.state
+                for item in self.observations
+            }
+            seen = set()
+
+            for transition in self.lifecycle_transitions:
+                if not isinstance(transition, TrackLifecycleTransition):
+                    raise ValueError("Expected TrackLifecycleTransition.")
+
+                if (
+                    transition.tracker_id in seen
+                    or states.get(transition.tracker_id) != transition.state
+                ):
+                    raise ValueError(
+                        "Transition must match a unique current observation."
+                    )
+
+                seen.add(transition.tracker_id)
+
+            if any(
+                item.state == TrackState.REMOVED
+                and item.tracker_id not in seen
+                for item in self.observations
+            ):
+                raise ValueError("Removed observations require a transition.")
+
+            object.__setattr__(
+                self, "lifecycle_transitions",
+                tuple(sorted(
+                    self.lifecycle_transitions,
+                    key=lambda item: item.tracker_id,
+                )),
+            )
+
+
     @classmethod
     def from_detection_result(
         cls, detection_result: DetectionResult, *,
         tracker_name: str, tracking_session_id: str,
         observations: tuple[TrackObservation, ...] | list[TrackObservation],
         processing_time_ms: float,
+        lifecycle_transitions: tuple[TrackLifecycleTransition, ...] | None = None,
     ) -> "TrackingResult":
         """Construct output with exact inherited frame metadata and check associations."""
         if not isinstance(detection_result, DetectionResult):
@@ -279,6 +368,7 @@ class TrackingResult:
             detection_model_name=detection_result.model_name, input_detection_count=detection_result.detection_count,
             tracker_name=tracker_name, tracking_session_id=tracking_session_id,
             observations=observations, processing_time_ms=processing_time_ms,
+            lifecycle_transitions=lifecycle_transitions,
         )
         result.validate_against(detection_result)
         return result

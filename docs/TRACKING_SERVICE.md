@@ -206,3 +206,13 @@ images to estimate camera motion, forwarded by process_frame/iter_results
 or supplied with a precomputed result. Use an independent session for
 each algorithm/configuration. See [BoT-SORT](BOTSORT.md); no GUI selector
 or evaluation claim is introduced by this factory.
+
+
+## Phase 7.6 Lifecycle Update
+
+Both MOT adapters support opt-in lifecycle output through
+`emit_lifecycle=True` in their respective configuration.
+
+Existing confirmed-only behaviour remains the default.
+See [Track Lifecycle](TRACK_LIFECYCLE.md) for state semantics,
+transition evidence, reset behaviour and verification commands.

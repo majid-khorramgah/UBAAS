@@ -4,6 +4,7 @@ from time import perf_counter
 
 import numpy as np
 
+from src.tracking._mot_lifecycle import MOTLifecycle
 from src.tracking._ultralytics_mot import create_backend, encode_detections, result_observations
 from src.tracking.botsort_config import BoTSortConfig
 from src.tracking.exceptions import InvalidTrackingInputError, TrackerConfigurationError
@@ -42,7 +43,7 @@ class BoTSortTracker(TrackerInterface):
 
     Uses the upstream XYWH Kalman filter and association implementation.
     No appearance encoder, extra inference, new identity or model download.
-    Confirmed detection-associated outputs only until Phase 7.6.
+    Confirmed observations by default; optional lifecycle output.
     """
 
     def __init__(self, config: BoTSortConfig | None = None):
@@ -52,6 +53,7 @@ class BoTSortTracker(TrackerInterface):
             raise TrackerConfigurationError("Expected BoTSortConfig.")
         super().__init__()
         self._config = config
+        self._lifecycle = MOTLifecycle() if config.emit_lifecycle else None
         self._backend, self._boxes_type, self._backend_version = _create_backend(config)
 
     @property
@@ -80,17 +82,27 @@ class BoTSortTracker(TrackerInterface):
         # Passing None when disabled ensures unused source pixels never enter the backend.
         rows = self._backend.update(boxes, img=image)
         observations = result_observations(rows, original, ordinals, backend_name="BoT-SORT")
+        transitions = None
+        if self._lifecycle is not None:
+            observations, transitions = self._lifecycle.project(
+                self._backend, observations, original, ordinals, backend_name="BoT-SORT",
+            )
         return TrackingResult.from_detection_result(
             original,
             tracker_name=self.tracker_name,
             tracking_session_id=self.tracking_session_id,
             observations=observations,
+            lifecycle_transitions=transitions,
             processing_time_ms=(perf_counter() - start) * 1000,
         )
 
     def _reset(self) -> None:
         # BOTSORT.reset also clears GMC frame/keypoint history.
         self._backend.reset()
+        if self._lifecycle is not None:
+            self._lifecycle.reset()
 
     def _close(self) -> None:
         self._backend = None
+        if self._lifecycle is not None:
+            self._lifecycle.reset()

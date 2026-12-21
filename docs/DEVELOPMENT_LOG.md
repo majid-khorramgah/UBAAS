@@ -310,3 +310,17 @@ Install requirements, run the two ByteTrack suites, and run all tests. See docs/
 ### Acceptance / next
 
 Run the two BoT-SORT suites and all existing tests. See docs/BOTSORT.md. Next: **7.6 Track Lifecycle and Empty-Frame Handling**.
+
+
+## Phase 7.6 — Track Lifecycle and Empty-Frame Handling
+
+Previous user-verified regression: 1015 passed in 60.04 s.
+
+Implemented optional lifecycle projection for ByteTrack and
+BoT-SORT with explicit unobserved evidence semantics, terminal
+removal, reactivation and session reset isolation.
+
+Run tests/test_track_lifecycle.py and the full test suite before
+recording this phase as verified.
+
+Next: Phase 7.7 — Tracking Persistence and Integration Tests.
