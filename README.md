@@ -2383,3 +2383,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - No new dependency or migration. Real tracker algorithms, cross-frame state management, persistence and tracking evaluation are subsequent stages.
 - See [Tracking models](docs/TRACKING_MODELS.md) and [Detection/tracking integration](docs/DETECTION_TRACKING_INTEGRATION.md).
 - Next: **7.2 — Tracker Interface and Exceptions**.
+
+### Phase 7.2 — Tracker Interface and Exceptions (2026-12-21)
+
+- User-reported Windows regression at Phase 7.1: 635 passed in 49.44 s.
+- Added model-independent abstract TrackerInterface with guarded update/reset/close, normalized DetectionResult or TrackingInput input, optional source image capability and strict per-frame output/evidence validation.
+- Added automatically generated session tokens on construction and successful reset, reset-required protection after uncertain backend failure, terminal idempotent close and context-manager resource handling.
+- Added backend-independent exception hierarchy for input/capability/result, update, reset, lifecycle and resource errors; original typed exceptions/causes are retained.
+- Added 92 offline interface and exception tests; full review suite passed **727 tests**, including previous genuine YOLO CPU inference/persistence tests.
+- No new dependencies or migrations. Concrete trackers, cross-frame sequence orchestration, real tracking accuracy and persistence remain subsequent work.
+- See [Tracker interface](docs/TRACKER_INTERFACE.md).
+- Next: **7.3 — Tracking Service**.
