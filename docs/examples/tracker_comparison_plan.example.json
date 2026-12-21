@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "example-sequence": 1
+  },
+  "grids": {
+    "bytetrack": {
+      "track_buffer": [15, 30]
+    },
+    "botsort": {
+      "track_buffer": [15, 30],
+      "gmc_method": ["none", "sparseOptFlow"]
+    }
+  },
+  "evaluation_options": {
+    "identity_iou_threshold": 0.5,
+    "include_tentative": false,
+    "include_predicted": false
+  },
+  "recovery_window": 5
+}

@@ -454,3 +454,15 @@ Next: Phase 8.4 — Occlusion and Lost-Track Scenarios.
 Adds configurable delayed recovery, censoring, timestamp-based mean recovery delay and conditional visibility identity scores (not official IDF1). See docs/TRACKING_OCCLUSION.md. Baseline: 1443 tests confirmed on Windows. Local targeted regression: 168 passed. Two PostgreSQL integration tests added but not executed locally; full-suite verification pending.
 
 Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera ByteTrack and BoT-SORT (GMC disabled), sequence-macro HOTA then IDF1 ranking. Development/validation only; test split rejected. No real-data winner established. Database replay integration and full regression remain to be verified. No new dependency or migration.
+
+
+## Phase 8.5 Part 2 — Verified Tracker Comparison and Parameter Optimisation (2026-12-21)
+
+- Phase 8.5 initial Windows acceptance: 8 focused tests passed in 15.40 s; **1461 full tests passed in 96.96 s**.
+- Added completed-source/hash/frame/taxonomy preflight and per-candidate detection digest verification; identical saved results replayed through independent ByteTrack and BoT-SORT configurations.
+- Added optional BoT-SORT sparseOptFlow GMC using verified original video pixels and nominal-FPS frame alignment; fixed-camera mode remains the default. No appearance Re-ID or automatic identity decisions.
+- Added schema-2 experiment reports, reproducible parameter grids, macro HOTA/IDF1 ranking, continuity/ID switch/fragmentation diagnostics, visibility strata and delayed recovery statistics. Optional held-out test manifests check exact source overlap without tuning on test data.
+- Added **20 tests**; PostgreSQL/actual-tracker focused review: **28 passed in 5.10 s**, complete local review: **1481 passed in 20.01 s** (one external pytest-plugin deprecation warning in each). Alembic check clean.
+- No new dependencies, migration, models or datasets. Controlled fixtures verify software correctness, not empirical tracker superiority; independent reviewed test data, site/person/split separation and Windows acceptance remain necessary. GMC is limited to matching nominal-FPS original video evidence.
+- See [Tracker Comparison](docs/TRACKER_COMPARISON.md), [example plan](docs/examples/tracker_comparison_plan.example.json) and [verification](docs/verification/PHASE_8_5.md).
+- Next: **8.6 — Performance Regression Tests**.

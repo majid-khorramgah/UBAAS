@@ -1,17 +1,18 @@
 """Bounded deterministic parameter grids and sequence-macro ranking."""
-from dataclasses import asdict
 from itertools import product
 from math import fsum, isfinite
 from src.tracking.bytetrack_config import ByteTrackConfig
 from src.tracking.botsort_config import BoTSortConfig
 
 
-def parameter_grid(tracker, axes, *, limit=128):
+def parameter_grid(tracker, axes, *, limit=128, class_id=0):
     if tracker not in ('bytetrack', 'botsort'):
         raise ValueError('Unknown tracker')
     if type(limit) is not int or not 1 <= limit <= 1024:
         raise ValueError('Invalid grid limit')
     allowed = {'track_high_thresh','track_low_thresh','new_track_thresh','track_buffer','match_thresh','fuse_score'}
+    if tracker == 'botsort':
+        allowed.add('gmc_method')
     if not isinstance(axes, dict) or set(axes)-allowed:
         raise ValueError('Unsupported parameter axis')
     keys = sorted(axes)
@@ -24,12 +25,12 @@ def parameter_grid(tracker, axes, *, limit=128):
         if count > limit:
             raise ValueError('Grid exceeds limit')
     cls = ByteTrackConfig if tracker == 'bytetrack' else BoTSortConfig
-    base = {'emit_lifecycle': True}
+    base = {'emit_lifecycle': True, 'class_id': class_id}
     if tracker == 'botsort':
         base['gmc_method'] = 'none'
     configs = []
     for values in product(*(axes[k] for k in keys)):
-        config = cls(**base, **dict(zip(keys, values)))
+        config = cls(**(base | dict(zip(keys, values))))
         if config not in configs:
             configs.append(config)
     return tuple(configs)
@@ -37,6 +38,8 @@ def parameter_grid(tracker, axes, *, limit=128):
 
 def rank_trials(trials):
     """Equal weight per sequence; HOTA then IDF1, then stable trial index."""
+    if not trials or len({len(trial) for trial in trials}) != 1:
+        raise ValueError('Trials must have equal nonempty sequence coverage')
     rows = []
     for index, reports in enumerate(trials):
         if not reports:
