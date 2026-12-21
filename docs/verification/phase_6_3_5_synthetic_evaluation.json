@@ -1,0 +1,279 @@
+{
+  "note": "Synthetic known-answer demonstration only; not a YOLO measurement, real annotation, or valid reference for an actual video. The video ID and hash are placeholders.",
+  "reference": {
+    "schema_version": 1,
+    "reference_id": "synthetic-demo",
+    "reference_version": "v1",
+    "video_id": 1,
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "classes": [
+      {
+        "class_id": 0,
+        "class_name": "person"
+      }
+    ],
+    "frames": [
+      {
+        "frame_index": 0,
+        "frame_width": 100,
+        "frame_height": 100,
+        "validation_status": "approved",
+        "exhaustive": true,
+        "boxes": [
+          {
+            "class_id": 0,
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              10.0,
+              10.0
+            ]
+          },
+          {
+            "class_id": 0,
+            "bbox_xyxy": [
+              20.0,
+              20.0,
+              30.0,
+              30.0
+            ]
+          }
+        ]
+      },
+      {
+        "frame_index": 2,
+        "frame_width": 100,
+        "frame_height": 100,
+        "validation_status": "approved",
+        "exhaustive": true,
+        "boxes": []
+      }
+    ]
+  },
+  "reference_sha256": "34acbffd5e4064175bcfc28f86a66dc405615c53dbd19c467027187290136cf6",
+  "predictions": [
+    {
+      "frame_index": 0,
+      "timestamp": 0.0,
+      "frame_width": 100,
+      "frame_height": 100,
+      "model_name": "synthetic",
+      "processing_time_ms": 0.0,
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9,
+          "bbox_xyxy": [
+            0.0,
+            0.0,
+            10.0,
+            10.0
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8,
+          "bbox_xyxy": [
+            40.0,
+            40.0,
+            50.0,
+            50.0
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "timestamp": 0.2,
+      "frame_width": 100,
+      "frame_height": 100,
+      "model_name": "synthetic",
+      "processing_time_ms": 0.0,
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.7,
+          "bbox_xyxy": [
+            40.0,
+            40.0,
+            50.0,
+            50.0
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "protocol_version": "ubaas-detection-evaluation-v1",
+    "options": {
+      "iou_threshold": 0.5,
+      "confidence_threshold": 0.25,
+      "ap_iou_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ]
+    },
+    "evaluated_frames": 2,
+    "reference_count": 2,
+    "stored_prediction_count": 3,
+    "ignored_prediction_count": 0,
+    "supported_classes": 1,
+    "operating_point": {
+      "true_positives": 1,
+      "false_positives": 2,
+      "false_negatives": 1,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4
+    },
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "person",
+        "reference_count": 2,
+        "stored_prediction_count": 3,
+        "operating_point": {
+          "true_positives": 1,
+          "false_positives": 2,
+          "false_negatives": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4
+        },
+        "ap_by_iou": [
+          {
+            "iou_threshold": 0.5,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.55,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.6,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.65,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.7,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.75,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.8,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.85,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.9,
+            "average_precision": 0.504950495049505
+          },
+          {
+            "iou_threshold": 0.95,
+            "average_precision": 0.504950495049505
+          }
+        ],
+        "mean_ap": 0.504950495049505
+      }
+    ],
+    "per_frame": [
+      {
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "reference_count": 2,
+        "stored_prediction_count": 2,
+        "ignored_prediction_count": 0,
+        "operating_point": {
+          "true_positives": 1,
+          "false_positives": 1,
+          "false_negatives": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        }
+      },
+      {
+        "frame_index": 2,
+        "timestamp": 0.2,
+        "reference_count": 0,
+        "stored_prediction_count": 1,
+        "ignored_prediction_count": 0,
+        "operating_point": {
+          "true_positives": 0,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      }
+    ],
+    "map_by_iou": [
+      {
+        "iou_threshold": 0.5,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.55,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.6,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.65,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.7,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.75,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.8,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.85,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.9,
+        "average_precision": 0.504950495049505
+      },
+      {
+        "iou_threshold": 0.95,
+        "average_precision": 0.504950495049505
+      }
+    ],
+    "mean_ap": 0.504950495049505,
+    "map_50": 0.504950495049505,
+    "map_75": 0.504950495049505,
+    "map_50_95": 0.504950495049505,
+    "predictions_sha256": "97fd71ad502da04daeb3597738aa7760b5861859ffe2064f0e2b3ecfa76b755e"
+  }
+}

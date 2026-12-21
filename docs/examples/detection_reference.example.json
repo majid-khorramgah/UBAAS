@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reference_id": "synthetic-demo",
+  "reference_version": "v1",
+  "video_id": 1,
+  "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "person"
+    }
+  ],
+  "frames": [
+    {
+      "frame_index": 0,
+      "frame_width": 100,
+      "frame_height": 100,
+      "validation_status": "approved",
+      "exhaustive": true,
+      "boxes": [
+        {
+          "class_id": 0,
+          "bbox_xyxy": [
+            0.0,
+            0.0,
+            10.0,
+            10.0
+          ]
+        },
+        {
+          "class_id": 0,
+          "bbox_xyxy": [
+            20.0,
+            20.0,
+            30.0,
+            30.0
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "frame_width": 100,
+      "frame_height": 100,
+      "validation_status": "approved",
+      "exhaustive": true,
+      "boxes": []
+    }
+  ]
+}

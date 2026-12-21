@@ -64,3 +64,10 @@ verification status; they do not imply a public release or scientific validation
 - Added source hash/metadata checks, committed progress, cooperative cancellation, lifecycle failure handling and optional YOLO CLI.
 - Added 43 tests, including genuine YOLO CPU inference from sampled video frames through PostgreSQL, CLI routing and cancellation/failure paths.
 - Full review regression: 444 passed in 7.15 s. Prior Windows regression confirmed: 401 passed in 73.23 s. No schema or package changes.
+
+### Phase 6.3.5 — Detection Evaluation (2026-12-21)
+
+- Added approved/exhaustive versioned reference schema, IoU, one-to-one class-aware matching, operating-point precision/recall/F1 and 101-point AP/mAP sweep.
+- Added read-only completed-run evaluation with scoped frame coverage, provenance validation, deterministic per-class/per-frame metrics and JSON report CLI.
+- Added synthetic verification example and 76 tests; full review regression: 520 passed in 16.56 s. Prior Windows regression: 444 passed in 55.15 s.
+- No schema or dependency changes. Real research accuracy is not established by software tests.

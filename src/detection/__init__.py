@@ -21,7 +21,27 @@ from src.detection.provenance import (
     DetectionRunProvenance, capture_yolo_provenance, file_sha256,
 )
 
+from src.detection.evaluation_reference import (
+    DetectionEvaluationError, DetectionReference, EvaluationClass, ReferenceBox,
+    ReferenceFrame, load_detection_reference,
+)
+from src.detection.evaluation import (
+    DetectionEvaluationOptions, DetectionEvaluationMetrics, DetectionCounts,
+    intersection_over_union, evaluate_detections,
+)
+
 __all__ = [
+    "DetectionEvaluationError",
+    "DetectionReference",
+    "EvaluationClass",
+    "ReferenceBox",
+    "ReferenceFrame",
+    "load_detection_reference",
+    "DetectionEvaluationOptions",
+    "DetectionEvaluationMetrics",
+    "DetectionCounts",
+    "intersection_over_union",
+    "evaluate_detections",
     "DetectionRunProvenance",
     "capture_yolo_provenance",
     "file_sha256",

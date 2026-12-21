@@ -272,6 +272,10 @@ class DetectionRepository:
         frame = self.get_frame(run_id, frame_index)
         if frame is None:
             return None
+        return self._to_result(frame)
+
+    @staticmethod
+    def _to_result(frame: DetectionFrame) -> DetectionResult:
         return DetectionResult(
             frame_index=frame.frame_index, timestamp=frame.timestamp_seconds,
             frame_width=frame.frame_width, frame_height=frame.frame_height,
@@ -282,6 +286,35 @@ class DetectionRepository:
                 for row in frame.detections
             ),
         )
+
+    def count_frames(self, run_id: int) -> int:
+        """Count stored frames without loading observations."""
+        return int(self.session.scalar(select(func.count(DetectionFrame.id)).where(
+            DetectionFrame.run_id == _integer(run_id, "Run ID", 1))))
+
+    def get_results_for_frames(
+        self, run_id: int, frame_indices: list[int] | tuple[int, ...],
+    ) -> list[DetectionResult]:
+        """Get a bounded batch of specific original frame indices, ascending.
+
+        Missing frames are omitted (callers must check coverage). Empty
+        detection results are preserved, not treated as missing.
+        """
+        run_id = _integer(run_id, "Run ID", 1)
+        if not isinstance(frame_indices, (list, tuple)) or len(frame_indices) > 500:
+            raise DetectionRepositoryError("Provide up to 500 frame indices.")
+        indices = tuple(_integer(i, "Frame index") for i in frame_indices)
+        if not indices:
+            return []
+        if len(set(indices)) != len(indices):
+            raise DetectionRepositoryError("Duplicate requested frame indices.")
+        statement = (
+            select(DetectionFrame)
+            .where(DetectionFrame.run_id == run_id, DetectionFrame.frame_index.in_(indices))
+            .options(selectinload(DetectionFrame.detections), selectinload(DetectionFrame.run))
+            .order_by(DetectionFrame.frame_index)
+        )
+        return [self._to_result(frame) for frame in self.session.scalars(statement)]
 
     @staticmethod
     def _frame_filters(run_id, start_frame, end_frame, start_time, end_time):

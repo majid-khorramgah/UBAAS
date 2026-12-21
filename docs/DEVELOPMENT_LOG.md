@@ -174,3 +174,26 @@ Run current/check, provenance/service tests and complete regression with the sam
 ### Acceptance / next
 
 Run Alembic current/check, pipeline-specific and full regression; optional CLI smoke on a known imported test video as documented in docs/VIDEO_DETECTION_PIPELINE.md. Next: **6.3.5 Detection Evaluation**.
+
+## Phase 6.3.5 — Detection Evaluation (2026-12-21)
+
+### Implementation
+
+- Added model-independent DetectionReference structures and strict JSON parsing with approved/exhaustive flags, unique class/frame keys, bounds, version and source identity.
+- Implemented continuous-coordinate IoU, deterministic descending-confidence class/frame-specific greedy one-to-one matching, micro operating counts and per-class/per-frame metrics. Undefined zero-denominator metrics remain null.
+- Implemented the documented UBAAS 101-point AP protocol, macro mAP for IoUs 0.50 to 0.95 and explicit configurable thresholds. AP operates on available stored predictions, not recreated raw scores. Not an official COCO evaluator.
+- Added read-only repeatable-read PostgreSQL snapshot of a completed run; matching source/video IDs and all approved reference frames are required, unreviewed frames excluded and counted.
+- Added JSON reporting CLI with no overwrite, provenance and deterministic reference/prediction hashes, known-answer sample and documentation.
+- No schema, migration, Docker or requirements changes.
+
+### Actual verification
+
+- User-reported Windows regression for 6.3.4: 444 passed in 55.15 s.
+- Temporary PostgreSQL 16.2 UTF-8 database, existing migrations applied, Alembic check no new upgrade operations.
+- New detection-evaluation suite: **76 passed in 2.22 s**; complete suite: **520 passed in 16.56 s** with prior real YOLO11n CPU checkpoint/sample opt-in.
+- Known-answer synthetic demonstration yielded TP=1, FP=2, FN=1, precision=1/3, recall=1/2, F1=0.4, AP/mAP=51/101. These are invented demonstration inputs, not accuracy on real YOLO or research footage.
+- Verified class/frame specificity, matching and AP numerics, reference validation, read-only service, coverage, provenance, CLI success/failure/no-overwrite and deterministic reporting. No real research ground truth was supplied. Official benchmark parity, large-scale performance and Windows acceptance remain unverified.
+
+### Acceptance / next
+
+Run Alembic current/check, evaluation and full test suites. See docs/DETECTION_EVALUATION.md. Phase 6 engineering is implemented; actual independent scientific validation still required. Next: **7.1 Tracking Data Models**.

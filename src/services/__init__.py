@@ -18,7 +18,14 @@ from src.services.video_detection_pipeline import (
     VideoDetectionReport, VideoDetectionPipelineError,
 )
 
+from src.services.detection_evaluation_service import (
+    DetectionEvaluationService, DetectionEvaluationReport, EvaluationRunProvenance,
+)
+
 __all__ = [
+    "DetectionEvaluationService",
+    "DetectionEvaluationReport",
+    "EvaluationRunProvenance",
     "VideoDetectionPipeline",
     "VideoDetectionOptions",
     "VideoDetectionProgress",

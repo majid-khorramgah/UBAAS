@@ -204,3 +204,10 @@ See YOLO_INTEGRATION_TESTING.md for existing opt-in settings.
 
 Next: **6.3.5 — Detection Evaluation**: define reproducible matching and
 metrics against researcher-validated reference data, not raw predictions.
+
+## Phase 6.3.5 evaluation integration update
+
+Completed runs with source hashes can be evaluated against independently
+reviewed, exhaustive reference JSON via DetectionEvaluationService.
+See [Detection evaluation](DETECTION_EVALUATION.md). Prior Windows
+acceptance for the video pipeline was confirmed: 444 passed in 55.15 s.

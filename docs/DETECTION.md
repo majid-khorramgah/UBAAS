@@ -165,3 +165,14 @@ plus an explicit database-writing YOLO CLI for a registered video. Genuine
 sampled-video CPU inference and PostgreSQL persistence were verified. See
 [Video detection pipeline](VIDEO_DETECTION_PIPELINE.md) for use, acceptance
 and limits; exact VFR PTS and research evaluation remain separate tasks.
+
+## Phase 6.3.5 — Research evaluation update
+
+The detection evaluation module and read-only completed-run service now
+compute class-aware IoU matching, operating counts, precision/recall/F1,
+101-point AP and mAP under the explicit UBAAS protocol. Approved exhaustive
+reference frames and matching source hash are required; unreviewed frames
+are not ground truth. Reports include scope, provenance and deterministic
+fingerprints. See [Detection evaluation](DETECTION_EVALUATION.md) for
+schema, metrics, usage and limitations. Real research accuracy remains
+unmeasured.
