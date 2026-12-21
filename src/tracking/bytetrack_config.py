@@ -11,7 +11,7 @@ MAX_EXACT_BACKEND_ID = 2**24 - 1
 
 
 @dataclass(frozen=True, slots=True)
-class ByteTrackConfig:
+class _MOTConfig:
     """One class per tracking execution (COCO person=0 by default).
 
     track_buffer is expressed in backend updates, not seconds. In the older
@@ -48,3 +48,8 @@ class ByteTrackConfig:
         if (isinstance(self.class_id, bool) or not isinstance(self.class_id, int)
                 or not 0 <= self.class_id <= MAX_EXACT_BACKEND_ID):
             raise TrackerConfigurationError("class_id must be a nonnegative exactly representable backend ID.")
+
+
+@dataclass(frozen=True, slots=True)
+class ByteTrackConfig(_MOTConfig):
+    """Public configuration for the ByteTrack adapter."""

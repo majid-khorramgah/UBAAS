@@ -179,3 +179,13 @@ detector frames advance backend state. To enable low-confidence association,
 configure the detector threshold to retain candidates down to the
 ByteTrack lower threshold; previous global detector defaults remain unchanged.
 See [ByteTrack integration](BYTETRACK.md).
+
+## 15. Phase 7.5 BoT-SORT adapter implementation update
+
+UBAAS uses the same original detector evidence and shared Ultralytics
+candidate ordinal mapping for ByteTrack and BoT-SORT. The latter requires
+the matching original frame whenever camera-motion compensation is
+enabled, not another detector inference. It supports detection-only no-GMC
+mode and a distinct session for each algorithm selection. Appearance
+Re-ID remains deferred and identity/behaviour research approval boundaries
+are unchanged. See [BoT-SORT integration](BOTSORT.md).

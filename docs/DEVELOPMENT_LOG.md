@@ -286,3 +286,27 @@ Run the tracking service suite and full regression. See docs/TRACKING_SERVICE.md
 ### Acceptance / next
 
 Install requirements, run the two ByteTrack suites, and run all tests. See docs/BYTETRACK.md. Next: **7.5 BoT-SORT Integration**.
+
+## Phase 7.5 — BoT-SORT Integration (2026-12-21)
+
+### Implementation
+
+- Implemented genuine Ultralytics BOTSORT adapter and validated immutable BoTSortConfig with default sparseOptFlow and explicit none GMC. Appearance Re-ID is disabled and enabling it is rejected until the separate Phase 9 implementation.
+- Added create_tracker for canonical independent ByteTrack or BoT-SORT sessions. Extracted shared compatibility helpers for backend versions, per-instance IDs, exact original detector ordinals through confidence subsets and class filtering, protected geometry and evidence validation; previous ByteTrack tests remain unchanged.
+- Enforced matching source pixels on actual GMC frames, including empty detections. Accepted uint8 BGR, grayscale, one-channel and BGRA through private contiguous BGR working buffers; none mode never forwards unused pixels. Reset clears backend/GMC history.
+- Confirmed actual sparse optical-flow translation of a deterministic textured frame and consistent algorithm ID over the translated detections. Synthetic translation validates this case, not broad real-world camera-motion robustness.
+- Preserved the new research alignment section in README, including the MOHAWk profile, independent validation and environmental-intervention goals. No premature MOHAWk coding assumptions or identity scope expansion introduced.
+
+### Actual verification
+
+- User-reported Windows Phase 7.4: **917 passed in 30.68 s**.
+- New suites with real YOLO11n CPU and real BoT-SORT opt-in: **98 passed in 9.44 s** (97 no checkpoint required plus one opt-in); Ultralytics 8.4.251, lap 0.5.14.
+- Combined ByteTrack and BoT-SORT suites on isolated older backends: Ultralytics 8.3.0, **199 passed, 2 skipped in 4.71 s**; Ultralytics 8.3.200, **199 passed, 2 skipped in 3.33 s**. Only two actual-YOLO opt-in tests skipped; actual synthetic MOT/GMC tests ran.
+- Final review regression: **1015 passed, 1 warning in 41.64 s** with UTF-8 PostgreSQL 16.2, existing migrations and genuine YOLO CPU opt-in. The warning originates in the installed anyio pytest plugin.
+- Alembic check reported no new upgrade operations. No package, model asset or schema changes.
+- Without real YOLO checkpoint opt-in, seven tests across the project are expected to skip (1008 non-opt-in tests remain).
+- Windows acceptance for this phase, other GMC algorithms, appearance Re-ID, MOT benchmark accuracy, long natural-video performance, subject identity review, explicit lifecycle output and behaviour-level validity remain pending.
+
+### Acceptance / next
+
+Run the two BoT-SORT suites and all existing tests. See docs/BOTSORT.md. Next: **7.6 Track Lifecycle and Empty-Frame Handling**.

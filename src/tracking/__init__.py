@@ -31,7 +31,14 @@ from src.tracking.tracking_service import TrackingProgress, TrackingService
 from src.tracking.bytetrack_config import ByteTrackConfig
 from src.tracking.bytetrack_tracker import ByteTrackTracker
 
+from src.tracking.botsort_config import BoTSortConfig
+from src.tracking.botsort_tracker import BoTSortTracker
+from src.tracking.tracker_factory import create_tracker
+
 __all__ = [
+    "BoTSortConfig",
+    "BoTSortTracker",
+    "create_tracker",
     "ByteTrackConfig",
     "ByteTrackTracker",
     "TrackingService",

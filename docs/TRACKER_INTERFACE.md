@@ -237,3 +237,12 @@ through this abstract interface. It does not need images, preserves exact
 original detection evidence and isolated session-scoped IDs, and emits
 confirmed detection-associated observations. See [ByteTrack](BYTETRACK.md)
 for backend compatibility, configuration, initialization and failure policy.
+
+## Phase 7.5 image-dependent adapter update
+
+BoTSortTracker implements requires_image=True when sparse optical-flow GMC
+is selected, so matching actual pixels remain mandatory even on empty
+detection frames. The alternative none mode is detection-only. Appearance
+Re-ID remains disabled until its own phase. Both adapters share evidence
+validation and can be created through create_tracker; existing lifecycle
+guards remain in force. See [BoT-SORT](BOTSORT.md).

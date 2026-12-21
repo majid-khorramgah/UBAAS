@@ -99,3 +99,11 @@ verification status; they do not imply a public release or scientific validation
 - Preserved session-local IDs, detector ordinals through candidate filtering, exact original evidence and bounded estimated geometry. Genuine empty frames advance backend aging; confirmed detection-associated rows only at this stage.
 - Added LAP solver and explicit packaging dependency to the single requirements.txt. No migration. Added 103 tests; final review regression: 917 passed in 34.03 s; prior Windows regression: 814 passed in 24.69 s.
 - Verified older/current backend interfaces and actual YOLO-to-ByteTrack interoperability; scientific tracking performance remains unmeasured.
+
+### Phase 7.5 — BoT-SORT Integration (2026-12-21)
+
+- Added immutable BoTSortConfig, real BoT-SORT adapter, default sparse optical-flow camera compensation, explicit no-GMC mode and canonical tracker factory.
+- Extracted shared Ultralytics ID, ordinal, conversion and result validation helpers while preserving the previous ByteTrack public contract.
+- Required actual matching uint8 frames when GMC is enabled, preserved input pixels, kept appearance Re-ID disabled until Phase 9 and reset camera history on new sessions.
+- Added 98 tests; final review regression: 1015 passed in 41.64 s. Previous Windows regression confirmed: 917 passed in 30.68 s. Three Ultralytics versions checked.
+- No requirements/schema/migration changes. Explicit lifecycle domain output and research evaluation remain future work.

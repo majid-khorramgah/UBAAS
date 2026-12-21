@@ -237,3 +237,12 @@ checkpoint unset, expect six project-wide skips (911 tests not requiring
 the opt-in checkpoint); the actual ByteTrack synthetic tests still run.
 
 Next: **7.5 — BoT-SORT Integration**.
+
+## Phase 7.5 shared implementation update
+
+The tested Ultralytics compatibility layer (candidate ordinal preservation,
+session-local ID allocation, input conversion and evidence validation) has
+been extracted for reuse by actual BoT-SORT. ByteTrackConfig and
+ByteTrackTracker remain public and unchanged in behavior. Select either
+algorithm through create_tracker or direct construction, always using
+separate sessions. See [BoT-SORT](BOTSORT.md).

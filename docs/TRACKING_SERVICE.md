@@ -197,3 +197,12 @@ actual MOT algorithm. It remains unchanged and owns the adapter's lifecycle.
 For low-confidence recovery align the detector threshold with the ByteTrack
 low threshold explicitly; no global detector default changed. See
 [ByteTrack](BYTETRACK.md) for executable usage, compatibility and tests.
+
+## Phase 7.5 algorithm selection update
+
+TrackingService can manage either ByteTrackTracker or BoTSortTracker,
+created explicitly or by create_tracker. Default BoT-SORT uses matching
+images to estimate camera motion, forwarded by process_frame/iter_results
+or supplied with a precomputed result. Use an independent session for
+each algorithm/configuration. See [BoT-SORT](BOTSORT.md); no GUI selector
+or evaluation claim is introduced by this factory.
