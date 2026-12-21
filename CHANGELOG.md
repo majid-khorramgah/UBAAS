@@ -233,3 +233,22 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 
 ### Phase 8.6 (initial)
 - Added repeatable comparison benchmark and regression CLI.
+
+
+## Phase 8.6 Part 2 — Profiled Performance Regression and Long-sequence Optimisation (2026-12-21)
+
+- Phase 8.6 initial Windows acceptance supplied by researcher: 20 focused tests passed in 63.13 s and **1501 full tests passed in 108.31 s**.
+- Added opt-in per-update timing at the tracking persistence boundary, schema-2 profiler reports by candidate/reference/repetition, tracker-only effective FPS, mean/median/P95/P99/max and early/late latency. DB/image decoding and callback time are excluded from frame latency; full experiment duration remains separate.
+- Added sampled process RSS and optional per-device PyTorch CUDA allocator peaks, environment/thread fingerprints and matching-profile regression checks. CPU-only/no CUDA is explicitly unavailable, not zero. Peak RSS is sampled, not an exact OS lifetime peak; CUDA allocator metrics are not total VRAM. Schema-1 benchmark remains available via --legacy.
+- Added exact positive-edge component identity assignment and a sparse global HOTA alignment path, preserving the full sequence and original metric protocol. Dense path remains for small problems; per-frame, component and sparse-pair resource guards remain. Conditional visibility identity statistics use the same exact component assignment.
+- Added **30 tests**; full isolated PostgreSQL/actual-tracker review: **1531 passed in 22.20 s**, focused performance review: **50 passed in 5.30 s** (one external pytest-plugin deprecation warning each). Alembic check clean. The 3,200-identity synthetic long sequence (10.24M hypothetical global cells) completes with perfect expected IDF1/HOTA; dense/sparse parity and component-vs-dense assignment tests pass.
+- Added psutil to the single requirements.txt as a direct dependency. No schema/migration or model assets added. Actual CUDA hardware, independent urban benchmark performance and very dense/large sequence limits are not established by these fixtures. See [Tracking Performance](docs/TRACKING_PERFORMANCE.md) and [verification](docs/verification/PHASE_8_6.md).
+- Phase 8 software acceptance awaits the researcher's Windows regression. Next: **9.1 — Re-ID Interface**; identity proposals remain researcher-reviewed, never automatically approved.
+
+
+## Phase 9.1 — Person Re-Identification Interface (2026-12-21)
+
+- Researcher Windows acceptance of Phase 8.6: 50 focused and 1531 full tests passed.
+- Added `src/reid` model-independent appearance extraction contract, observation provenance, BGR crop validation, immutable L2-normalized embeddings and same-model cosine similarity.
+- No automatic identity linking, model weights, database writes, or new dependencies. Model fingerprint is supplied by the adapter; actual weight verification is deferred.
+- 31 focused mock-backed tests passed locally; full-suite and real-model validation remain pending. See `docs/REID_INTERFACE.md`.

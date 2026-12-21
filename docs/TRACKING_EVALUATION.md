@@ -222,3 +222,14 @@ prior meaning/schema; continuity TP/FP/FN can differ because
 matching objectives differ. Frame-level events distinguish missed
 reference evidence, absence-only recovery and ID switches. The
 previous TrackEval differential comparison and demo revalidated.
+
+
+## Phase 8.6 — Exact sparse identity optimization
+
+Global identity matrix allocation is avoided when the class-level Cartesian
+product exceeds 250,000 cells. Positive global HOTA alignment is accumulated
+over the original full sequence; IDF1 positive-edge components are solved
+independently. The metric protocol, class isolation, prediction eligibility,
+thresholds and per-frame HOTA assignment are unchanged. Per-frame and connected
+component resource bounds and a positive-pair cap still apply. See
+TRACKING_PERFORMANCE.md for details and regression scope.
