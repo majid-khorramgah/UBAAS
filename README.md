@@ -2558,3 +2558,17 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - Added SciPy as an explicit direct dependency in the single requirements.txt; no new model assets, schema or migration. The demonstration is mathematical verification, not real-world tracking/behaviour performance or official MOTChallenge benchmarking. Long-interval resource limits and dataset-wide aggregation remain later work.
 - See [Tracking Evaluation](docs/TRACKING_EVALUATION.md) and [verification record](docs/verification/PHASE_8_2.md).
 - Next: **8.3 — ID Switch and Fragmentation Analysis**.
+
+
+### Phase 8.3 — ID Switch and Fragmentation Analysis (2026-12-21)
+
+- Phase 8.2 Windows acceptance: 83 focused tests passed in 43.91 s and **1348 full tests passed in 114.78 s**.
+- Added a versioned CLEAR-style continuity analysis protocol using strict shared evaluation alignment and eligibility, class-isolated temporal matching, valid previous-sample match priority, and separate last-known identity history.
+- Added frame-level matches/IoUs, missed reference and unmatched tracker IDs, ID switch events, recovered fragmentations and separate absence-only recoveries with original frames, timestamps and sample counts. No absence/miss is treated as proof of physical occlusion.
+- Added per-reference coverage, matched tracker IDs, leading/trailing and longest consecutive misses, MT/PT/ML/never-tracked counts, class and pooled statistics with precision/recall, mean matched IoU and MOTA-style ratio. Leading/trailing misses do not inflate fragmentation. Exact protocol choices and empty-denominator semantics are documented.
+- Added a read-only provenance-aware continuity service and JSON CLI, synthetic fixture, independent verification script and documentation. No automatic correction, research identity assignment or modification to stored source evidence.
+- Added **84 tests**; full review regression: **1432 passed, 1 external pytest-plugin warning in 15.97 s**. Alembic check clean.
+- Restricted independent TrackEval CLEAR 1.3.0 verification: 300 synthetic scenes, 1,800 scalar comparisons, maximum difference 2.22e-16. UBAAS explicitly distinguishes reference absence from missed reference evidence; this is not full TrackEval/MOTChallenge equivalence. Prior IDF1/HOTA verification also re-passed and its demo is byte-identical.
+- No new dependencies, migration, weights or external datasets. Real-world empirical performance, occlusion analysis and large-scale performance remain later work.
+- See [Tracking Continuity](docs/TRACKING_CONTINUITY.md) and [verification record](docs/verification/PHASE_8_3.md).
+- Next: **8.4 — Occlusion and Lost-Track Scenarios**.
