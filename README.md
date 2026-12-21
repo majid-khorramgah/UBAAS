@@ -2394,3 +2394,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - No new dependencies or migrations. Concrete trackers, cross-frame sequence orchestration, real tracking accuracy and persistence remain subsequent work.
 - See [Tracker interface](docs/TRACKER_INTERFACE.md).
 - Next: **7.3 — Tracking Service**.
+
+### Phase 7.3 — Tracking Service (2026-12-21)
+
+- User-reported Windows regression at Phase 7.2: 727 passed in 58.77 s.
+- Added sequential, model-independent TrackingService connecting existing detector output/optional raw-frame detection to TrackerInterface, preserving original frame index, timestamps, dimensions and evidence.
+- Added default contiguous sequence and explicit fixed sampling stride, strictly increasing timestamps and stable frame dimensions/detection model name per session; actual empty detections are forwarded, and missing frames are not fabricated.
+- Added exclusive tracker ownership, reset-required lifecycle, borrowed detector ownership, lazy input iteration with session-change guards and immutable per-session cumulative progress snapshots.
+- Added 86 offline tests plus one opt-in real YOLO CPU to tracking contract-double integration test; full review regression: **814 passed in 28.70 s**, including previous genuine-model tests.
+- No dependency, schema or migration changes. Actual MOT, trajectory/track storage, subject assignment, accuracy and long-video performance remain subsequent work.
+- See [Tracking service](docs/TRACKING_SERVICE.md).
+- Next: **7.4 — ByteTrack Integration**.
