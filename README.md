@@ -2360,3 +2360,14 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - Existing schema and single requirements.txt remain unchanged. VFR PTS, GUI background worker, abrupt-crash recovery, GPU and long-video performance remain unverified or later work. Raw detections remain unapproved predictions.
 - See [Video detection pipeline](docs/VIDEO_DETECTION_PIPELINE.md).
 - Next: 6.3.5 — Detection Evaluation.
+
+### Phase 6.3.5 — Detection Evaluation (2026-12-21)
+
+- User-reported Windows regression at Phase 6.3.4: 444 passed in 55.15 s.
+- Added strict versioned researcher-approved/exhaustive reference JSON, source/video identity and frame-coverage checks, and read-only evaluation of completed detection runs.
+- Added deterministic class-aware one-to-one IoU matching, TP/FP/FN, precision/recall/F1, 101-point AP, mAP per IoU and mAP across the default 0.50–0.95 sweep; undefined metrics remain null.
+- Added per-class/per-frame metrics, reference/prediction fingerprints, run provenance, JSON report CLI and synthetic known-answer example.
+- Added 76 evaluation tests; full review suite passed **520 tests**, including prior genuine YOLO CPU inference/persistence tests. This verifies implementation, not real research accuracy or official COCO benchmark parity.
+- No dependency, schema or migration changes. Actual independently approved reference data and subsequent dataset-level evaluation remain research requirements.
+- See [Detection evaluation](docs/DETECTION_EVALUATION.md).
+- Next: **7.1 — Tracking Data Models** (Phase 7 — Tracking Architecture).
