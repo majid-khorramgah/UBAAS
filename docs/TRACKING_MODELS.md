@@ -270,3 +270,14 @@ Both MOT adapters support opt-in lifecycle output through
 Existing confirmed-only behaviour remains the default.
 See [Track Lifecycle](TRACK_LIFECYCLE.md) for state semantics,
 transition evidence, reset behaviour and verification commands.
+
+
+## Phase 7.7 — Persistence integration
+
+Completed detection runs now support independent raw tracker executions
+through TrackingPersistenceService. Lifecycle-enabled TrackingResult
+objects can be stored and reconstructed against their exact original
+DetectionFrame and DetectionRecord evidence. Algorithm identities are
+session local; existing research Track and Subject entities remain
+separate. See [Tracking Persistence](TRACKING_PERSISTENCE.md) for
+the schema, migration, transaction boundaries, replay API and verification.

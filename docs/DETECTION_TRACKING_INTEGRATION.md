@@ -189,3 +189,14 @@ enabled, not another detector inference. It supports detection-only no-GMC
 mode and a distinct session for each algorithm selection. Appearance
 Re-ID remains deferred and identity/behaviour research approval boundaries
 are unchanged. See [BoT-SORT integration](BOTSORT.md).
+
+
+## Phase 7.7 — Persistence integration
+
+Completed detection runs now support independent raw tracker executions
+through TrackingPersistenceService. Lifecycle-enabled TrackingResult
+objects can be stored and reconstructed against their exact original
+DetectionFrame and DetectionRecord evidence. Algorithm identities are
+session local; existing research Track and Subject entities remain
+separate. See [Tracking Persistence](TRACKING_PERSISTENCE.md) for
+the schema, migration, transaction boundaries, replay API and verification.

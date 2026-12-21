@@ -434,6 +434,7 @@ class DetectionFrame(Base):
     __tablename__ = "detection_frames"
     __table_args__ = (
         UniqueConstraint("run_id", "frame_index", name="uq_detection_frame_run_index"),
+        UniqueConstraint("id", "run_id", name="uq_detection_frame_id_run"),
         Index("ix_detection_frames_run_timestamp", "run_id", "timestamp_seconds"),
         CheckConstraint("frame_index >= 0", name="ck_detection_frame_index"),
         CheckConstraint("timestamp_seconds >= 0 AND timestamp_seconds < 'Infinity'::double precision",
@@ -487,3 +488,8 @@ class DetectionRecord(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     frame: Mapped["DetectionFrame"] = relationship(back_populates="detections")
+
+
+from src.database.tracking_models import (  # noqa: E402,F401
+    TrackingRun, TrackingFrame, TrackingProposal, TrackingObservationRecord,
+)

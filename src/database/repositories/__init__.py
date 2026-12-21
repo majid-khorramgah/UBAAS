@@ -17,7 +17,18 @@ from src.database.repositories.detection_repository import (
     DuplicateDetectionFrameError,
 )
 
+from src.database.repositories.tracking_repository import (
+    TrackingRepository, TrackingRepositoryError, TrackingRunNotFoundError,
+    TrackingRunStateError, TrackingEvidenceError, PersistedTransition,
+)
+
 __all__ = [
+    "TrackingRepository",
+    "TrackingRepositoryError",
+    "TrackingRunNotFoundError",
+    "TrackingRunStateError",
+    "TrackingEvidenceError",
+    "PersistedTransition",
     "DetectionRepository",
     "DetectionRepositoryError",
     "DetectionRunNotFoundError",

@@ -123,3 +123,20 @@ verification status; they do not imply a public release or scientific validation
 - Existing confirmed-only default preserved.
 - No requirements or schema changes.
 - Full regression verification pending.
+
+
+## Phase 7.7 — Tracking Persistence and Integration Tests (2026-12-21)
+
+### Added
+
+- Four normalized raw algorithm tracking tables and composite detection evidence integrity constraints.
+- Independent tracking session provenance, lifecycle transitions, frame-level records and immutable retrieval.
+- Transactional tracking persistence with completed-detector replay, run finalization, bounded batches, rollback, concurrent writer protection and isolated algorithm IDs.
+- PostgreSQL migration 77c0a1e00001, 75 integration tests and tracking persistence documentation.
+
+### Verification
+
+- Phase 7.6 Windows regression confirmed: 1072 passed.
+- Phase 7.7 full review: 1147 passed, 1 external pytest-plugin warning.
+- Migration round trip preserves pre-existing detector evidence; Alembic check clean.
+- No new packages, model weights, or automatic research identity assignment.

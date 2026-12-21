@@ -22,7 +22,17 @@ from src.services.detection_evaluation_service import (
     DetectionEvaluationService, DetectionEvaluationReport, EvaluationRunProvenance,
 )
 
+from src.services.tracking_persistence_service import (
+    TrackingPersistenceService, TrackingRunState, TrackingRunSummary,
+    SavedTrackingFrame, TrackingRunCancelled,
+)
+
 __all__ = [
+    "TrackingPersistenceService",
+    "TrackingRunState",
+    "TrackingRunSummary",
+    "SavedTrackingFrame",
+    "TrackingRunCancelled",
     "DetectionEvaluationService",
     "DetectionEvaluationReport",
     "EvaluationRunProvenance",

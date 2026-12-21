@@ -170,3 +170,14 @@ The user's real Windows database was not accessed; local migration and tests
 remain the acceptance gate. Without the real-model opt-in, two existing tests
 are expected to skip. The temporary review server required no project
 dependency or change to Docker configuration.
+
+
+## Phase 7.7 — Persistence integration
+
+Completed detection runs now support independent raw tracker executions
+through TrackingPersistenceService. Lifecycle-enabled TrackingResult
+objects can be stored and reconstructed against their exact original
+DetectionFrame and DetectionRecord evidence. Algorithm identities are
+session local; existing research Track and Subject entities remain
+separate. See [Tracking Persistence](TRACKING_PERSISTENCE.md) for
+the schema, migration, transaction boundaries, replay API and verification.

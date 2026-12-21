@@ -68,3 +68,14 @@ python -m pytest tests/ -q
 ```
 
 No new dependency or database migration is introduced.
+
+
+## Phase 7.7 — Persistence integration
+
+Completed detection runs now support independent raw tracker executions
+through TrackingPersistenceService. Lifecycle-enabled TrackingResult
+objects can be stored and reconstructed against their exact original
+DetectionFrame and DetectionRecord evidence. Algorithm identities are
+session local; existing research Track and Subject entities remain
+separate. See [Tracking Persistence](TRACKING_PERSISTENCE.md) for
+the schema, migration, transaction boundaries, replay API and verification.

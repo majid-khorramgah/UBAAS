@@ -324,3 +324,37 @@ Run tests/test_track_lifecycle.py and the full test suite before
 recording this phase as verified.
 
 Next: Phase 7.7 — Tracking Persistence and Integration Tests.
+
+
+## Phase 7.7 — Tracking Persistence and Integration Tests (2026-12-21)
+
+Phase 7.6 user confirmation: 57 lifecycle tests passed in 28.46 s;
+full Windows suite 1072 passed in 44.56 s. Git branch clean after commits
+edc2422 and f9e2056.
+
+Implemented raw tracking runs, frames, proposals and observations,
+with completed-source detection evidence links, exact original frame
+metadata, explicit lifecycle history, session isolation and backend
+configuration/version provenance. Existing Track/Subject tables remain
+unchanged. Repository writes use run locks and savepoints; service
+owns short transactions and supports bounded batches and replay of
+completed detector runs. Failed/cancelled executions preserve committed
+prefixes. No automatic retry or state resume is offered.
+
+Migration 77c0a1e00001 follows 30b6c3d00101. Verified upgrade/downgrade/
+re-upgrade only on disposable PostgreSQL with a pre-existing detection
+sentinel, plus clean Alembic schema check. Deferred raw evidence foreign
+keys protect individual referenced records at commit while allowing
+whole-source/project cascade deletion.
+
+75 new tests cover evidence, state and session validation, transactional
+rollback, concurrent writers, real ByteTrack and BoT-SORT (GMC and fixed
+camera), run completion/failure/cancellation and PostgreSQL constraints.
+Full review suite with supplied YOLO11n checkpoint and sample: 1147
+passed, 1 external anyio pytest plug-in warning in 29.48 s.
+
+No dependency or model changes. Run upgrade head before executing
+the new tests on the configured development/test database.
+See docs/TRACKING_PERSISTENCE.md and docs/verification/PHASE_7_7.md.
+
+Next: Phase 8 — Tracking Evaluation and Optimisation.
