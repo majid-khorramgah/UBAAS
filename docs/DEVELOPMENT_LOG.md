@@ -439,3 +439,11 @@ No dependency or schema changes. Windows acceptance pending.
 
 See docs/TRACKING_CONTINUITY.md and docs/verification/PHASE_8_3.md.
 Next: Phase 8.4 — Occlusion and Lost-Track Scenarios.
+
+
+### Phase 8.4 — Visibility and Lost-Track Diagnostics
+
+- Phase 8.3 Windows acceptance: 1432 tests passed.
+- Added reference visibility strata, contiguous occlusion and missed-reference episodes, immediate recovery and identity preservation diagnostics, read-only service and CLI.
+- Added 11 passing focused synthetic tests; full regression pending. No dependency or schema changes.
+- See [Tracking Occlusion](docs/TRACKING_OCCLUSION.md) and [verification](docs/verification/PHASE_8_4.md).

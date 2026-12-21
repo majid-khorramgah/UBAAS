@@ -202,3 +202,11 @@ IDF1/HOTA computation and official challenge-specific ignore/distractor preproce
 - Restricted TrackEval CLEAR comparison: 300 scenes, 1,800 scalar comparisons, maximum difference 2.22e-16.
 - Previous IDF1/HOTA comparison and exact synthetic output revalidated.
 - No new dependencies, migrations, model data or automatic identity changes.
+
+
+### Phase 8.4 — Visibility and Lost-Track Diagnostics
+
+- Phase 8.3 Windows acceptance: 1432 tests passed.
+- Added reference visibility strata, contiguous occlusion and missed-reference episodes, immediate recovery and identity preservation diagnostics, read-only service and CLI.
+- Added 11 passing focused synthetic tests; full regression pending. No dependency or schema changes.
+- See [Tracking Occlusion](docs/TRACKING_OCCLUSION.md) and [verification](docs/verification/PHASE_8_4.md).

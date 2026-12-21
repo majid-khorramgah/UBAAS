@@ -1,0 +1,7 @@
+# Tracking visibility diagnostics (8.4)
+
+The read-only service reuses the approved reference alignment and CLEAR-style matching. Visibility fractions of 1, strictly between 0 and 1, 0, and null define visible, partial, fully occluded and unknown respectively. These are reference labels, not inferred physical causes. Absent boxes do not establish occlusion. Recall uses reference samples as denominator; empty strata return null.
+
+Episodes group contiguous sampled reference boxes with partial/full visibility or unmatched reference boxes. Absence breaks episodes. Recovery is evaluated at the immediately following contiguous sample only; unknown visibility censors occlusion recovery. Identity preservation compares the immediately preceding matched ID to the following matched ID. No baseline or censored episodes are excluded from recovery-rate denominators. Elapsed duration is last minus first timestamp, not inferred physical duration. A matched sample after an occlusion need not imply that the track was previously lost. Missed-track episodes measure reference matching failures, not backend lifecycle LOST states. These are custom diagnostics, not official benchmark metrics. Visibility-stratified IDF1 and delayed recovery beyond the next sample are not implemented.
+
+Run `python -m scripts.analyze_tracking_occlusion --dataset PATH --reference-id ID --run-id 1` with an aligned persisted run. No schema or dependency changes.
