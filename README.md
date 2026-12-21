@@ -2486,3 +2486,19 @@ The following are targeted additions to existing phase acceptance criteria, not 
 | 23 — Research validation and publication | Map studies to system development, independent expert validation and an environmental-intervention evaluation; prioritise observable behaviour and report evidence rather than assumed scientific validity. |
 
 No completed engineering phase needs to be redesigned merely to adopt this research focus. Proceed with Phase 7.5 — BoT-SORT Integration under the existing plan. Review any necessary schema extensions when the corresponding research requirements are implemented; do not create speculative migrations or prescribe an unverified MOHAWk codebook now.
+
+---
+
+## 32. Engineering Milestone Updates (continued)
+
+### Phase 7.5 — BoT-SORT Integration (2026-12-21)
+
+- User-reported Windows regression at Phase 7.4: 917 passed in 30.68 s.
+- Implemented actual Ultralytics BOTSORT through the existing TrackerInterface and TrackingService, with its XYWH motion model and selectable sparse optical-flow GMC or fixed-camera mode without GMC.
+- Added immutable BoTSortConfig and explicit create_tracker selection for ByteTrack and BoT-SORT. Shared previously verified Ultralytics backend compatibility, exact candidate index mapping and session-local ID handling without changing the existing public ByteTrack API.
+- Enforced matching source image for GMC, validated uint8 image format, privately normalised supported channel layouts and preserved caller-owned pixels. Actual empty frames advance tracking and motion history; reset clears both.
+- Appearance Re-ID remains intentionally disabled until Phase 9, consistent with Section 31's task-scoped identity and data-minimisation requirements. Only confirmed detection-associated results are emitted; explicit lifecycle outputs remain Phase 7.6.
+- Added 97 non-weight tests and one opt-in actual YOLO plus BoT-SORT test, including real synthetic camera-motion estimation. New suites: 98 passed; complete review regression: **1015 passed in 41.64 s**. Combined tracker suites also tested on Ultralytics 8.3.0 and 8.3.200.
+- No dependency, model asset, schema or migration changes. Actual natural-video performance, scientific tracking/behaviour validation and GUI selection remain later work.
+- See [BoT-SORT integration](docs/BOTSORT.md).
+- Next: **7.6 — Track Lifecycle and Empty-Frame Handling**.
