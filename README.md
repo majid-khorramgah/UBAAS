@@ -2532,3 +2532,16 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - No new dependencies or model assets. Apply the migration before running the new tests. Scientific tracking performance, GUI approval and promotion to research subjects/tracks remain later work.
 - See [Tracking Persistence](docs/TRACKING_PERSISTENCE.md) and [verification record](docs/verification/PHASE_7_7.md).
 - Next: **Phase 8 — Tracking Evaluation and Optimisation**.
+
+
+### Phase 8.1 — Reference Tracking Datasets (2026-12-21)
+
+- Phase 7.7 Windows acceptance: 75 persistence tests passed in 48.91 s and 1147 total tests passed in 89.19 s after applying Alembic revision 77c0a1e00001. The initial missing-table failure was resolved by upgrading the configured PostgreSQL database to head.
+- Added immutable versioned tracking reference frames, boxes and sequence-local reference IDs; constant class taxonomy, dimensions, explicit approved/exhaustive regularly sampled frame coverage and normalized content SHA-256.
+- Added dataset manifests with development/validation/test roles, consistent taxonomy and exact source/video overlap checks across split roles. Synthetic examples are restricted to development; broader site/subject/related-clip leakage checks remain later work.
+- Added a strict reviewed pedestrian-only MOTChallenge 9-column GT subset converter: original one-based to zero-based frame and XYXY geometry mapping, preserved visibility fraction and input file hashes. Unsupported ignore/distractor rows and out-of-image geometry fail closed. This is not official MOTChallenge preprocessing and no external benchmark data is included.
+- Added read-only completed tracking-run/reference alignment against captured source video ID/hash, frame step, original frame dimensions, class mapping and complete reference coverage. Raw tracker observations and local IDs remain separate from reference identities.
+- Added CLI for offline dataset validation, split overlap checking, curated MOT import and persisted run alignment. No IDF1/HOTA scores are computed in this phase.
+- Added **118 tests**, including native JSON validation, MOT parsing and real ByteTrack reference-alignment PostgreSQL integration. Full review regression: **1265 passed, 1 warning in 132.11 s**, including actual YOLO opt-in; Alembic check reported no new upgrade operations.
+- No new dependencies, database changes or model assets. See [Tracking Reference Datasets](docs/TRACKING_REFERENCE_DATASETS.md), [synthetic example](docs/examples/tracking_reference_dataset.example.json) and [verification record](docs/verification/PHASE_8_1.md).
+- Next: **8.2 — IDF1 and HOTA Evaluation**.
