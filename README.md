@@ -2519,3 +2519,16 @@ No completed engineering phase needs to be redesigned merely to adopt this resea
 - Regression verification is required before accepting this milestone.
 - See [Track Lifecycle](docs/TRACK_LIFECYCLE.md).
 - Next: **7.7 — Tracking Persistence and Integration Tests**.
+
+
+### Phase 7.7 — Tracking Persistence and Integration Tests (2026-12-21)
+
+- Phase 7.6 Windows acceptance: 57 lifecycle tests and **1072 total tests passed in 44.56 s**; both implementation and README commits pushed successfully. This confirms the prior pending verification note.
+- Implemented independent raw tracking runs, frames, proposals and observations with source detection run provenance, session-local IDs, actual backend version/configuration, frame step and lifecycle history. Existing research Track and Subject records are not automatically created or linked.
+- Added migration 77c0a1e00001 after 30b6c3d00101: four normalized tracking tables, indexes, composite evidence foreign keys and an additional unique detection-frame key. No existing data is dropped or rewritten by upgrade.
+- Added transactional repository and persistence service for bounded batches, run lifecycle, rollback, scoped statistics, immutable result reconstruction and paginated transition history. Replay completed detection runs with real ByteTrack or BoT-SORT (including optional matching GMC frames) without re-running detection.
+- Distinguish processed empty frames, unobserved tracks and unprocessed frames. Require explicit lifecycle reporting, preserve exact original detector evidence and reject out-of-order frames, invalid transitions, cross-session records and reuse of removed IDs.
+- Added **75 PostgreSQL integration/validation tests**. Full review regression: **1147 passed, 1 warning in 29.48 s**, including actual YOLO checkpoint opt-in. Upgrade, downgrade and re-upgrade in a disposable database preserved prior detection evidence; Alembic check reported no new upgrade operations.
+- No new dependencies or model assets. Apply the migration before running the new tests. Scientific tracking performance, GUI approval and promotion to research subjects/tracks remain later work.
+- See [Tracking Persistence](docs/TRACKING_PERSISTENCE.md) and [verification record](docs/verification/PHASE_7_7.md).
+- Next: **Phase 8 — Tracking Evaluation and Optimisation**.
