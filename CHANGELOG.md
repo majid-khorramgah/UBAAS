@@ -140,3 +140,22 @@ verification status; they do not imply a public release or scientific validation
 - Phase 7.7 full review: 1147 passed, 1 external pytest-plugin warning.
 - Migration round trip preserves pre-existing detector evidence; Alembic check clean.
 - No new packages, model weights, or automatic research identity assignment.
+
+
+## Phase 8.1 — Reference Tracking Datasets (2026-12-21)
+
+### Added
+
+- Immutable versioned reference identities, regular approved/exhaustive temporal coverage and canonical dataset hashes.
+- Development/validation/test manifests, exact-source split overlap checks and development-only synthetic schema example.
+- Strict curated pedestrian-only MOTChallenge GT subset converter with source annotation/metadata hashes.
+- Read-only alignment of completed persisted tracking runs against original source provenance, frame coverage and taxonomy.
+- Preparation CLI and 118 reference validation/integration tests.
+
+### Verification
+
+- Phase 7.7 Windows acceptance: 1147 passed in 89.19 s following Alembic upgrade.
+- Full phase 8.1 review: 1265 passed, 1 external pytest-plugin warning in 132.11 s.
+- Alembic check clean; no new dependencies, migration or model assets.
+
+IDF1/HOTA computation and official challenge-specific ignore/distractor preprocessing are not included yet.

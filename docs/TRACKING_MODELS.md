@@ -281,3 +281,13 @@ DetectionFrame and DetectionRecord evidence. Algorithm identities are
 session local; existing research Track and Subject entities remain
 separate. See [Tracking Persistence](TRACKING_PERSISTENCE.md) for
 the schema, migration, transaction boundaries, replay API and verification.
+
+
+## Phase 8.1 — Independent tracking reference data
+
+Reference preparation now checks completed persisted tracker outputs against
+versioned, approved/exhaustive sequences with independent reference IDs,
+original frame coverage and captured source SHA-256. The preparation
+service is read-only and does not assign research identity or compute
+metrics. See [Tracking Reference Datasets](TRACKING_REFERENCE_DATASETS.md)
+for native JSON, curated MOT subset conversion, split checks and CLI.

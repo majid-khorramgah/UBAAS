@@ -358,3 +358,30 @@ the new tests on the configured development/test database.
 See docs/TRACKING_PERSISTENCE.md and docs/verification/PHASE_7_7.md.
 
 Next: Phase 8 — Tracking Evaluation and Optimisation.
+
+
+## Phase 8.1 — Reference Tracking Datasets (2026-12-21)
+
+User confirmed phase 7.7 on Windows: 75 dedicated tests passed in 48.91 s;
+1147 full tests passed in 89.19 s after running current, upgrade head
+and check. Initial tracking_runs UndefinedTable was resolved by applying
+the existing revision 77c0a1e00001, without source changes.
+
+Implemented immutable versioned sequence reference data, identity and
+frame coverage validation, dataset manifests and exact source overlap
+checks, canonical hashes, strict curated MOT ground truth conversion,
+read-only persisted-run alignment and a CLI. Research reference IDs
+are not algorithm or Subject IDs. Missing reference/prediction frames
+cannot silently count as empty. MOT ignore/distractor rows are rejected;
+full official benchmark preprocessing and metric calculation are later
+work. No external dataset is distributed; the example is synthetic.
+
+118 added tests. Full review regression with real YOLO checkpoint
+and PostgreSQL 16.2: 1265 passed, 1 external pytest-plugin warning in
+132.11 s. Native synthetic example validated through CLI. Alembic check
+clean. No requirement or migration changes. User-Windows acceptance
+pending; large dataset performance, independent annotation quality,
+metric correctness and research validity remain future verification.
+
+See docs/TRACKING_REFERENCE_DATASETS.md and docs/verification/PHASE_8_1.md.
+Next: Phase 8.2 — IDF1 and HOTA Evaluation.

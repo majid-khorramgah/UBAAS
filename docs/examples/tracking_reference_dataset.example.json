@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-tracking-example",
+  "dataset_version": "v1",
+  "split": "development",
+  "sequences": [
+    {
+      "schema_version": 1,
+      "reference_id": "example-sequence",
+      "reference_version": "v1",
+      "video_id": 1,
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame_step": 1,
+      "origin": "synthetic",
+      "annotation_provenance": "Invented documentation example only; not real expert-reviewed ground truth.",
+      "annotation_sha256": null,
+      "metadata_sha256": null,
+      "classes": [{"class_id": 0, "class_name": "person"}],
+      "frames": [
+        {
+          "frame_index": 0, "frame_width": 320, "frame_height": 240,
+          "validation_status": "approved", "exhaustive": true,
+          "boxes": [{"reference_track_id": 101, "class_id": 0, "bbox_xyxy": [10, 20, 30, 50], "visibility_fraction": 1.0}]
+        },
+        {
+          "frame_index": 1, "frame_width": 320, "frame_height": 240,
+          "validation_status": "approved", "exhaustive": true,
+          "boxes": []
+        },
+        {
+          "frame_index": 2, "frame_width": 320, "frame_height": 240,
+          "validation_status": "approved", "exhaustive": true,
+          "boxes": [
+            {"reference_track_id": 101, "class_id": 0, "bbox_xyxy": [12, 20, 32, 50], "visibility_fraction": 0.6},
+            {"reference_track_id": 202, "class_id": 0, "bbox_xyxy": [180, 20, 200, 50], "visibility_fraction": null}
+          ]
+        }
+      ]
+    }
+  ]
+}

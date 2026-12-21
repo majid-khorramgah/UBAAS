@@ -147,3 +147,13 @@ coverage/accuracy benchmarking are later phases. No new dependency
 or model asset is required by this phase.
 
 Next: Phase 8 — Tracking Evaluation and Optimisation.
+
+
+## Phase 8.1 — Independent tracking reference data
+
+Reference preparation now checks completed persisted tracker outputs against
+versioned, approved/exhaustive sequences with independent reference IDs,
+original frame coverage and captured source SHA-256. The preparation
+service is read-only and does not assign research identity or compute
+metrics. See [Tracking Reference Datasets](TRACKING_REFERENCE_DATASETS.md)
+for native JSON, curated MOT subset conversion, split checks and CLI.

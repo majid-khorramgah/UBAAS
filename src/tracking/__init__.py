@@ -36,7 +36,23 @@ from src.tracking.botsort_config import BoTSortConfig
 from src.tracking.botsort_tracker import BoTSortTracker
 from src.tracking.tracker_factory import create_tracker
 
+from src.tracking.evaluation_reference import (
+    TrackingReferenceError, ReferenceTrackBox, TrackingReferenceFrame,
+    TrackingReference, TrackingReferenceDataset, load_tracking_reference,
+    load_tracking_reference_dataset, validate_disjoint_tracking_datasets,
+)
+from src.tracking.mot_reference import import_curated_mot_reference
+
 __all__ = [
+    "TrackingReferenceError",
+    "ReferenceTrackBox",
+    "TrackingReferenceFrame",
+    "TrackingReference",
+    "TrackingReferenceDataset",
+    "load_tracking_reference",
+    "load_tracking_reference_dataset",
+    "validate_disjoint_tracking_datasets",
+    "import_curated_mot_reference",
     "BoTSortConfig",
     "BoTSortTracker",
     "create_tracker",

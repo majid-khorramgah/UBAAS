@@ -27,7 +27,14 @@ from src.services.tracking_persistence_service import (
     SavedTrackingFrame, TrackingRunCancelled,
 )
 
+from src.services.tracking_reference_service import (
+    TrackingReferenceService, TrackingReferenceRun, PreparedTrackingReference,
+)
+
 __all__ = [
+    "TrackingReferenceService",
+    "TrackingReferenceRun",
+    "PreparedTrackingReference",
     "TrackingPersistenceService",
     "TrackingRunState",
     "TrackingRunSummary",
