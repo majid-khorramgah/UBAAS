@@ -2371,3 +2371,15 @@ Next planned stage: 6.2.3 — YOLO Integration Testing.
 - No dependency, schema or migration changes. Actual independently approved reference data and subsequent dataset-level evaluation remain research requirements.
 - See [Detection evaluation](docs/DETECTION_EVALUATION.md).
 - Next: **7.1 — Tracking Data Models** (Phase 7 — Tracking Architecture).
+
+### Phase 7.1 — Tracking Data Models (2026-12-21)
+
+- User-reported Windows regression at Phase 6.3.5: 520 passed in 61.25 s.
+- Added model-independent TrackingInput, TrackObservation and TrackingResult, reusing DetectionResult and original-frame XYXY BoundingBox.
+- Added explicit detection-associated, predicted and unobserved sources; tentative/tracked/lost/removed lifecycle states and independent proposed visibility.
+- Added separate detector/tracker confidence, optional source image, original detection ordinal, exact metadata/association validation, duplicate rejection and empty-frame support.
+- Added session-scoped algorithm tracker IDs distinct from UBAAS Track IDs and researcher-approved Subject IDs; no identity assignment or track persistence.
+- Added 115 offline data-model tests; full review suite passed **635 tests**, including previous genuine YOLO CPU inference/persistence tests.
+- No new dependency or migration. Real tracker algorithms, cross-frame state management, persistence and tracking evaluation are subsequent stages.
+- See [Tracking models](docs/TRACKING_MODELS.md) and [Detection/tracking integration](docs/DETECTION_TRACKING_INTEGRATION.md).
+- Next: **7.2 — Tracker Interface and Exceptions**.
