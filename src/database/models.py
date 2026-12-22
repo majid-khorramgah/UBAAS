@@ -191,6 +191,15 @@ class Subject(Base, TimestampMixin):
             "subject_code",
             name="uq_subject_project_code",
         ),
+        CheckConstraint(
+            "revision >= 1", name="ck_subject_revision_positive",
+        ),
+        CheckConstraint(
+            "(is_active AND archived_at IS NULL AND archive_reason IS NULL) OR "
+            "(NOT is_active AND archived_at IS NOT NULL AND archive_reason IS NOT NULL "
+            "AND length(btrim(archive_reason)) > 0)",
+            name="ck_subject_archive_state",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -206,6 +215,15 @@ class Subject(Base, TimestampMixin):
     )
 
     notes: Mapped[Optional[str]] = mapped_column(Text)
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, server_default=text("true"), nullable=False,
+    )
+    revision: Mapped[int] = mapped_column(
+        BigInteger, server_default=text("1"), nullable=False,
+    )
+    archived_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    archive_reason: Mapped[Optional[str]] = mapped_column(String(500))
 
     project: Mapped["Project"] = relationship(
         back_populates="subjects"

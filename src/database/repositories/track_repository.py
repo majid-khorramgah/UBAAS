@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from src.database.models import Track
+from src.database.repositories.subject_repository import SubjectRepository
 
 
 class TrackRepository:
@@ -10,6 +11,12 @@ class TrackRepository:
 
     def __init__(self, session: Session):
         self.session = session
+
+    def _require_active_target(self, subject_id: int | None) -> None:
+        if subject_id is not None:
+            subject = SubjectRepository(self.session).lock_subject(subject_id)
+            if subject is not None and not subject.is_active:
+                raise ValueError("Cannot assign a track to an archived subject.")
 
     def create(
         self,
@@ -21,6 +28,7 @@ class TrackRepository:
         tracker_name: str | None = None,
         is_manual: bool = False,
     ) -> Track:
+        self._require_active_target(subject_id)
         track = Track(
             video_id=video_id,
             track_code=track_code,
@@ -68,6 +76,10 @@ class TrackRepository:
         if track is None:
             return None
 
+        # Existing historical links may remain unchanged; new archived
+        # targets are rejected. Full assignment rules are Phase 10.3.
+        if track.subject_id != subject_id:
+            self._require_active_target(subject_id)
         track.subject_id = subject_id
         self.session.flush()
 

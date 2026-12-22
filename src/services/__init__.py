@@ -81,3 +81,12 @@ __all__ += ["ReIDPersistenceService", "ReIDPersistenceError", "PersistedReviewSn
 from src.services.reid_persistence_service import PersistedEvaluationSource
 from src.services.reid_evaluation_service import ReIDEvaluationService
 __all__ += ["PersistedEvaluationSource", "ReIDEvaluationService"]
+
+from src.services.subject_service import (
+    SubjectService, SubjectSnapshot, DuplicateSubjectCodeError,
+    SubjectRevisionConflict, SubjectStateError,
+)
+__all__ += [
+    "SubjectService", "SubjectSnapshot", "DuplicateSubjectCodeError",
+    "SubjectRevisionConflict", "SubjectStateError",
+]

@@ -160,7 +160,7 @@ class AnnotationService:
         subject = None
 
         if subject_id is not None:
-            subject = self.subject_repository.get_by_id(subject_id)
+            subject = self.subject_repository.lock_subject(subject_id)
 
             if subject is None:
                 raise EntityNotFoundError(
@@ -172,8 +172,11 @@ class AnnotationService:
                     "Subject and video must belong "
                     "to the same project."
                 )
+            if not subject.is_active:
+                raise InvalidAnnotationError(
+                    "Archived subjects cannot be used for new annotations."
+                )
 
-        
         # 6. Validate track
         track = None
 
@@ -201,8 +204,12 @@ class AnnotationService:
 
             # Validate the subject already assigned to this track.
             if track.subject_id is not None:
+                if subject_id is not None and track.subject_id != subject_id:
+                    raise InvalidAnnotationError(
+                        "Track is already assigned to another subject."
+                    )
                 track_subject = (
-                    self.subject_repository.get_by_id(
+                    self.subject_repository.lock_subject(
                         track.subject_id
                     )
                 )
@@ -219,12 +226,9 @@ class AnnotationService:
                         "to the same project."
                     )
 
-                if (
-                    subject_id is not None
-                    and track.subject_id != subject_id
-                ):
+                if not track_subject.is_active:
                     raise InvalidAnnotationError(
-                        "Track is already assigned to another subject."
+                        "Archived subjects cannot be used for new annotations."
                     )
 
                 if subject_id is None:

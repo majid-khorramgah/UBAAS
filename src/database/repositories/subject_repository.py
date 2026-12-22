@@ -2,7 +2,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.database.models import Subject
+from src.database.models import BehaviouralEvent, Subject, Track
 
 
 class SubjectRepository:
@@ -56,12 +56,47 @@ class SubjectRepository:
 
         return list(self.session.scalars(statement).all())
 
+    def get_scoped(self, project_id: int, subject_id: int) -> Subject | None:
+        return self.session.scalar(select(Subject).where(
+            Subject.project_id == project_id, Subject.id == subject_id
+        ))
+
+    def lock_subject(
+        self, subject_id: int, *, project_id: int | None = None,
+    ) -> Subject | None:
+        """Serialize lifecycle mutations and new use of this subject."""
+        statement = select(Subject).where(Subject.id == subject_id)
+        if project_id is not None:
+            statement = statement.where(Subject.project_id == project_id)
+        return self.session.scalar(
+            statement.with_for_update().execution_options(populate_existing=True)
+        )
+
+    def list_page(
+        self, project_id: int, *, is_active: bool | None,
+        after_id: int, limit: int,
+    ) -> list[Subject]:
+        statement = select(Subject).where(
+            Subject.project_id == project_id, Subject.id > after_id
+        )
+        if is_active is not None:
+            statement = statement.where(Subject.is_active == is_active)
+        return list(self.session.scalars(
+            statement.order_by(Subject.id).limit(limit)
+        ))
+
     def delete(self, subject_id: int) -> bool:
-        subject = self.get_by_id(subject_id)
+        """Legacy deletion for unreferenced subjects only; prefer archive."""
+        subject = self.lock_subject(subject_id)
 
         if subject is None:
             return False
 
+        # Avoid the legacy FK SET NULL behavior erasing research relationships.
+        for model in (Track, BehaviouralEvent):
+            if self.session.scalar(select(model.id).where(
+                    model.subject_id == subject_id).limit(1)) is not None:
+                raise ValueError("Cannot delete a referenced subject; archive instead.")
         self.session.delete(subject)
         self.session.flush()
 
