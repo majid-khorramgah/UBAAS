@@ -756,3 +756,14 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Local tests: 75 dedicated passed (2.31 s), 697 related passed (20.82 s), **2881 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (71.04 s)** full regression. One unrelated AnyIO deprecation warning. Alembic check clean before and after tests. Expected Windows collection with all previously enabled checkpoints: 2882.
 - No migration, requirements or checkpoint changes; head remains 1110a1e00001. See docs/TRAJECTORY_CENTRE_DIRECTION.md and docs/verification/PHASE_11_2.md. These are image-plane estimates, not real-world speed, body orientation, behaviour or scientific validation. Reviewed ingestion/editing and calibration remain later work.
 - Next: Phase 11.3 — Entry and exit points.
+
+
+## Phase 11.3 — Entry and Exit Points (2026-12-22)
+
+- Researcher confirmed Phase 11.2 on Windows: 75 dedicated tests (24.05 s), 697 combined (121.74 s), **2882 passed, 0 skipped, 0 failed (314.52 s)** full regression; Alembic clean, Git clean (1055e0e).
+- Added immutable endpoint scope/policy/evidence, observed fragments and gap reports. Extracts first and last observed points with source provenance, strict consecutive-frame fragments, gaps and missing-frame counts. Temporal video/window censoring, Track boundary flags and isolated points remain distinct from potential image-boundary entry and exit.
+- Image-edge candidates require configurable near-edge band (default 5% of corresponding dimension) and adjacent inward/outward normal displacement (default at least 1 pixel and strictly positive). Multiple corner edges preserved; no interpolation, proof of physical crossing or automatic behavioural event. Internal gap endpoints are never entry/exit candidates, even when a separate motion policy permits sparse displacement.
+- Added read-only TrajectoryEndpointService for current research box previews, explicitly selected completed tracking proposals, and existing active stored points. Endpoint analysis uses scope metadata added to the Phase 11.2 report in the same consistent database snapshot, retaining original source/Track revision and requiring no second read or write.
+- Local tests: 63 dedicated passed (2.24 s), 760 combined passed (19.68 s), **2944 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (74.38 s)** full regression. One unrelated AnyIO deprecation warning. Alembic check clean. Expected Windows collection with all previously enabled checkpoints: 2945.
+- No migration, requirements or checkpoint changes; head remains 1110a1e00001. See docs/TRAJECTORY_ENTRY_EXIT.md and docs/verification/PHASE_11_3.md. Actual crossings, scientific validation, approved trajectory writes and geographic/calibrated analysis remain future work.
+- Next: Phase 11.4 — Single and multiple trajectory visualisation.

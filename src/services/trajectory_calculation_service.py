@@ -11,7 +11,7 @@ from src.database.repositories.trajectory_repository import TrajectoryRepository
 from src.services.exceptions import ValidationError, EntityNotFoundError
 from src.services.track_service import _integer, _video, _REVISION_MAX
 from src.trajectory import (
-    TrajectoryPointData, MotionPolicy, MotionSegment, point_from_box, calculate_motion,
+    TrajectoryPointData, MotionPolicy, MotionSegment, point_from_box, calculate_motion, EndpointScope,
 )
 from src.trajectory.models import _number
 
@@ -32,6 +32,8 @@ class TrajectoryCalculationReport:
     policy: MotionPolicy
     points: tuple[TrajectoryPointData, ...]
     segments: tuple[MotionSegment, ...]
+    # Appended optional metadata preserves older positional report construction.
+    scope: EndpointScope | None = None
 
 
 def _validate_request(first_frame, last_frame, max_points, policy):
@@ -166,7 +168,9 @@ class TrajectoryCalculationService:
             except ValueError as exc:
                 raise ValidationError(str(exc)) from exc
             return TrajectoryCalculationReport(project_id, video_id, track_id, track.revision, source,
-                                               run_id, tracker_id, first_frame, last_frame, policy, points, segments)
+                                               run_id, tracker_id, first_frame, last_frame, policy, points, segments,
+                                               EndpointScope(video.width, video.height, video.fps, video.duration,
+                                                             track.start_time, track.end_time))
 
     def preview_boxes(self, project_id, video_id, track_id, *, first_frame=0, last_frame=None,
                       max_points=MAX_POINTS, policy=MotionPolicy()):

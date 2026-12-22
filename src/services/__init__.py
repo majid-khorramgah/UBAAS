@@ -144,3 +144,8 @@ __all__ += ["TrackIntegrityService", "TrackIntegrityReport", "TrackIntegrityFind
 
 from src.services.trajectory_calculation_service import TrajectoryCalculationService, TrajectoryCalculationReport
 __all__ += ["TrajectoryCalculationService", "TrajectoryCalculationReport"]
+
+from src.services.trajectory_endpoint_service import (
+    TrajectoryEndpointService, TrajectoryEndpointReport, endpoints_from_report,
+)
+__all__ += ["TrajectoryEndpointService", "TrajectoryEndpointReport", "endpoints_from_report"]
