@@ -153,3 +153,13 @@ stored archive metadata and revision counters and the event lookup index.
 No dependencies or model weights changed. The existing genuine checkpoint
 tests are enabled via the environment variables documented in
 [REID_PHASE_ACCEPTANCE.md](REID_PHASE_ACCEPTANCE.md).
+
+
+## Phase 10.3 extension — explicit assignment
+
+The lifecycle service now also provides researcher-approved assign, reassign,
+detach and read-only assignment history. See [Track-to-Subject Assignment
+and Detachment](TRACK_SUBJECT_ASSIGNMENT.md) for confirmation, event
+conflict rules, journal persistence and limitations. Earlier creation of
+unassigned Tracks, interval editing, archive/restore and revision semantics
+remain unchanged.

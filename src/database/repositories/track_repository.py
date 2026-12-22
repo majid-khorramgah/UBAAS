@@ -1,8 +1,8 @@
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Track
+from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, Video
 from src.database.repositories.subject_repository import SubjectRepository
 
 
@@ -12,11 +12,31 @@ class TrackRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def _require_active_target(self, subject_id: int | None) -> None:
+    def _require_active_target(self, video_id: int, subject_id: int | None) -> None:
         if subject_id is not None:
             subject = SubjectRepository(self.session).lock_subject(subject_id)
-            if subject is not None and not subject.is_active:
-                raise ValueError("Cannot assign a track to an archived subject.")
+            if subject is not None:
+                if not subject.is_active:
+                    raise ValueError("Cannot assign a track to an archived subject.")
+                project_id = self.session.scalar(select(Video.project_id).where(Video.id == video_id))
+                if project_id is not None and subject.project_id != project_id:
+                    raise ValueError("Track and subject must belong to the same project.")
+
+    def has_conflicting_events(self, track: Track, project_id: int, subject_id: int) -> bool:
+        """Call with the Track locked; never rewrite existing event identities."""
+        return self.session.scalar(select(BehaviouralEvent.id).where(
+            BehaviouralEvent.track_id == track.id,
+            or_(
+                BehaviouralEvent.project_id != project_id,
+                BehaviouralEvent.video_id != track.video_id,
+                BehaviouralEvent.subject_id != subject_id,
+            ),
+        ).limit(1)) is not None
+
+    def has_assignment_history(self, track_id: int) -> bool:
+        return self.session.scalar(select(TrackAssignmentDecision.id).where(
+            TrackAssignmentDecision.track_id == track_id
+        ).limit(1)) is not None
 
     def create(
         self,
@@ -28,7 +48,7 @@ class TrackRepository:
         tracker_name: str | None = None,
         is_manual: bool = False,
     ) -> Track:
-        self._require_active_target(subject_id)
+        self._require_active_target(video_id, subject_id)
         track = Track(
             video_id=video_id,
             track_code=track_code,
@@ -98,13 +118,19 @@ class TrackRepository:
 
         # Keep historical links unchanged; an archived track is read-only.
         # Lock order is Track then Subject for assignment/annotation paths.
-        # Full assignment rules remain Phase 10.3.
+        # Legacy compatibility only; approved links must use TrackService.
         if track.subject_id != subject_id:
             if not track.is_active:
                 raise ValueError("Cannot change the subject of an archived track.")
             if track.revision == 2**63 - 1:
                 raise ValueError("Track revision limit reached.")
-            self._require_active_target(subject_id)
+            if self.has_assignment_history(track.id):
+                raise ValueError("Use TrackService for researcher-approved assignment changes.")
+            self._require_active_target(track.video_id, subject_id)
+            if subject_id is not None:
+                project_id = self.session.scalar(select(Video.project_id).where(Video.id == track.video_id))
+                if self.has_conflicting_events(track, project_id, subject_id):
+                    raise ValueError("Assignment conflicts with an existing linked event.")
             track.subject_id = subject_id
             track.revision += 1
             self.session.flush()
@@ -118,10 +144,10 @@ class TrackRepository:
         if track is None:
             return False
 
-        if track.subject_id is not None or self.session.scalar(
+        if self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
             select(BehaviouralEvent.id).where(BehaviouralEvent.track_id == track_id).limit(1)
         ) is not None:
-            raise ValueError("Cannot delete a linked or referenced track; archive instead.")
+            raise ValueError("Cannot delete a linked, referenced or reviewed track; archive instead.")
         self.session.delete(track)
         self.session.flush()
 

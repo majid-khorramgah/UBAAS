@@ -1,8 +1,8 @@
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Subject, Track
+from src.database.models import BehaviouralEvent, Subject, Track, TrackAssignmentDecision
 
 
 class SubjectRepository:
@@ -97,6 +97,11 @@ class SubjectRepository:
             if self.session.scalar(select(model.id).where(
                     model.subject_id == subject_id).limit(1)) is not None:
                 raise ValueError("Cannot delete a referenced subject; archive instead.")
+        if self.session.scalar(select(TrackAssignmentDecision.id).where(or_(
+                TrackAssignmentDecision.previous_subject_id == subject_id,
+                TrackAssignmentDecision.new_subject_id == subject_id,
+        )).limit(1)) is not None:
+            raise ValueError("Cannot delete a subject with assignment history; archive instead.")
         self.session.delete(subject)
         self.session.flush()
 

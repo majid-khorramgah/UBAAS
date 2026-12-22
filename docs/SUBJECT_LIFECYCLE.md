@@ -154,3 +154,14 @@ subjects and foreign keys remain. Do not downgrade a research database
 merely to test this feature.
 
 No new packages or model artifacts required.
+
+
+## Phase 10.3 extension — research Track relationships
+
+New researcher approvals are made using the scoped TrackService assignment
+API. New targets must be active Subjects within the same project. Subject
+archive preserves historical Track connections; active Tracks may detach
+or replace an archived prior Subject with an explicit decision. Subjects
+referenced by assignment history are also protected from legacy hard
+deletion. See [Track-to-Subject Assignment and
+Detachment](TRACK_SUBJECT_ASSIGNMENT.md).

@@ -4,7 +4,7 @@ import math
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent
+from src.database.models import BehaviouralEvent, Subject, Video
 from src.database.repositories.track_repository import TrackRepository
 
 
@@ -14,7 +14,7 @@ class BehaviouralEventRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def _validate_track_interval(self, track_id, video_id, start_time, end_time):
+    def _validate_track_interval(self, track_id, video_id, start_time, end_time, *, project_id, subject_id):
         if track_id is None:
             return
         track = TrackRepository(self.session).lock_track(track_id)
@@ -25,6 +25,14 @@ class BehaviouralEventRepository:
             raise ValueError("Archived tracks cannot be used for new or changed event links.")
         if track.video_id != video_id:
             raise ValueError("Event and track must belong to the same video.")
+        if self.session.scalar(select(Video.project_id).where(Video.id == video_id)) != project_id:
+            raise ValueError("Event and track must belong to the same project.")
+        if subject_id is not None:
+            if track.subject_id is not None and track.subject_id != subject_id:
+                raise ValueError("Event subject conflicts with the assigned track subject.")
+            subject_project = self.session.scalar(select(Subject.project_id).where(Subject.id == subject_id))
+            if subject_project is not None and subject_project != project_id:
+                raise ValueError("Event subject must belong to the same project.")
         try:
             valid = all(type(x) in (int, float) and math.isfinite(x)
                         for x in (start_time, end_time, track.start_time, track.end_time))
@@ -49,7 +57,8 @@ class BehaviouralEventRepository:
         notes: str | None = None,
     ) -> BehaviouralEvent:
 
-        self._validate_track_interval(track_id, video_id, start_time, end_time)
+        self._validate_track_interval(track_id, video_id, start_time, end_time,
+                                      project_id=project_id, subject_id=subject_id)
         event = BehaviouralEvent(
             project_id=project_id,
             video_id=video_id,
@@ -153,10 +162,11 @@ class BehaviouralEventRepository:
             if field not in allowed_fields:
                 raise ValueError(f"Field '{field}' cannot be updated.")
         if any(field in fields and fields[field] != getattr(event, field)
-               for field in ("track_id", "start_time", "end_time")):
+               for field in ("track_id", "subject_id", "start_time", "end_time")):
             self._validate_track_interval(
                 fields.get("track_id", event.track_id), event.video_id,
                 fields.get("start_time", event.start_time), fields.get("end_time", event.end_time),
+                project_id=event.project_id, subject_id=fields.get("subject_id", event.subject_id),
             )
         for field, value in fields.items():
             setattr(event, field, value)

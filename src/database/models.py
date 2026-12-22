@@ -532,3 +532,5 @@ from src.database.tracking_models import (  # noqa: E402,F401
 from src.database.reid_models import (  # noqa: E402,F401
     ReIDReviewBatch, ReIDReviewCandidate, ReIDReviewEvent,
 )
+
+from src.database.track_assignment_models import TrackAssignmentDecision  # noqa: E402,F401

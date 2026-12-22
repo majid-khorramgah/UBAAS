@@ -99,3 +99,6 @@ __all__ += [
     "TrackService", "TrackSnapshot", "DuplicateTrackCodeError",
     "TrackRevisionConflict", "TrackStateError", "TrackIntervalConflict",
 ]
+
+from src.services.track_service import TrackAssignmentConflict, TrackAssignmentSnapshot
+__all__ += ["TrackAssignmentConflict", "TrackAssignmentSnapshot"]

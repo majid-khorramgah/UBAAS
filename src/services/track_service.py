@@ -1,4 +1,4 @@
-"""Video/project-scoped researcher-owned Track lifecycle (Phase 10.2)."""
+"""Video/project-scoped researcher-owned Track lifecycle and assignment (Phases 10.2–10.3)."""
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import math
@@ -9,8 +9,9 @@ from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Track, Video
+from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, Video
 from src.database.repositories.track_repository import TrackRepository
+from src.database.repositories.subject_repository import SubjectRepository
 from src.services.exceptions import EntityNotFoundError, ValidationError
 
 
@@ -28,6 +29,25 @@ class TrackStateError(ValidationError):
 
 class TrackIntervalConflict(ValidationError):
     """Proposed interval would exclude an existing linked event."""
+
+
+class TrackAssignmentConflict(ValidationError):
+    """Invalid assignment transition or incompatible linked evidence."""
+
+
+@dataclass(frozen=True)
+class TrackAssignmentSnapshot:
+    decision_id: int
+    project_id: int
+    video_id: int
+    track_id: int
+    track_revision: int
+    previous_subject_id: int | None
+    new_subject_id: int | None
+    operation: str
+    reviewer_id: str
+    reason: str
+    created_at: datetime
 
 
 @dataclass(frozen=True)
@@ -52,6 +72,7 @@ class TrackSnapshot:
 _ID_MAX = 2**31 - 1
 _REVISION_MAX = 2**63 - 1
 MAX_PAGE = 1000
+_REVIEWER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}")
 _CODE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,49}")
 
 
@@ -126,7 +147,7 @@ def _translate_integrity(exc):
 
 
 class TrackService:
-    """Research Tracks, not algorithm tracker proposals or identity assignment.
+    """Research Tracks and explicit researcher-approved Subject assignments.
 
     Fresh transaction per operation; immutable snapshots; no hard delete.
     New research Tracks are manual, initially unassigned and not linked to
@@ -254,3 +275,95 @@ class TrackService:
             track.archive_reason = None
             session.flush()
             return _snapshot(track, project_id)
+
+    def assign_subject(self, project_id: int, video_id: int, track_id: int, *,
+                       subject_id: int, expected_revision: int, confirmed: bool,
+                       reviewer_id: str, reason: str) -> TrackSnapshot:
+        """Explicitly approve an unassigned research Track's subject."""
+        _integer(subject_id, "subject ID")
+        return self._change_assignment(
+            project_id, video_id, track_id, expected_revision=expected_revision,
+            previous_subject_id=None, new_subject_id=subject_id, operation="assign",
+            confirmed=confirmed, reviewer_id=reviewer_id, reason=reason)
+
+    def reassign_subject(self, project_id: int, video_id: int, track_id: int, *,
+                         expected_subject_id: int, subject_id: int, expected_revision: int,
+                         confirmed: bool, reviewer_id: str, reason: str) -> TrackSnapshot:
+        """Explicitly replace an existing subject, never relabel historical events."""
+        _integer(expected_subject_id, "expected subject ID")
+        _integer(subject_id, "subject ID")
+        if expected_subject_id == subject_id:
+            raise TrackAssignmentConflict("Reassignment requires a different subject.")
+        return self._change_assignment(
+            project_id, video_id, track_id, expected_revision=expected_revision,
+            previous_subject_id=expected_subject_id, new_subject_id=subject_id,
+            operation="reassign", confirmed=confirmed, reviewer_id=reviewer_id, reason=reason)
+
+    def detach_subject(self, project_id: int, video_id: int, track_id: int, *,
+                       expected_subject_id: int, expected_revision: int,
+                       confirmed: bool, reviewer_id: str, reason: str) -> TrackSnapshot:
+        """Remove the current link while preserving all existing event evidence."""
+        _integer(expected_subject_id, "expected subject ID")
+        return self._change_assignment(
+            project_id, video_id, track_id, expected_revision=expected_revision,
+            previous_subject_id=expected_subject_id, new_subject_id=None, operation="detach",
+            confirmed=confirmed, reviewer_id=reviewer_id, reason=reason)
+
+    def _change_assignment(self, project_id, video_id, track_id, *,
+                           expected_revision, previous_subject_id, new_subject_id,
+                           operation, confirmed, reviewer_id, reason):
+        if confirmed is not True:
+            raise ValidationError("Explicit researcher confirmation is required.")
+        if not isinstance(reviewer_id, str) or not _REVIEWER.fullmatch(reviewer_id.strip()):
+            raise ValidationError("Reviewer ID must be a 1–80 character ASCII pseudonym.")
+        reviewer_id = reviewer_id.strip()
+        if not isinstance(reason, str):
+            raise ValidationError("Assignment reason is required.")
+        reason = reason.strip()
+        if (not reason or len(reason) > 500 or "\x00" in reason
+                or any(0xD800 <= ord(c) <= 0xDFFF for c in reason)):
+            raise ValidationError("Assignment reason must be 1–500 valid characters.")
+        with self._session_factory() as session, session.begin():
+            _, track = self._locked(session, project_id, video_id, track_id, expected_revision)
+            if not track.is_active:
+                raise TrackStateError("Restore archived track before changing assignment.")
+            if track.subject_id != previous_subject_id:
+                raise TrackAssignmentConflict("Current subject differs from the expected assignment.")
+            if new_subject_id is not None:
+                subject = SubjectRepository(session).lock_subject(new_subject_id, project_id=project_id)
+                if subject is None:
+                    raise EntityNotFoundError("Subject not found in this project.")
+                if not subject.is_active:
+                    raise TrackAssignmentConflict("Cannot assign to an archived subject.")
+                if TrackRepository(session).has_conflicting_events(track, project_id, new_subject_id):
+                    raise TrackAssignmentConflict("Assignment conflicts with an existing linked event.")
+            self._advance(track)
+            track.subject_id = new_subject_id
+            session.add(TrackAssignmentDecision(
+                track_id=track.id, track_revision=track.revision,
+                previous_subject_id=previous_subject_id, new_subject_id=new_subject_id,
+                operation=operation, reviewer_id=reviewer_id, reason=reason,
+            ))
+            session.flush()
+            return _snapshot(track, project_id)
+
+    def list_assignment_history(self, project_id: int, video_id: int, track_id: int, *,
+                                after_revision: int = 0, limit: int = 100
+                                ) -> tuple[TrackAssignmentSnapshot, ...]:
+        """Explicit approval history, including archived Tracks, in revision order."""
+        _integer(track_id, "track ID")
+        _integer(after_revision, "after revision", minimum=0, maximum=_REVISION_MAX)
+        _integer(limit, "page limit", maximum=MAX_PAGE)
+        with self._session_factory() as session, session.begin():
+            _video(session, project_id, video_id)
+            if TrackRepository(session).get_scoped(video_id, track_id) is None:
+                raise EntityNotFoundError("Track not found in this video.")
+            rows = session.scalars(select(TrackAssignmentDecision).where(
+                TrackAssignmentDecision.track_id == track_id,
+                TrackAssignmentDecision.track_revision > after_revision,
+            ).order_by(TrackAssignmentDecision.track_revision).limit(limit))
+            return tuple(TrackAssignmentSnapshot(
+                r.id, project_id, video_id, r.track_id, r.track_revision,
+                r.previous_subject_id, r.new_subject_id, r.operation,
+                r.reviewer_id, r.reason, r.created_at,
+            ) for r in rows)
