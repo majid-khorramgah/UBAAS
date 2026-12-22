@@ -12,3 +12,6 @@ __all__ += ['ExtractionPolicy', 'SkippedObservation', 'FrameAppearanceResult', '
 
 from .gallery import AppearanceGallery, TrackKey
 __all__ += ['AppearanceGallery', 'TrackKey']
+
+from .matching import SimilarityResult, compare_tracks
+__all__ += ['SimilarityResult', 'compare_tracks']

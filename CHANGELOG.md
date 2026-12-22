@@ -285,3 +285,11 @@ Added frame-local detection-associated appearance extraction with original detec
 ## Phase 9.4 — Track Appearance Gallery
 
 Added bounded in-memory appearance galleries scoped by video, tracking session and tracker ID, with single-model validation, atomic batch insertion, duplicate handling and explicit removal. Defaults: 20 samples per track, 10000 tracks. No identity assignment or persistence. See `docs/REID_APPEARANCE_GALLERY.md` and `docs/verification/PHASE_9_4.md`.
+
+
+## Phase 9.5 — Similarity Matching
+
+- Read-only pairwise cosine comparison of retained appearance samples within one video and tracker session. Distinct track keys required; missing evidence rejected.
+- Mean (default), maximum and top-k mean aggregation; k is capped at available pair count. Scores range from -1 to 1 and are not calibrated identity probabilities. No automatic linking, candidate ranking or subject mutation.
+- Gallery model compatibility is inherited from the single-model gallery. Pairwise matrix uses O(n*m) memory; default gallery capacity is 20 samples per track. No new dependencies or migration.
+- Verification: 17 new tests; matching plus gallery: 36 passed; all Re-ID: 119 passed, 1 skipped (optional real checkpoint), 1 PyTorch warning. Full Windows suite pending; expected 1651 passes with previous optional test enabled. No real-world accuracy claim.
