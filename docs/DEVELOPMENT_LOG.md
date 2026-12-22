@@ -530,3 +530,10 @@ Added bounded in-memory appearance galleries scoped by video, tracking session a
 - Mean (default), maximum and top-k mean aggregation; k is capped at available pair count. Scores range from -1 to 1 and are not calibrated identity probabilities. No automatic linking, candidate ranking or subject mutation.
 - Gallery model compatibility is inherited from the single-model gallery. Pairwise matrix uses O(n*m) memory; default gallery capacity is 20 samples per track. No new dependencies or migration.
 - Verification: 17 new tests; matching plus gallery: 36 passed; all Re-ID: 119 passed, 1 skipped (optional real checkpoint), 1 PyTorch warning. Full Windows suite pending; expected 1651 passes with previous optional test enabled. No real-world accuracy claim.
+
+
+## Phase 9.6 — Local trajectory continuity proposals (Part 1)
+
+Adds immutable endpoint evidence and pending-only proposals for distinct tracks within one video and tracking session. Requires strictly increasing frame and time, caller-supplied positive time and pixel-distance limits, and actual first/last observations in a shared fixed-camera coordinate system. No appearance matching, identity assignment, automatic merging, persistence or review workflow. Thresholds require local calibration. This is a pairwise primitive, not a batch candidate generator.
+
+Verification: 14 dedicated synthetic tests passed in the Linux environment. Full Windows regression remains pending. No dependency or schema changes.

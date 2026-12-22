@@ -15,3 +15,6 @@ __all__ += ['AppearanceGallery', 'TrackKey']
 
 from .matching import SimilarityResult, compare_tracks
 __all__ += ['SimilarityResult', 'compare_tracks']
+
+from .candidates import TrackEndpoint, ContinuityProposal, propose_continuity
+__all__ += ["TrackEndpoint", "ContinuityProposal", "propose_continuity"]
