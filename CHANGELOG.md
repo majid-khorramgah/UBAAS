@@ -275,3 +275,8 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 - See `docs/REID_OSNET.md`, `docs/verification/PHASE_9_2.md` and `docs/verification/phase_9_2_osnet_export.json`. Recognition accuracy and CUDA remain to be evaluated. Next: Phase 9.3 — Appearance Feature Extraction.
 - PyTorch 2.16 rejects the older official checkpoint container in safe-loading mode. A separate one-time tensor-only repack produces the modern ZIP-format checkpoint without changing the main environment. The original source hash is preserved in provenance.
 - Final local Linux CPU verification using PyTorch 2.16.0+cpu and torchvision 0.29.2+cpu: 64 focused and 1595 full-suite tests passed (20 additional tests); one unrelated AnyIO deprecation warning. All 567 tensors survived repacking exactly, and all three export parity probes had zero maximum absolute error. Alembic check clean. Windows verification of this part remains pending.
+
+
+## Phase 9.3 — Frame Appearance Feature Extraction
+
+Added frame-local detection-associated appearance extraction with original detector crops, configurable quality filters, skip diagnostics and provenance validation. No automatic identity assignment. See `docs/REID_APPEARANCE_EXTRACTION.md` and `docs/verification/PHASE_9_3.md`.

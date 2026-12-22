@@ -6,3 +6,6 @@ __all__ = ['AppearanceEmbedding', 'ModelIdentity', 'ObservationKey', 'ReIDInput'
 
 from .osnet import OSNetConfig, OSNetExtractor
 __all__ += ['OSNetConfig', 'OSNetExtractor']
+
+from .extraction import ExtractionPolicy, SkippedObservation, FrameAppearanceResult, extract_frame_appearance
+__all__ += ['ExtractionPolicy', 'SkippedObservation', 'FrameAppearanceResult', 'extract_frame_appearance']

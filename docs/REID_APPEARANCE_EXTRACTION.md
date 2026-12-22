@@ -1,0 +1,7 @@
+# Phase 9.3 — Frame appearance extraction
+
+`src.reid.extract_frame_appearance(video_id, source, result, extractor, policy)` connects a `TrackingInput` containing the original BGR frame and detection result to the matching `TrackingResult`. It validates metadata and detector associations before inference. The caller is responsible for supplying the correct video and original pixels; metadata alone cannot prove pixel provenance.
+
+The default policy accepts detection-associated person observations in tracked state, confidence >= 0.5, detector box width >= 16 and height >= 32 pixels. Explicitly occluded, predicted, unobserved, tentative, non-person and low-quality observations are skipped with reason codes. Unknown visibility is permitted and does not imply visibility. Tentative observations may be enabled explicitly. Thresholds are engineering defaults, not empirically validated quality cutoffs. Crops use original detector boxes, not motion-filtered track boxes. The extractor receives a copied crop. Embeddings retain video, session, tracker, frame, timestamp and model provenance. No identity assignment, gallery, persistence, automatic merging, or cross-video matching occurs.
+
+The extractor is caller-owned. Errors propagate; no partial result is returned. Empty observations return empty tuples. The interface works with OSNetExtractor and test extractors. This is frame-local integration, not yet a full video batch pipeline.
