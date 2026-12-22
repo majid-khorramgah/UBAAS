@@ -2821,3 +2821,7 @@ Research geometry service, revision journal and migration 1050a1e00001 added. Or
 ### Phase 10.6 — Research Track states
 
 Independent researcher-approved visibility and continuity intervals, revision-aware persistence and history. PostgreSQL acceptance pending. See docs/RESEARCH_TRACK_STATES.md.
+
+
+### Phase 10.7 — Bounding box revision undo/redo (partial)
+Persistent compensating box revisions with optimistic concurrency and redo branch invalidation. Other research operations are not yet reversible. PostgreSQL and full regression acceptance pending. See docs/REVISION_UNDO_REDO.md.
