@@ -201,3 +201,8 @@ accuracy/identity decisions remain scientific and researcher validation
 tasks. See docs/verification/PHASE_10_4.md for measured results.
 
 Next: Phase 10.5 — Manual Bounding Box Creation and Correction.
+
+
+## Phase 10.7 Part 4
+
+See [Lifecycle and topology undo/redo](TRACK_LIFECYCLE_TOPOLOGY_UNDO_REDO.md) for the new compensation service, constraints, and migration.

@@ -167,6 +167,8 @@ class TrackService:
                 start, end = _interval(start_time, end_time, video.duration)
                 track = TrackRepository(session).create(
                     video_id, track_code, start, end, is_manual=True)
+                from src.services.track_lifecycle_revision_service import record_lifecycle
+                record_lifecycle(session, track, "create", None, "Track created")
                 return _snapshot(track, project_id)
         except IntegrityError as exc:
             _translate_integrity(exc)
@@ -225,6 +227,8 @@ class TrackService:
                 video, track = self._locked(session, project_id, video_id, track_id, expected_revision)
                 if not track.is_active:
                     raise TrackStateError("Restore archived track before editing.")
+                from src.services.track_lifecycle_revision_service import state, record_lifecycle
+                before = state(track)
                 start = track.start_time if start_time is None else start_time
                 end = track.end_time if end_time is None else end_time
                 interval_changed = (start, end) != (track.start_time, track.end_time)
@@ -249,6 +253,7 @@ class TrackService:
                     track.track_code = track_code
                 if interval_changed or code_changed:
                     self._advance(track)
+                    record_lifecycle(session, track, "update", before, "Track metadata updated")
                     session.flush()
                 return _snapshot(track, project_id)
         except IntegrityError as exc:
@@ -261,10 +266,13 @@ class TrackService:
             _, track = self._locked(session, project_id, video_id, track_id, expected_revision)
             if not track.is_active:
                 raise TrackStateError("Track is already archived.")
+            from src.services.track_lifecycle_revision_service import state, record_lifecycle
+            before = state(track)
             self._advance(track)
             track.is_active = False
             track.archived_at = datetime.now(timezone.utc)
             track.archive_reason = reason
+            record_lifecycle(session, track, "archive", before, reason)
             session.flush()
             return _snapshot(track, project_id)
 
@@ -276,10 +284,13 @@ class TrackService:
                 raise TrackStateError("Track is already active.")
             if TrackRepository(session).is_consumed(track.id):
                 raise TrackStateError("Track was consumed by an approved split/merge; ordinary restoration is not allowed.")
+            from src.services.track_lifecycle_revision_service import state, record_lifecycle
+            before = state(track)
             self._advance(track)
             track.is_active = True
             track.archived_at = None
             track.archive_reason = None
+            record_lifecycle(session, track, "restore", before, "Track restored")
             session.flush()
             return _snapshot(track, project_id)
 

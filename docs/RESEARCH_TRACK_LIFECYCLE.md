@@ -174,3 +174,8 @@ the entire edit. Ordinary restoration of a consumed source and legacy
 hard deletion of topology participants are blocked, while ordinary
 archive/restore remains available for non-consumed results.
 See [Track Split and Approved Merge](TRACK_SPLIT_MERGE.md).
+
+
+## Phase 10.7 Part 4
+
+See [Lifecycle and topology undo/redo](TRACK_LIFECYCLE_TOPOLOGY_UNDO_REDO.md) for the new compensation service, constraints, and migration.

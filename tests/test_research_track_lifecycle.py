@@ -405,11 +405,11 @@ def test_legacy_hard_delete_blocks_linked_and_referenced_tracks(service,scope):
 
 
 def test_legacy_unreferenced_delete_compatibility(service,scope):
-    a=create(service,scope)
     with SessionLocal.begin() as session:
         repo=TrackRepository(session)
-        assert repo.delete(a.track_id)
-        assert repo.delete(a.track_id) is False
+        a=repo.create(scope["vid"], "LEGACY", 0, 1)
+        assert repo.delete(a.id)
+        assert repo.delete(a.id) is False
     assert service.list_tracks(scope["pid"],scope["vid"])==()
 
 

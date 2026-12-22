@@ -128,3 +128,8 @@ from src.services.track_assignment_revision_service import (
     TrackAssignmentRevisionService, AssignmentRevisionSnapshot, AssignmentStackSnapshot,
 )
 __all__ += ["TrackAssignmentRevisionService", "AssignmentRevisionSnapshot", "AssignmentStackSnapshot"]
+
+from src.services.track_lifecycle_revision_service import TrackLifecycleRevisionService, LifecycleRevisionSnapshot
+from src.services.track_topology_revision_service import TrackTopologyRevisionService, TopologyRevisionSnapshot
+__all__ += ["TrackLifecycleRevisionService", "LifecycleRevisionSnapshot",
+            "TrackTopologyRevisionService", "TopologyRevisionSnapshot"]

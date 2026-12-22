@@ -39,11 +39,24 @@ class TrackRepository:
         ).limit(1)) is not None
 
     def is_consumed(self, track_id: int) -> bool:
-        """Approved source Tracks cannot be normally restored or deleted."""
-        return self.session.scalar(select(TrackEditOperation.id).where(or_(
+        """Applied sources and undone outputs are suspended, not restorable normally."""
+        from src.database.track_revision_models import TrackTopologyRevision
+        rows = self.session.scalars(select(TrackEditOperation).where(or_(
             TrackEditOperation.source_first_id == track_id,
             TrackEditOperation.source_second_id == track_id,
-        )).limit(1)) is not None
+            TrackEditOperation.result_first_id == track_id,
+            TrackEditOperation.result_second_id == track_id,
+        )))
+        for row in rows:
+            latest = self.session.scalar(select(TrackTopologyRevision.operation).where(
+                TrackTopologyRevision.target_id == row.id
+            ).order_by(TrackTopologyRevision.id.desc()).limit(1))
+            applied = latest != "undo"
+            if applied and track_id in (row.source_first_id, row.source_second_id):
+                return True
+            if not applied and track_id in (row.result_first_id, row.result_second_id):
+                return True
+        return False
 
     def has_edit_history(self, track_id: int) -> bool:
         return self.session.scalar(select(TrackEditOperation.id).where(or_(
@@ -159,7 +172,11 @@ class TrackRepository:
         if track is None:
             return False
 
-        if self.has_edit_history(track.id) or self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
+        from src.database.models import ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision
+        has_research_history = any(self.session.scalar(select(model.id).where(
+            model.track_id == track.id).limit(1)) is not None
+            for model in (ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision))
+        if has_research_history or self.has_edit_history(track.id) or self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
             select(BehaviouralEvent.id).where(BehaviouralEvent.track_id == track_id).limit(1)
         ) is not None:
             raise ValueError("Cannot delete a linked, referenced or reviewed track; archive instead.")
