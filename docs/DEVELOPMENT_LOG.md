@@ -801,3 +801,15 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Results: 22 dedicated tests passed, 862 combined passed; Alembic schema check clean. Conservative whole-trajectory replay bound: 10,000 points / 100,000 journal rows. Explicit recovery API ready; graphical version browser/undo-redo toolbar remains future GUI integration. Service-layer journal is not a tamper-proof database audit log. See docs/TRAJECTORY_REVISION_RECOVERY.md and docs/verification/PHASE_11_6.md. No dependency or model changes.
 - Full local regression: **3046 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (86.79 s)**. Expected Windows with previously enabled checkpoints: 3047 passed.
 - Next: Phase 11.7 — Calibration-aware movement analysis.
+
+
+## Phase 11.7 — Calibration-aware Movement Analysis (2026-12-22)
+
+- Researcher confirmed Phase 11.6 on Windows: 22 dedicated tests (49.70 s), 308 trajectory tests (69.34 s), **3047 passed, 0 skipped, 0 failed (335.16 s)** full regression; Git clean at ec65619.
+- Added immutable versioned calibration descriptors scoped by project/video, original dimensions and frame interval, with explicit fixed-camera planar-scene confirmation, surveyed control landmarks, independent check landmarks and researcher-declared residual tolerance. Normalized DLT/SVD homography, control and held-out check residuals/RMSE, canonical SHA-256, degeneracy/horizon checks and control-hull restriction. Signed local metre axes; not geographic bearing.
+- Added read-only calibrated movement reports preserving original pixel measurements. Ground-contact proposals from source box bottom-centres never count as confirmed; researcher independently reviews contacts on active stored frames with Track revision, reviewer and reason. Manual centres are not assumed contacts. Missing/out-of-region/out-of-interval contacts yield unavailable metric values. Stale or mismatched reviews rejected.
+- Metric observed-pair distance (m), speed (m/s), local movement direction, stationary threshold, measured duration and coverage; no interpolation across disallowed gaps or claim of entire path distance from partial coverage. Pixel-only analysis retained when no calibration or reviewed contacts exists.
+- Added offline validation CLI and synthetic versioned calibration JSON example (not a real calibration). Calibration and reports are explicit JSON/in-memory inputs/outputs, not persisted in a new DB table. No automatic calibration, lens correction or final GUI; real-scene accuracy must be independently assessed. No migration or dependency changes; head 1160a1e00001.
+- Local dedicated tests: 45 passed; combined trajectory, Track, revision and DB regression: 907 passed. Synthetic CLI validated. See docs/TRAJECTORY_CALIBRATION.md and docs/verification/PHASE_11_7.md.
+- Full local regression: **3091 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (87.98 s)**; Alembic check clean. Expected Windows with previously enabled checkpoints: 3092 passed.
+- Next: Phase 11.8 — Trajectory integration tests.

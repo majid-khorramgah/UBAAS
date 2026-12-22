@@ -162,3 +162,10 @@ from src.services.trajectory_revision_service import (
     TrajectoryRevisionService, TrajectoryHistory, TrajectoryRevisionEntry, TrajectoryRecoveryPreview,
 )
 __all__ += ["TrajectoryRevisionService", "TrajectoryHistory", "TrajectoryRevisionEntry", "TrajectoryRecoveryPreview"]
+
+from src.services.calibrated_movement_service import (
+    CalibratedMovementService, CalibratedMovementReport, GroundContact, GroundContactReview,
+    GroundContactPreview, GroundContactProposal, ProjectedPoint, MetricSegment,
+)
+__all__ += ["CalibratedMovementService","CalibratedMovementReport","GroundContact","GroundContactReview",
+            "GroundContactPreview","GroundContactProposal","ProjectedPoint","MetricSegment"]

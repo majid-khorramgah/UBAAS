@@ -1,0 +1,60 @@
+{
+  "schema": "ubaas-ground-plane-v1",
+  "project_id": 1,
+  "video_id": 1,
+  "width": 320,
+  "height": 240,
+  "first_frame": 0,
+  "last_frame": 249,
+  "controls": [
+    {
+      "pixel_x": 0,
+      "pixel_y": 0,
+      "ground_x_m": 0.0,
+      "ground_y_m": 0.0
+    },
+    {
+      "pixel_x": 300,
+      "pixel_y": 0,
+      "ground_x_m": 30.0,
+      "ground_y_m": 0.0
+    },
+    {
+      "pixel_x": 300,
+      "pixel_y": 200,
+      "ground_x_m": 30.0,
+      "ground_y_m": -20.0
+    },
+    {
+      "pixel_x": 0,
+      "pixel_y": 200,
+      "ground_x_m": 0.0,
+      "ground_y_m": -20.0
+    }
+  ],
+  "checks": [
+    {
+      "pixel_x": 30,
+      "pixel_y": 30,
+      "ground_x_m": 3.0,
+      "ground_y_m": -3.0
+    },
+    {
+      "pixel_x": 250,
+      "pixel_y": 45,
+      "ground_x_m": 25.0,
+      "ground_y_m": -4.5
+    },
+    {
+      "pixel_x": 150,
+      "pixel_y": 150,
+      "ground_x_m": 15.0,
+      "ground_y_m": -15.0
+    }
+  ],
+  "max_error_m": 0.001,
+  "coordinate_frame": "synthetic local XY metres",
+  "reviewer_id": "SYNTHETIC",
+  "reason": "Synthetic demonstration only; not a real video calibration",
+  "fixed_camera_planar_confirmed": true
+}

@@ -27,3 +27,8 @@ from src.trajectory.visualisation import (
 )
 __all__ += ["VisualTrack", "TrajectoryScene", "OverlayOptions", "DisplayTrack", "ImageViewport",
             "build_scene", "plan_overlay", "fit_viewport", "hit_test"]
+
+from src.trajectory.calibration import (
+    CalibrationLandmark, CalibrationSpec, FittedCalibration, fit_calibration, calibration_from_dict,
+)
+__all__ += ["CalibrationLandmark","CalibrationSpec","FittedCalibration","fit_calibration","calibration_from_dict"]
