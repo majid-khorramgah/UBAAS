@@ -20,3 +20,10 @@ __all__ += [
     "EndpointScope", "EndpointPolicy", "EndpointEvidence", "ObservationGap", "ObservedFragment",
     "EndpointAnalysis", "analyze_endpoints",
 ]
+
+from src.trajectory.visualisation import (
+    VisualTrack, TrajectoryScene, OverlayOptions, DisplayTrack, ImageViewport,
+    build_scene, plan_overlay, fit_viewport, hit_test,
+)
+__all__ += ["VisualTrack", "TrajectoryScene", "OverlayOptions", "DisplayTrack", "ImageViewport",
+            "build_scene", "plan_overlay", "fit_viewport", "hit_test"]

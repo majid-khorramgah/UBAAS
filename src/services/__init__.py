@@ -149,3 +149,6 @@ from src.services.trajectory_endpoint_service import (
     TrajectoryEndpointService, TrajectoryEndpointReport, endpoints_from_report,
 )
 __all__ += ["TrajectoryEndpointService", "TrajectoryEndpointReport", "endpoints_from_report"]
+
+from src.services.trajectory_visualisation_service import TrajectoryVisualisationService, VisualTrackRequest
+__all__ += ["TrajectoryVisualisationService", "VisualTrackRequest"]

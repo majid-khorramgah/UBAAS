@@ -767,3 +767,14 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Local tests: 63 dedicated passed (2.24 s), 760 combined passed (19.68 s), **2944 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (74.38 s)** full regression. One unrelated AnyIO deprecation warning. Alembic check clean. Expected Windows collection with all previously enabled checkpoints: 2945.
 - No migration, requirements or checkpoint changes; head remains 1110a1e00001. See docs/TRAJECTORY_ENTRY_EXIT.md and docs/verification/PHASE_11_3.md. Actual crossings, scientific validation, approved trajectory writes and geographic/calibrated analysis remain future work.
 - Next: Phase 11.4 — Single and multiple trajectory visualisation.
+
+
+## Phase 11.4 — Single and Multiple Trajectory Visualisation (2026-12-22)
+
+- Researcher confirmed Phase 11.3 on Windows: 63 dedicated tests (15.91 s), 760 combined (99.29 s), **2945 passed, 0 skipped, 0 failed (341.40 s)** full regression; Alembic clean, Git clean (485ae3e).
+- Added immutable same-video visual scene, deterministic per-scene Track colors, single/multiple selection and focused-track emphasis, separate layer toggles for paths, points, directions, start/end candidates, gaps and Track/Subject labels. Draw only consecutive fragments, no invented connecting lines; frame-prefix display excludes future point coordinates/cues and labels last observed frame rather than claiming continued observation.
+- New read-only multi-Track visualisation service captures source evidence, Track code, current Subject and scope within one PostgreSQL REPEATABLE READ transaction; raw tracking proposals explicitly label Subject unconfirmed. Bound requests to 32 tracks, 10,000 points/Track and 50,000 total, reject duplicate Tracks and inconsistent scope.
+- Added reusable offscreen-tested PySide6 TrajectoryView: aspect-fit viewport, original-sized QImage overlay, owned BGR-to-QImage conversion, selection by visible path/point hit testing, stale scene reset. Standalone interactive synthetic demo: python -m scripts.demo_trajectory_visualisation. This is not the final integrated GUI; no editing/annotation persistence or playback scheduler.
+- Local tests: 50 dedicated passed (2.81 s), 810 combined passed (20.21 s), **2994 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (80.80 s)** full regression. One unrelated AnyIO deprecation warning. Alembic check clean. Static and frame-background widget renders inspected locally. Expected Windows collection with all previously enabled checkpoints: 2995.
+- No migration, requirements or checkpoint changes; head remains 1110a1e00001. See docs/TRAJECTORY_VISUALISATION.md and docs/verification/PHASE_11_4.md. Dense label collision avoidance and large-video performance benchmarking remain future work.
+- Next: Phase 11.5 — Point editing and deletion.
