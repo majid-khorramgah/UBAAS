@@ -2840,3 +2840,13 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Replayed history is checked before assignment edits. Active same-project target Subjects, linked event compatibility and archived/consumed Track protections remain enforced. Legacy/inherited assignments have no fabricated history. No raw tracker data, Re-ID proposals or behavioural annotations are modified.
 - See [Track assignment undo/redo](docs/TRACK_ASSIGNMENT_UNDO_REDO.md) and [verification](docs/verification/PHASE_10_7_PART3.md). No new dependencies or weights. Lifecycle/split/merge undo/redo and unified history remain future work.
 - Local verification: 64 dedicated tests passed (2.34 s); 490 related tests passed (21.90 s); full regression 2664 passed, 1 existing optional trusted OSNet checkpoint skip, zero failures (60.73 s). Real PostgreSQL predecessor migration, legacy assignment preservation, empty downgrade/re-upgrade, populated downgrade guard and Alembic check passed. Expected researcher Windows collection: 2665 tests; rerun with the previously configured genuine weights to confirm all pass.
+
+## Phase 10.7 Part 4 — Track lifecycle and split/merge undo/redo (2026-12-22)
+
+- Researcher-confirmed preceding phase: 2665 passing tests, no failures or skips, database revision 1072a1e00001.
+- Added append-only lifecycle journalling and researcher-approved undo/redo for Track create (non-destructive archive), update, archive and restore. New normal edits invalidate redo; unrelated revision gaps limit lifecycle replay.
+- Added split/merge compensation using original lineage and per-event mappings, stable Track IDs, all participant revision tokens, atomic locking and rollback. Later edits or incompatible evidence block compensation; no raw observations or research labels are rewritten.
+- Migration 1073a1e00001 creates track_lifecycle_revisions and track_topology_revisions. Legacy hard deletion is blocked for reviewed or geometry/state-bearing Tracks. No dependency changes.
+- See docs/TRACK_LIFECYCLE_TOPOLOGY_UNDO_REDO.md and docs/verification/PHASE_10_7_PART4.md. Geometry/state transfer, arbitrary event reassignment and unified cross-domain undo remain outside this phase.
+
+- Local full regression: 2681 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (62.46 s). Dedicated suite: 17 passed. Empty downgrade/re-upgrade, populated downgrade guard and Alembic metadata check passed. Expected Windows collection with all previously enabled checkpoints: 2682.
