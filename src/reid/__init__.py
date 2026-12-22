@@ -37,3 +37,8 @@ __all__ += [
     'CandidateReviewQueue', 'ReviewAction', 'ReviewCase', 'ReviewConflictError',
     'ReviewEvent', 'ReviewStatus', 'ReviewSummary',
 ]
+
+from .evaluation import (ReferenceLabel, ContinuityPair, ReferencePair,
+                         EvaluationReference, EvaluationCounts, evaluate_candidates)
+__all__ += ['ReferenceLabel', 'ContinuityPair', 'ReferencePair',
+            'EvaluationReference', 'EvaluationCounts', 'evaluate_candidates']

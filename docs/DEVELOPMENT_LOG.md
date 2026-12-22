@@ -565,3 +565,8 @@ Verification: 14 dedicated synthetic tests passed in the Linux environment. Full
 - Review history is durable and append-only via the service. Source deletion cascades according to existing project lifecycle. Privileged SQL changes are not cryptographically tamper-evident; reviewer authentication, cross-batch reconciliation, appearance embedding storage and GUI remain separate future work.
 - Local Linux CPU PyTorch 2.16.0+cpu: 43 new tests passed; 145 related tests passed; full suite 1795 passed, 1 optional pretrained OSNet test skipped, 1 unrelated AnyIO warning. Expected Windows total with previous optional tests enabled: 1796. Upgrade/downgrade/re-upgrade, prior synthetic project/video preservation and Alembic check verified on isolated PostgreSQL.
 - No requirements or model changes. See `docs/REID_PERSISTENCE.md`, `docs/verification/PHASE_9_8.md` and `docs/verification/phase_9_8_persistence_report.json`. Next: Phase 9.9 — Re-ID Evaluation.
+
+
+## Phase 9.9.1 — Evaluation Architecture
+
+Added immutable scoped reference pairs and read-only confusion counts for retained local continuity proposals. Uncertain and unlabelled predictions remain separate. Eight dedicated tests passed locally; full regression pending. No dependency or migration changes. See docs/REID_EVALUATION.md and docs/verification/PHASE_9_9_1.md.
