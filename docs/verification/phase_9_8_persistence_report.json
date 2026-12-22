@@ -1,0 +1,46 @@
+{
+  "phase": "9.8",
+  "scope": "synthetic PostgreSQL engineering verification",
+  "environment": {
+    "platform": "Linux",
+    "python": "3.12",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "database": "isolated PostgreSQL",
+    "real_yolo_enabled": true,
+    "real_osnet_enabled": false
+  },
+  "user_confirmed_previous_full": 1753,
+  "new_tests": 43,
+  "results": {
+    "persistence": {
+      "passed": 43,
+      "seconds": 4.69
+    },
+    "related": {
+      "passed": 145,
+      "seconds": 4.06
+    },
+    "full": {
+      "passed": 1795,
+      "skipped": 1,
+      "warnings": 1,
+      "seconds": 34.35
+    }
+  },
+  "migration": {
+    "previous": "77c0a1e00001",
+    "head": "98c0a1e00001",
+    "upgrade": true,
+    "downgrade": true,
+    "reupgrade": true,
+    "synthetic_existing_project_and_video_preserved": true,
+    "alembic_check_clean": true
+  },
+  "expected_windows_full_with_previous_optional_tests": 1796,
+  "limits": [
+    "no Windows verification of new phase",
+    "no real researcher identity labels",
+    "optional OSNet checkpoint skipped"
+  ]
+}

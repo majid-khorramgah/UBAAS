@@ -493,3 +493,7 @@ class DetectionRecord(Base):
 from src.database.tracking_models import (  # noqa: E402,F401
     TrackingRun, TrackingFrame, TrackingProposal, TrackingObservationRecord,
 )
+
+from src.database.reid_models import (  # noqa: E402,F401
+    ReIDReviewBatch, ReIDReviewCandidate, ReIDReviewEvent,
+)

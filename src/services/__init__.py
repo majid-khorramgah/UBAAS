@@ -72,3 +72,8 @@ __all__ = [
     "ValidationError",
     "InvalidAnnotationError",
 ]
+
+from src.services.reid_persistence_service import (
+    ReIDPersistenceService, ReIDPersistenceError, PersistedReviewSnapshot,
+)
+__all__ += ["ReIDPersistenceService", "ReIDPersistenceError", "PersistedReviewSnapshot"]
