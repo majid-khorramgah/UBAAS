@@ -553,3 +553,14 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Dedicated tests: 30 passed; related tests: 840 passed. Migration upgrade/empty downgrade/re-upgrade and populated downgrade protection verified with real PostgreSQL. No new dependencies or checkpoint changes. See docs/TRAJECTORY_POINT_EDITING.md and docs/verification/PHASE_11_5.md.
 - Full local regression: **3024 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (80.59 s)**. Expected Windows with all previously enabled checkpoints: 3025 passed. Alembic check clean after the full suite.
 - Next: Phase 11.6 — Trajectory revision and recovery.
+
+
+## Phase 11.6 — Trajectory Revision and Recovery (2026-12-22)
+
+- Researcher confirmed Phase 11.5 on Windows: 30 dedicated tests (27.80 s), 286 trajectory tests (35.90 s), **3025 passed, 0 skipped, 0 failed (328.45 s)** full regression; Git clean at e2a3d5c.
+- Added TrajectoryRevisionService with immutable typed history, read-only historical reconstruction and preview, scoped researcher-confirmed recovery with expected Track/trajectory revisions and ordered point locks. History validates contiguous known versions, point identities and local revisions, operation transitions and evidence links. Legacy baseline is preserved without invented earlier versions.
+- Recovery is a compensating append-only revision: all affected points receive new local revisions under one new Track/trajectory revision, old coordinates and visibility can be restored, points added after the target become inactive rather than erased. Prior versions remain available for explicit undo/redo via historical version selection. No-op and stale requests rejected; source evidence and Subject links remain unchanged.
+- Migration 1160a1e00001 extends point history with recover operation and recovered_from_revision, preserving prior entries. Downgrade is blocked when recovery history exists. Verified fresh migration, previous-head upgrade, safe downgrade/re-upgrade and populated downgrade protection in real PostgreSQL.
+- Results: 22 dedicated tests passed, 862 combined passed; Alembic schema check clean. Conservative whole-trajectory replay bound: 10,000 points / 100,000 journal rows. Explicit recovery API ready; graphical version browser/undo-redo toolbar remains future GUI integration. Service-layer journal is not a tamper-proof database audit log. See docs/TRAJECTORY_REVISION_RECOVERY.md and docs/verification/PHASE_11_6.md. No dependency or model changes.
+- Full local regression: **3046 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (86.79 s)**. Expected Windows with previously enabled checkpoints: 3047 passed.
+- Next: Phase 11.7 — Calibration-aware movement analysis.

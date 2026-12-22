@@ -157,3 +157,8 @@ from src.services.trajectory_point_edit_service import (
     TrajectoryPointEditService, TrajectoryEditSnapshot, EditablePoint,
 )
 __all__ += ["TrajectoryPointEditService", "TrajectoryEditSnapshot", "EditablePoint"]
+
+from src.services.trajectory_revision_service import (
+    TrajectoryRevisionService, TrajectoryHistory, TrajectoryRevisionEntry, TrajectoryRecoveryPreview,
+)
+__all__ += ["TrajectoryRevisionService", "TrajectoryHistory", "TrajectoryRevisionEntry", "TrajectoryRecoveryPreview"]

@@ -93,7 +93,10 @@ class TrajectoryPointRevision(Base):
         UniqueConstraint("point_id", "point_revision", name="uq_trajectory_point_history"),
         CheckConstraint("point_revision >= 1 AND trajectory_revision >= 1 AND track_revision >= 1",
                         name="ck_trajectory_history_revisions"),
-        CheckConstraint("operation IN ('create','move','delete','restore')", name="ck_trajectory_history_operation"),
+        CheckConstraint("operation IN ('create','move','delete','restore','recover')", name="ck_trajectory_history_operation"),
+        CheckConstraint("(operation = 'recover' AND recovered_from_revision IS NOT NULL AND recovered_from_revision >= 0 AND recovered_from_revision < trajectory_revision) OR "
+                        "(operation <> 'recover' AND recovered_from_revision IS NULL)",
+                        name="ck_trajectory_history_recovery"),
         CheckConstraint("(operation = 'create' AND before IS NULL AND point_revision = 1) OR "
                         "(operation <> 'create' AND before IS NOT NULL AND point_revision > 1)",
                         name="ck_trajectory_history_before"),
@@ -106,6 +109,7 @@ class TrajectoryPointRevision(Base):
     trajectory_revision: Mapped[int] = mapped_column(BigInteger)
     track_revision: Mapped[int] = mapped_column(BigInteger)
     operation: Mapped[str] = mapped_column(String(10))
+    recovered_from_revision: Mapped[int | None] = mapped_column(BigInteger)
     before: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     after: Mapped[dict] = mapped_column(JSONB(none_as_null=True))
     observation_id: Mapped[int | None] = mapped_column(ForeignKey(
