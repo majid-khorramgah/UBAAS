@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "name": "diagnostics.csv",
+      "sha256": "1963e13e2c63efaec290059d7dfe36ccf61ac82284220c6cf6c4a5d063338891",
+      "size_bytes": 860
+    },
+    {
+      "name": "miss_reasons.csv",
+      "sha256": "2f3111ad4a8b6fab7ce7f9313558e9636f33f5d9c08ac5517184a5d6fc270a12",
+      "size_bytes": 183
+    },
+    {
+      "name": "policy_cases.csv",
+      "sha256": "4a637307ef49064009fe67ff08a1c0b70889bb6323d1e145a08e2fbf2c2db286",
+      "size_bytes": 703
+    },
+    {
+      "name": "policy_ranking.csv",
+      "sha256": "6934e568c32c4623489eb8bf4f11a1e6d0d66a30831cbd34775c4beda6979859",
+      "size_bytes": 873
+    },
+    {
+      "name": "policy_sources.csv",
+      "sha256": "2b040c96d147dfc00c97d1b255801f24fee9fc2ae47a830e005ff2de53526443",
+      "size_bytes": 310
+    },
+    {
+      "name": "policy_trials.csv",
+      "sha256": "9ed35e5a335d7b3ce8cc4c344c11a9f1dac73809c7ff0d2b8b1b06997e64d32d",
+      "size_bytes": 1213
+    },
+    {
+      "name": "ranking.csv",
+      "sha256": "b5aa3c53e7e5e39e037ed96fc4ba90ec0ce3f233efd8e0557ab87446673dadef",
+      "size_bytes": 343
+    },
+    {
+      "name": "report.json",
+      "sha256": "7c65e93d113cb178e83cbdf4f19563ec25dafbcd516083772903b7993d53f8e0",
+      "size_bytes": 28816
+    },
+    {
+      "name": "summary.csv",
+      "sha256": "fb205e6e35d889ce3b83ec0d0464c437b1af16c9c30664be55045699a4496793",
+      "size_bytes": 1069
+    }
+  ],
+  "has_policy_comparison": true,
+  "include_diagnostics": true,
+  "protocol": "ubaas-reid-evaluation-export-v1",
+  "report_kind": "single_case",
+  "schema_version": 1
+}

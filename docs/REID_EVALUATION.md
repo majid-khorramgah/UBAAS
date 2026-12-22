@@ -21,3 +21,8 @@ See [REID_POLICY_EVALUATION.md](REID_POLICY_EVALUATION.md) for bounded developme
 ## Phase 9.9.6: Error analysis and failure cases
 
 See [REID_ERROR_ANALYSIS.md](REID_ERROR_ANALYSIS.md) for directed-pair outcome diagnostics, original-queue replay validation, missed-positive gate/cap and absent-span reasons, alternative-proposal counts, bounded immutable reports and provenance fingerprints. Unknown labels are not negatives; operational reasons do not establish causal tracking or identity failures. Existing metrics and ranking definitions are unchanged.
+
+
+## Phase 9.9.7: Evaluation reporting and export
+
+See [REID_EVALUATION_REPORTING.md](REID_EVALUATION_REPORTING.md) for versioned single-case reports and standalone multi-video policy exports, JSON/CSV schemas, optional pair diagnostics, no-overwrite export, byte budgets, manifest verification, explicit source-span schema and CLI. The report is read-only, does not calibrate on test data, and does not change existing metric definitions.

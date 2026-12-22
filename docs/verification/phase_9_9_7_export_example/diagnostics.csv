@@ -1,0 +1,6 @@
+﻿previous_tracker_id,following_tracker_id,reference_label,outcome,rank,candidate_id,previous_observed,following_observed,frame_gap,gap_seconds,distance_pixels,distance_overflow,miss_reason,alternative_successors,alternative_predecessors
+0,1,positive,true_positive,1,95d54b66b038cef48a45330cca4c5cb20ef59a4aa995ebbcd0124f8bdcfb85b6,True,True,1,1,5.0,False,,1,0
+2,3,,unlabelled_retained,2,e314d7c30c7cac2a9f0a1630592273be5ba3cd03a6cefe781b1d0db244c64f81,True,True,1,1,5.0,False,,0,1
+1,2,negative,false_positive,3,e9878fe43cebf3a69d67b3f5474d4941c4c8fcf644c94dbeab9a1a64dc416219,True,True,1,1,10.0,False,,1,1
+0,2,uncertain,uncertain_retained,4,a32e6d5a74ac39cbe30c32e7719ec6cd7ae946a089b239c2baaa31d0b2258ed9,True,True,2,2,15.0,False,,1,1
+1,3,,unlabelled_retained,5,817fd4e824afb2597555120d521e46cd650f1b4d1e9b2ebad034958708ebafc8,True,True,2,2,15.0,False,,1,1

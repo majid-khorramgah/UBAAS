@@ -1,0 +1,4 @@
+﻿k,retrieved_count,true_positive,false_positive,uncertain_predictions,unlabelled_predictions,missed_reference_positives,judged_precision,recall_at_k,labelled_prediction_coverage,precision_lower_bound,precision_upper_bound,shortfall
+1,1,1,0,0,0,0,1.0,1.0,1.0,1.0,1.0,0
+5,5,1,1,1,2,0,0.5,1.0,0.4,0.2,0.8,0
+10,5,1,1,1,2,0,0.5,1.0,0.4,0.2,0.8,5

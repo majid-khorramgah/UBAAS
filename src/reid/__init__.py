@@ -67,3 +67,11 @@ from .error_analysis import (ERROR_ANALYSIS_PROTOCOL, PairOutcome, MissReason,
                              analyze_candidate_errors)
 __all__ += ['ERROR_ANALYSIS_PROTOCOL', 'PairOutcome', 'MissReason', 'PairDiagnostic',
             'MissReasonCount', 'ErrorAnalysisReport', 'analyze_candidate_errors']
+
+from .evaluation_reporting import (EVALUATION_REPORT_PROTOCOL, EXPORT_PROTOCOL,
+                                   ResearchEvaluationReport, ExportFile, ExportManifest,
+                                   build_research_evaluation_report, export_evaluation_report,
+                                   verify_evaluation_export)
+__all__ += ['EVALUATION_REPORT_PROTOCOL', 'EXPORT_PROTOCOL', 'ResearchEvaluationReport',
+            'ExportFile', 'ExportManifest', 'build_research_evaluation_report',
+            'export_evaluation_report', 'verify_evaluation_export']

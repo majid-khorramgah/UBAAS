@@ -1,0 +1,9 @@
+﻿reason,count
+missing_both_spans,0
+missing_previous_span,0
+missing_following_span,0
+non_positive_time_gap,0
+gap_threshold,0
+non_increasing_frame,0
+distance_threshold,0
+output_cap,0

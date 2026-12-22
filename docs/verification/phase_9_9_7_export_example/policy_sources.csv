@@ -1,0 +1,2 @@
+﻿video_id,tracking_session_id,reference_id,annotation_source,reference_version,reference_sha256,spans_sha256,input_count
+1,s,synthetic-reference,synthetic demonstration only,1,3cfea432edf473ed4e40ad841a8c7a9f68119690f696c17642f3ea4b416d36b8,5544b984a99111018c15e4c87f6c7658e469a006d49de09aabd1944e9a32a7e3,4
