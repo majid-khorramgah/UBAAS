@@ -16,3 +16,8 @@ See [REID_RANKING_EVALUATION.md](REID_RANKING_EVALUATION.md) for the versioned r
 ## Phase 9.9.5: Threshold and policy evaluation
 
 See [REID_POLICY_EVALUATION.md](REID_POLICY_EVALUATION.md) for bounded development/validation-only policy comparisons on fixed reference and span sets, pooled/macro metrics, per-video ranking, conservative precision bounds, budget controls, provenance fingerprints and optional explicit selection criteria. The evaluator never applies or approves a policy. Existing metrics and ranking definitions are unchanged.
+
+
+## Phase 9.9.6: Error analysis and failure cases
+
+See [REID_ERROR_ANALYSIS.md](REID_ERROR_ANALYSIS.md) for directed-pair outcome diagnostics, original-queue replay validation, missed-positive gate/cap and absent-span reasons, alternative-proposal counts, bounded immutable reports and provenance fingerprints. Unknown labels are not negatives; operational reasons do not establish causal tracking or identity failures. Existing metrics and ranking definitions are unchanged.

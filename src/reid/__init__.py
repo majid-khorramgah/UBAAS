@@ -61,3 +61,9 @@ from .policy_evaluation import (POLICY_EVALUATION_PROTOCOL, PolicyEvaluationCase
 __all__ += ['POLICY_EVALUATION_PROTOCOL', 'PolicyEvaluationCase', 'PolicyCaseMetadata',
             'CasePolicyEvaluation', 'MacroMetric', 'PolicyTrial', 'PolicyEvaluationReport',
             'build_candidate_policy_grid', 'evaluate_candidate_policies', 'select_candidate_policy']
+
+from .error_analysis import (ERROR_ANALYSIS_PROTOCOL, PairOutcome, MissReason,
+                             PairDiagnostic, MissReasonCount, ErrorAnalysisReport,
+                             analyze_candidate_errors)
+__all__ += ['ERROR_ANALYSIS_PROTOCOL', 'PairOutcome', 'MissReason', 'PairDiagnostic',
+            'MissReasonCount', 'ErrorAnalysisReport', 'analyze_candidate_errors']

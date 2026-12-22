@@ -1,0 +1,812 @@
+{
+  "origin": "synthetic demonstration only; not real-world evaluation evidence",
+  "scope": [
+    1,
+    "synthetic"
+  ],
+  "spans": [
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 0
+        },
+        "frame_index": 0,
+        "timestamp": 0,
+        "x": 0,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 0
+        },
+        "frame_index": 0,
+        "timestamp": 0,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 1
+        },
+        "frame_index": 1,
+        "timestamp": 1,
+        "x": 5,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 1
+        },
+        "frame_index": 1,
+        "timestamp": 1,
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 2
+        },
+        "frame_index": 2,
+        "timestamp": 2,
+        "x": 15,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 2
+        },
+        "frame_index": 2,
+        "timestamp": 2,
+        "x": 15,
+        "y": 0
+      }
+    },
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 3
+        },
+        "frame_index": 3,
+        "timestamp": 3,
+        "x": 20,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 3
+        },
+        "frame_index": 3,
+        "timestamp": 3,
+        "x": 20,
+        "y": 0
+      }
+    },
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 4
+        },
+        "frame_index": 2,
+        "timestamp": 3,
+        "x": 100,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 4
+        },
+        "frame_index": 2,
+        "timestamp": 3,
+        "x": 100,
+        "y": 0
+      }
+    },
+    {
+      "first": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 5
+        },
+        "frame_index": 4,
+        "timestamp": 4,
+        "x": 100,
+        "y": 0
+      },
+      "last": {
+        "key": {
+          "video_id": 1,
+          "tracking_session_id": "synthetic",
+          "tracker_id": 5
+        },
+        "frame_index": 4,
+        "timestamp": 4,
+        "x": 100,
+        "y": 0
+      }
+    }
+  ],
+  "reference": {
+    "reference_id": "synthetic-errors-v1",
+    "video_id": 1,
+    "tracking_session_id": "synthetic",
+    "pairs": [
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 5
+          }
+        },
+        "label": "negative"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 2
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 2
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 9
+          }
+        },
+        "label": "positive"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "label": "uncertain"
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          }
+        },
+        "label": "negative"
+      }
+    ]
+  },
+  "batch": {
+    "policy": {
+      "max_gap_seconds": 2.0,
+      "max_distance_pixels": 20.0,
+      "max_input_spans": 10000,
+      "max_pair_checks": 100000,
+      "max_candidates": 2
+    },
+    "candidates": [
+      {
+        "candidate_id": "5ad6ad4417de6e425a8588b52caaf2bbca83d5afe361b0d228a38d85629be823",
+        "rank": 1,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic",
+              "tracker_id": 4
+            },
+            "frame_index": 2,
+            "timestamp": 3,
+            "x": 100,
+            "y": 0
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic",
+              "tracker_id": 5
+            },
+            "frame_index": 4,
+            "timestamp": 4,
+            "x": 100,
+            "y": 0
+          },
+          "gap_seconds": 1,
+          "distance_pixels": 0.0,
+          "status": "pending"
+        }
+      },
+      {
+        "candidate_id": "37918757bf109f619468efb3668f440c4b5c250282409f01c06398f288164d2f",
+        "rank": 2,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic",
+              "tracker_id": 0
+            },
+            "frame_index": 0,
+            "timestamp": 0,
+            "x": 0,
+            "y": 0
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic",
+              "tracker_id": 1
+            },
+            "frame_index": 1,
+            "timestamp": 1,
+            "x": 5,
+            "y": 0
+          },
+          "gap_seconds": 1,
+          "distance_pixels": 5.0,
+          "status": "pending"
+        }
+      }
+    ],
+    "input_count": 6,
+    "unique_track_count": 6,
+    "pair_checks": 10,
+    "eligible_count": 6,
+    "protocol": "ubaas-local-continuity-v1"
+  },
+  "report": {
+    "reference_id": "synthetic-errors-v1",
+    "scope": [
+      1,
+      "synthetic"
+    ],
+    "reference_content_sha256": "4f8b9d0383a4e10a6ab807ce77cbbdde80c874d27b4249f4d223cc005f46c532",
+    "spans_sha256": "b1907f3e3fcd066d98cc6a1fc1dfe54bd7644901dc83969e4fa3abac60a9793f",
+    "policy": {
+      "max_gap_seconds": 2.0,
+      "max_distance_pixels": 20.0,
+      "max_input_spans": 10000,
+      "max_pair_checks": 100000,
+      "max_candidates": 2
+    },
+    "candidate_protocol": "ubaas-local-continuity-v1",
+    "input_count": 6,
+    "unique_track_count": 6,
+    "pair_checks": 10,
+    "eligible_count": 6,
+    "retained_count": 2,
+    "omitted_candidate_count": 4,
+    "counts": {
+      "true_positive": 1,
+      "false_positive": 1,
+      "false_negative": 8,
+      "true_negative": 1,
+      "uncertain_predictions": 0,
+      "unlabelled_predictions": 0
+    },
+    "uncertain_not_retained": 1,
+    "false_positives_with_alternatives": 0,
+    "missed_positives_by_reason": [
+      {
+        "reason": "missing_both_spans",
+        "count": 1
+      },
+      {
+        "reason": "missing_previous_span",
+        "count": 1
+      },
+      {
+        "reason": "missing_following_span",
+        "count": 1
+      },
+      {
+        "reason": "non_positive_time_gap",
+        "count": 1
+      },
+      {
+        "reason": "gap_threshold",
+        "count": 1
+      },
+      {
+        "reason": "non_increasing_frame",
+        "count": 1
+      },
+      {
+        "reason": "distance_threshold",
+        "count": 1
+      },
+      {
+        "reason": "output_cap",
+        "count": 1
+      }
+    ],
+    "diagnostics": [
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 5
+          }
+        },
+        "reference_label": "negative",
+        "outcome": "false_positive",
+        "rank": 1,
+        "candidate_id": "5ad6ad4417de6e425a8588b52caaf2bbca83d5afe361b0d228a38d85629be823",
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 2,
+        "gap_seconds": 1,
+        "distance_pixels": 0.0,
+        "distance_overflow": false,
+        "miss_reason": null,
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "true_positive",
+        "rank": 2,
+        "candidate_id": "37918757bf109f619468efb3668f440c4b5c250282409f01c06398f288164d2f",
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 1,
+        "gap_seconds": 1,
+        "distance_pixels": 5.0,
+        "distance_overflow": false,
+        "miss_reason": null,
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 3,
+        "gap_seconds": 3,
+        "distance_pixels": 20.0,
+        "distance_overflow": false,
+        "miss_reason": "gap_threshold",
+        "alternative_successors": 1,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": false,
+        "frame_gap": null,
+        "gap_seconds": null,
+        "distance_pixels": null,
+        "distance_overflow": false,
+        "miss_reason": "missing_following_span",
+        "alternative_successors": 1,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "reference_label": "uncertain",
+        "outcome": "uncertain_not_retained",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 2,
+        "gap_seconds": 2,
+        "distance_pixels": 15.0,
+        "distance_overflow": false,
+        "miss_reason": null,
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 1
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 1,
+        "gap_seconds": 2,
+        "distance_pixels": 95.0,
+        "distance_overflow": false,
+        "miss_reason": "distance_threshold",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 2
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 1,
+        "gap_seconds": 1,
+        "distance_pixels": 5.0,
+        "distance_overflow": false,
+        "miss_reason": "output_cap",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 2
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": 0,
+        "gap_seconds": 1,
+        "distance_pixels": 85.0,
+        "distance_overflow": false,
+        "miss_reason": "non_increasing_frame",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          }
+        },
+        "reference_label": "negative",
+        "outcome": "true_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": -3,
+        "gap_seconds": -3,
+        "distance_pixels": 20.0,
+        "distance_overflow": false,
+        "miss_reason": null,
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 3
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 4
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": true,
+        "following_observed": true,
+        "frame_gap": -1,
+        "gap_seconds": 0,
+        "distance_pixels": 80.0,
+        "distance_overflow": false,
+        "miss_reason": "non_positive_time_gap",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 0
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": false,
+        "following_observed": true,
+        "frame_gap": null,
+        "gap_seconds": null,
+        "distance_pixels": null,
+        "distance_overflow": false,
+        "miss_reason": "missing_previous_span",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      },
+      {
+        "pair": {
+          "previous": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 8
+          },
+          "following": {
+            "video_id": 1,
+            "tracking_session_id": "synthetic",
+            "tracker_id": 9
+          }
+        },
+        "reference_label": "positive",
+        "outcome": "false_negative",
+        "rank": null,
+        "candidate_id": null,
+        "previous_observed": false,
+        "following_observed": false,
+        "frame_gap": null,
+        "gap_seconds": null,
+        "distance_pixels": null,
+        "distance_overflow": false,
+        "miss_reason": "missing_both_spans",
+        "alternative_successors": 0,
+        "alternative_predecessors": 0
+      }
+    ],
+    "protocol": "ubaas-local-continuity-error-analysis-v1"
+  }
+}
