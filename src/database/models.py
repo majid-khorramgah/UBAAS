@@ -538,3 +538,5 @@ from src.database.track_assignment_models import TrackAssignmentDecision  # noqa
 from src.database.track_edit_models import TrackEditOperation, TrackEditEventMove  # noqa: E402,F401
 
 from src.database.bounding_box_models import ResearchBoundingBox, BoundingBoxRevision  # noqa: E402,F401
+
+from src.database.track_state_models import ResearchTrackState  # noqa: E402,F401

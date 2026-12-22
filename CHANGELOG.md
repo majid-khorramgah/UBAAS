@@ -446,3 +446,8 @@ Phase 9.9.3 adds descriptive metrics for retained local continuity proposals: pr
 ### Phase 10.5 — Manual Bounding Box Creation and Correction
 
 Research geometry service, revision journal and migration 1050a1e00001 added. Original detection/tracking data unchanged. CFR frame validation: 26 tests passed locally; PostgreSQL and full regression pending. Split/merge with saved geometry is blocked pending explicit transfer support. See docs/MANUAL_BOUNDING_BOX.md and docs/verification/PHASE_10_5.md.
+
+## Phase 10.6
+
+- Added researcher-approved Track state intervals and history, optimistic revision checks, and conservative Track edit guards.
+- PostgreSQL acceptance pending; 22 validation tests passed.

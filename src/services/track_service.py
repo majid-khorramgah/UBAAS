@@ -241,6 +241,9 @@ class TrackService:
                         raise TrackIntervalConflict("Track interval would exclude a linked event.")
                     if session.scalar(select(ResearchBoundingBox.id).where(ResearchBoundingBox.track_id == track.id, or_(ResearchBoundingBox.timestamp < start, ResearchBoundingBox.timestamp > end)).limit(1)) is not None:
                         raise TrackIntervalConflict("Track interval would exclude research geometry.")
+                    from src.database.models import ResearchTrackState
+                    if session.scalar(select(ResearchTrackState.id).where(ResearchTrackState.track_id == track.id, or_(ResearchTrackState.start_time < start, ResearchTrackState.end_time > end)).limit(1)) is not None:
+                        raise TrackIntervalConflict("Track interval would exclude research state history.")
                     track.start_time, track.end_time = start, end
                 if code_changed:
                     track.track_code = track_code
