@@ -141,3 +141,6 @@ __all__ += ["UnifiedRevisionService", "UnifiedRevisionEntry", "UnifiedRevisionPa
 
 from src.services.track_integrity_service import TrackIntegrityService, TrackIntegrityReport, TrackIntegrityFinding
 __all__ += ["TrackIntegrityService", "TrackIntegrityReport", "TrackIntegrityFinding"]
+
+from src.services.trajectory_calculation_service import TrajectoryCalculationService, TrajectoryCalculationReport
+__all__ += ["TrajectoryCalculationService", "TrajectoryCalculationReport"]
