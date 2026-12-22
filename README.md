@@ -2704,3 +2704,8 @@ Verification: 14 dedicated synthetic tests passed in the Linux environment. Full
 ## Phase 9.9.1 — Evaluation Architecture
 
 Added immutable scoped reference pairs and read-only confusion counts for retained local continuity proposals. Uncertain and unlabelled predictions remain separate. Eight dedicated tests passed locally; full regression pending. No dependency or migration changes. See docs/REID_EVALUATION.md and docs/verification/PHASE_9_9_1.md.
+
+
+## Phase 9.9.2 — Reference Dataset and Ground Truth
+
+Phase 9.9.2 adds strict schema-version-1 JSON loading for local track continuity references. Each file has a reference ID, video ID, tracking session ID, annotation source, version and ordered labelled pairs. Labels are positive, negative or uncertain; unlabelled pairs are omitted. Duplicate JSON keys, duplicate directed pairs, invalid IDs and unknown fields are rejected. SHA-256 fingerprints original bytes, not annotation authenticity. Input is limited to 16 MiB. The example is synthetic. Annotation independence and track existence require researcher verification. No database or dependency changes.
