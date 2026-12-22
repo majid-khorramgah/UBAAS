@@ -2912,3 +2912,15 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Local tests: 50 dedicated passed (2.81 s), 810 combined passed (20.21 s), **2994 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (80.80 s)** full regression. One unrelated AnyIO deprecation warning. Alembic check clean. Static and frame-background widget renders inspected locally. Expected Windows collection with all previously enabled checkpoints: 2995.
 - No migration, requirements or checkpoint changes; head remains 1110a1e00001. See docs/TRAJECTORY_VISUALISATION.md and docs/verification/PHASE_11_4.md. Dense label collision avoidance and large-video performance benchmarking remain future work.
 - Next: Phase 11.5 — Point editing and deletion.
+
+
+## Phase 11.5 — Point Editing and Deletion (2026-12-22)
+
+- Researcher confirmed Phase 11.4 on Windows: 50 dedicated tests (19.24 s), 810 combined (106.64 s), **2995 passed, 0 skipped, 0 failed (336.64 s)** full regression; Git clean at e10e098.
+- Added researcher-approved TrajectoryPointEditService for stored manual points and explicitly accepted evidence centres, moving coordinates without changing frame/time, logical deletion and point restoration. One point per Track/frame including inactive points; active and consumed Track checks, scoped reads, and optimistic Track/trajectory/point revisions with ordered PostgreSQL row locks.
+- Raw tracking observations, research boxes, Subject links and events are not overwritten. New evidence-backed points must match a current approved box or completed nominal tracking/detection evidence exactly. Moving a source-backed point changes its current source to manual while the before/after journal preserves provenance and references.
+- Added trajectory_point_revisions (migration 1150a1e00001) with actor, reason, operation, snapshots, revision tokens and deferred evidence FKs. Legacy trajectory data is retained without fabricated history; populated journal downgrade is blocked.
+- Added Qt integration helpers for original-image coordinate mapping, visible stored-vertex selection and stale-scene checks. The final mouse-drag editor and revision/recovery UI are not yet integrated.
+- Dedicated tests: 30 passed; related tests: 840 passed. Migration upgrade/empty downgrade/re-upgrade and populated downgrade protection verified with real PostgreSQL. No new dependencies or checkpoint changes. See docs/TRAJECTORY_POINT_EDITING.md and docs/verification/PHASE_11_5.md.
+- Full local regression: **3024 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (80.59 s)**. Expected Windows with all previously enabled checkpoints: 3025 passed. Alembic check clean after the full suite.
+- Next: Phase 11.6 — Trajectory revision and recovery.
