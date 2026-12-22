@@ -132,6 +132,29 @@ class BehaviouralEventRepository:
 
         return list(self.session.scalars(statement).all())
 
+    def _lock_event_for_change(self, event_id, *, target_track_id=None):
+        """Track(s) in ascending ID order, then event; reject stale observed link.
+
+        The split/merge service locks source Tracks before moving their events.
+        Re-read the event under lock after acquiring Track locks so a concurrent
+        topology change cannot cause an edit to silently target a replacement.
+        """
+        observed = self.session.execute(select(BehaviouralEvent.track_id).where(
+            BehaviouralEvent.id == event_id)).one_or_none()
+        if observed is None:
+            return None
+        old_track_id = observed[0]
+        repo = TrackRepository(self.session)
+        track_ids = {v for v in (old_track_id, target_track_id) if v is not None}
+        for tid in sorted(track_ids):
+            repo.lock_track(tid)
+        event = self.session.scalar(select(BehaviouralEvent).where(
+            BehaviouralEvent.id == event_id
+        ).with_for_update().execution_options(populate_existing=True))
+        if event is not None and event.track_id != old_track_id:
+            raise ValueError("Event track link changed; reload before editing.")
+        return event
+
     def update(
         self,
         event_id: int,
@@ -150,17 +173,14 @@ class BehaviouralEventRepository:
             "notes",
         }
 
-        # Serialize concurrent changes to the same event. Metadata-only
-        # historical reviews do not require an active Track.
-        event = self.session.scalar(select(BehaviouralEvent).where(
-            BehaviouralEvent.id == event_id
-        ).with_for_update().execution_options(populate_existing=True))
-        if event is None:
-            return None
-
         for field in fields:
             if field not in allowed_fields:
                 raise ValueError(f"Field '{field}' cannot be updated.")
+
+        event = self._lock_event_for_change(event_id, target_track_id=fields.get("track_id"))
+        if event is None:
+            return None
+
         if any(field in fields and fields[field] != getattr(event, field)
                for field in ("track_id", "subject_id", "start_time", "end_time")):
             self._validate_track_interval(
@@ -177,7 +197,7 @@ class BehaviouralEventRepository:
 
     def delete(self, event_id: int) -> bool:
 
-        event = self.get_by_id(event_id)
+        event = self._lock_event_for_change(event_id)
 
         if event is None:
             return False

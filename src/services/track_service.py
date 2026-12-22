@@ -269,6 +269,8 @@ class TrackService:
             _, track = self._locked(session, project_id, video_id, track_id, expected_revision)
             if track.is_active:
                 raise TrackStateError("Track is already active.")
+            if TrackRepository(session).is_consumed(track.id):
+                raise TrackStateError("Track was consumed by an approved split/merge; ordinary restoration is not allowed.")
             self._advance(track)
             track.is_active = True
             track.archived_at = None

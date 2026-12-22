@@ -2,7 +2,7 @@
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, Video
+from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, TrackEditOperation, Video
 from src.database.repositories.subject_repository import SubjectRepository
 
 
@@ -37,6 +37,21 @@ class TrackRepository:
         return self.session.scalar(select(TrackAssignmentDecision.id).where(
             TrackAssignmentDecision.track_id == track_id
         ).limit(1)) is not None
+
+    def is_consumed(self, track_id: int) -> bool:
+        """Approved source Tracks cannot be normally restored or deleted."""
+        return self.session.scalar(select(TrackEditOperation.id).where(or_(
+            TrackEditOperation.source_first_id == track_id,
+            TrackEditOperation.source_second_id == track_id,
+        )).limit(1)) is not None
+
+    def has_edit_history(self, track_id: int) -> bool:
+        return self.session.scalar(select(TrackEditOperation.id).where(or_(
+            TrackEditOperation.source_first_id == track_id,
+            TrackEditOperation.source_second_id == track_id,
+            TrackEditOperation.result_first_id == track_id,
+            TrackEditOperation.result_second_id == track_id,
+        )).limit(1)) is not None
 
     def create(
         self,
@@ -124,7 +139,7 @@ class TrackRepository:
                 raise ValueError("Cannot change the subject of an archived track.")
             if track.revision == 2**63 - 1:
                 raise ValueError("Track revision limit reached.")
-            if self.has_assignment_history(track.id):
+            if self.has_assignment_history(track.id) or self.has_edit_history(track.id):
                 raise ValueError("Use TrackService for researcher-approved assignment changes.")
             self._require_active_target(track.video_id, subject_id)
             if subject_id is not None:
@@ -144,7 +159,7 @@ class TrackRepository:
         if track is None:
             return False
 
-        if self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
+        if self.has_edit_history(track.id) or self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
             select(BehaviouralEvent.id).where(BehaviouralEvent.track_id == track_id).limit(1)
         ) is not None:
             raise ValueError("Cannot delete a linked, referenced or reviewed track; archive instead.")

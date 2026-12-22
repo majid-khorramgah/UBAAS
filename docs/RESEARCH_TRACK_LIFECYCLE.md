@@ -163,3 +163,14 @@ and Detachment](TRACK_SUBJECT_ASSIGNMENT.md) for confirmation, event
 conflict rules, journal persistence and limitations. Earlier creation of
 unassigned Tracks, interval editing, archive/restore and revision semantics
 remain unchanged.
+
+
+## Phase 10.4 extension — consumed Tracks
+
+TrackEditService implements explicit split/merge with new manual Tracks and
+the previous Tracks archived as consumed. Linked events move with a recorded
+original/new Track relationship when compatible; incompatible events block
+the entire edit. Ordinary restoration of a consumed source and legacy
+hard deletion of topology participants are blocked, while ordinary
+archive/restore remains available for non-consumed results.
+See [Track Split and Approved Merge](TRACK_SPLIT_MERGE.md).

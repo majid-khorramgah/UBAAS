@@ -102,3 +102,12 @@ __all__ += [
 
 from src.services.track_service import TrackAssignmentConflict, TrackAssignmentSnapshot
 __all__ += ["TrackAssignmentConflict", "TrackAssignmentSnapshot"]
+
+from src.services.track_edit_service import (
+    TrackEditService, TrackEditConflict, TrackEditResult, TrackEditSnapshot,
+    TrackEditEventMoveSnapshot,
+)
+__all__ += [
+    "TrackEditService", "TrackEditConflict", "TrackEditResult", "TrackEditSnapshot",
+    "TrackEditEventMoveSnapshot",
+]

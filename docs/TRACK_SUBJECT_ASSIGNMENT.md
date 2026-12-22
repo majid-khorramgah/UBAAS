@@ -177,3 +177,18 @@ See `docs/verification/PHASE_10_3.md` for actual local test results and
 researcher-confirmed baseline.
 
 Next: Phase 10.4 — Track Split and Approved Merge.
+
+
+## Phase 10.4 extension — topology edits
+
+TrackEditService now supports explicit split/merge, preserving the source
+Subject IDs and prior approval history. Outputs inherit the source's current
+Subject only when active and same-project (or null), and merge requires equal
+current assignments. Inheritance is recorded in the topology journal rather
+than fake assignment decisions; subsequent changes use TrackService.
+Before moving compatible events, Phase 10.4 acquires row locks on the
+source Tracks in ascending ID order, then the inherited Subject and events.
+EventRepository update/delete now locks old/proposed Track IDs first,
+then the event, replacing the event-first lock order described for Phase 10.3.
+This serializes event movement and ordinary event edits. For full rules,
+see [Track Split and Approved Merge](TRACK_SPLIT_MERGE.md).
