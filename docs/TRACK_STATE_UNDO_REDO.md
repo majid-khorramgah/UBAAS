@@ -21,3 +21,8 @@ outside this package. No raw tracking or Subject ID changes are performed.
 
 Migration 1071a1e00001 follows 1070a1e00001; downgrade refuses if compensation
 history exists. PostgreSQL integration and full regression require local verification.
+
+
+## Phase 10.7 Part 5 integration
+
+See [Unified revision history](UNIFIED_REVISION_HISTORY.md) for the common read API and explicit domain-selected compensation gateway. Existing domain rules remain unchanged.

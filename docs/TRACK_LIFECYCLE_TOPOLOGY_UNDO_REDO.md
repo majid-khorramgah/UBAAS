@@ -94,3 +94,8 @@ existing rows and operations. Empty journals can be downgraded; populated
 journals block downgrade to preserve provenance. No additional dependencies.
 Unified cross-domain revision history, global undo and GUI controls are not
 included in this phase.
+
+
+## Phase 10.7 Part 5 integration
+
+See [Unified revision history](UNIFIED_REVISION_HISTORY.md) for the common read API and explicit domain-selected compensation gateway. Existing domain rules remain unchanged.

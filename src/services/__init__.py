@@ -133,3 +133,8 @@ from src.services.track_lifecycle_revision_service import TrackLifecycleRevision
 from src.services.track_topology_revision_service import TrackTopologyRevisionService, TopologyRevisionSnapshot
 __all__ += ["TrackLifecycleRevisionService", "LifecycleRevisionSnapshot",
             "TrackTopologyRevisionService", "TopologyRevisionSnapshot"]
+
+from src.services.unified_revision_service import (
+    UnifiedRevisionService, UnifiedRevisionEntry, UnifiedRevisionPage, RevisionCursor,
+)
+__all__ += ["UnifiedRevisionService", "UnifiedRevisionEntry", "UnifiedRevisionPage", "RevisionCursor"]

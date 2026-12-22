@@ -111,3 +111,8 @@ history paging is provided for inspection, not for bounded replay. This is an
 independent assignment stack, not a global chronological undo engine. Lifecycle
 and split/merge compensation, unified history, and GUI controls are not included
 in this phase. No new dependencies or pretrained weights.
+
+
+## Phase 10.7 Part 5 integration
+
+See [Unified revision history](UNIFIED_REVISION_HISTORY.md) for the common read API and explicit domain-selected compensation gateway. Existing domain rules remain unchanged.

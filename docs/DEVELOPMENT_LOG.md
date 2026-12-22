@@ -716,3 +716,12 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - See docs/TRACK_LIFECYCLE_TOPOLOGY_UNDO_REDO.md and docs/verification/PHASE_10_7_PART4.md. Geometry/state transfer, arbitrary event reassignment and unified cross-domain undo remain outside this phase.
 
 - Local full regression: 2681 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (62.46 s). Dedicated suite: 17 passed. Empty downgrade/re-upgrade, populated downgrade guard and Alembic metadata check passed. Expected Windows collection with all previously enabled checkpoints: 2682.
+
+## Phase 10.7 Part 5 — Unified revision history and integration testing (2026-12-22)
+
+- Researcher confirmed Phase 10.7 Part 4: 17 dedicated tests, 2682 full-suite tests passed, zero skips or failures, Alembic check clean; commit 00ef9c0.
+- Added UnifiedRevisionService: one project/video-scoped, optionally Track/domain-filtered history projection across eight original journal streams (geometry, state, assignment, lifecycle and topology). Keyset pagination, stable timestamp/journal/ID ordering, immutable entries and JSON-compatible serialization; no duplicated journal or invented historical revision tokens.
+- Explicit domain-selected undo/redo gateway delegates to existing transactional services and requires researcher approval and current entity revision tokens. Existing domain safety rules remain authoritative. Display chronology is not a global undo stack; cross-domain automatic rollback/rebase is intentionally not implemented.
+- Added integration tests covering all domains, pagination, scope, serialization, validation and conflict preservation. No new dependencies or database migrations: head remains 1073a1e00001.
+- See docs/UNIFIED_REVISION_HISTORY.md and docs/verification/PHASE_10_7_PART5.md.
+- Local verification: 29 dedicated tests passed, 448 related tests passed, full regression 2710 passed and 1 existing optional trusted OSNet checkpoint skip (76.99 s), zero failures. Alembic check clean. Expected Windows collection with all previously enabled checkpoints: 2711.
