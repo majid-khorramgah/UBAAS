@@ -28,7 +28,7 @@ class BoundingBoxRevision(Base):
     __tablename__ = 'bounding_box_revisions'
     __table_args__ = (
         UniqueConstraint('box_id', 'revision', name='uq_box_history_revision'),
-        CheckConstraint("revision >= 1 AND operation IN ('create','correct','delete','restore')", name='ck_box_history_operation'),
+        CheckConstraint("revision >= 1 AND operation IN ('create','correct','delete','restore','undo','redo')", name='ck_box_history_operation'),
     )
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     box_id: Mapped[int] = mapped_column(ForeignKey('research_bounding_boxes.id', ondelete='CASCADE'), index=True)

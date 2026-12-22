@@ -687,3 +687,7 @@ Research geometry service, revision journal and migration 1050a1e00001 added. Or
 ## Phase 10.6
 
 Baseline: 2560 tests passed on researcher workstation. Added independent visibility and continuity state decisions. See verification/PHASE_10_6.md for pending integration checks.
+
+
+### Phase 10.7 — Bounding box revision undo/redo (partial)
+Persistent compensating box revisions with optimistic concurrency and redo branch invalidation. Other research operations are not yet reversible. PostgreSQL and full regression acceptance pending. See docs/REVISION_UNDO_REDO.md.

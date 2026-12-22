@@ -117,3 +117,6 @@ __all__ += ['BoundingBoxService', 'BoundingBoxSnapshot']
 
 from src.services.track_state_service import TrackStateService, TrackStateSnapshot
 __all__ += ['TrackStateService', 'TrackStateSnapshot']
+
+from src.services.revision_service import RevisionService
+__all__ += ["RevisionService"]

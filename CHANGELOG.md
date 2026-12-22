@@ -451,3 +451,7 @@ Research geometry service, revision journal and migration 1050a1e00001 added. Or
 
 - Added researcher-approved Track state intervals and history, optimistic revision checks, and conservative Track edit guards.
 - PostgreSQL acceptance pending; 22 validation tests passed.
+
+
+### Phase 10.7 — Bounding box revision undo/redo (partial)
+Persistent compensating box revisions with optimistic concurrency and redo branch invalidation. Other research operations are not yet reversible. PostgreSQL and full regression acceptance pending. See docs/REVISION_UNDO_REDO.md.
