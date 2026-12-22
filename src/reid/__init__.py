@@ -53,3 +53,11 @@ from .ranking_evaluation import (RANKING_EVALUATION_PROTOCOL, RankingAtK,
                                  CandidateRankingEvaluation, evaluate_candidate_ranking)
 __all__ += ['RANKING_EVALUATION_PROTOCOL', 'RankingAtK',
             'CandidateRankingEvaluation', 'evaluate_candidate_ranking']
+
+from .policy_evaluation import (POLICY_EVALUATION_PROTOCOL, PolicyEvaluationCase,
+                                PolicyCaseMetadata, CasePolicyEvaluation, MacroMetric,
+                                PolicyTrial, PolicyEvaluationReport, build_candidate_policy_grid,
+                                evaluate_candidate_policies, select_candidate_policy)
+__all__ += ['POLICY_EVALUATION_PROTOCOL', 'PolicyEvaluationCase', 'PolicyCaseMetadata',
+            'CasePolicyEvaluation', 'MacroMetric', 'PolicyTrial', 'PolicyEvaluationReport',
+            'build_candidate_policy_grid', 'evaluate_candidate_policies', 'select_candidate_policy']

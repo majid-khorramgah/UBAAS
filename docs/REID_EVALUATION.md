@@ -11,3 +11,8 @@ Phase 9.9.3 adds descriptive metrics for retained local continuity proposals: pr
 ## Phase 9.9.4: Candidate ranking
 
 See [REID_RANKING_EVALUATION.md](REID_RANKING_EVALUATION.md) for the versioned retained-queue ranking protocol, Top-K cutoffs, judged precision, recall, uncertainty bounds, coverage, empty scope requirements and limitations. Unknown labels occupy their original ranks. This is a separate read-only evaluation API; existing confusion counts and metric definitions are unchanged.
+
+
+## Phase 9.9.5: Threshold and policy evaluation
+
+See [REID_POLICY_EVALUATION.md](REID_POLICY_EVALUATION.md) for bounded development/validation-only policy comparisons on fixed reference and span sets, pooled/macro metrics, per-video ranking, conservative precision bounds, budget controls, provenance fingerprints and optional explicit selection criteria. The evaluator never applies or approves a policy. Existing metrics and ranking definitions are unchanged.
