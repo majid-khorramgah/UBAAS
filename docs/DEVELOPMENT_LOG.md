@@ -517,3 +517,8 @@ Phase 8.5 (initial): bounded grid search over saved detections, fixed-camera Byt
 ## Phase 9.3 — Frame Appearance Feature Extraction
 
 Added frame-local detection-associated appearance extraction with original detector crops, configurable quality filters, skip diagnostics and provenance validation. No automatic identity assignment. See `docs/REID_APPEARANCE_EXTRACTION.md` and `docs/verification/PHASE_9_3.md`.
+
+
+## Phase 9.4 — Track Appearance Gallery
+
+Added bounded in-memory appearance galleries scoped by video, tracking session and tracker ID, with single-model validation, atomic batch insertion, duplicate handling and explicit removal. Defaults: 20 samples per track, 10000 tracks. No identity assignment or persistence. See `docs/REID_APPEARANCE_GALLERY.md` and `docs/verification/PHASE_9_4.md`.

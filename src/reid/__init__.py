@@ -9,3 +9,6 @@ __all__ += ['OSNetConfig', 'OSNetExtractor']
 
 from .extraction import ExtractionPolicy, SkippedObservation, FrameAppearanceResult, extract_frame_appearance
 __all__ += ['ExtractionPolicy', 'SkippedObservation', 'FrameAppearanceResult', 'extract_frame_appearance']
+
+from .gallery import AppearanceGallery, TrackKey
+__all__ += ['AppearanceGallery', 'TrackKey']
