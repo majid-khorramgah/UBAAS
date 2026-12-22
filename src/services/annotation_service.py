@@ -156,84 +156,33 @@ class AnnotationService:
         # 4. Validate confidence
         self._validate_confidence(confidence)
 
-        # 5. Validate subject
-        subject = None
+        # 5. Lock and validate Track first: serialize archive and interval
+        # changes with new annotations, and use Track -> Subject lock order.
+        track = None
+        if track_id is not None:
+            track = self.track_repository.lock_track(track_id)
+            if track is None:
+                raise EntityNotFoundError(f"Track {track_id} does not exist.")
+            if track.video_id != video.id:
+                raise InvalidAnnotationError("Track must belong to the selected video.")
+            if not track.is_active:
+                raise InvalidAnnotationError("Archived tracks cannot be used for new annotations.")
+            if start_time < track.start_time or end_time > track.end_time:
+                raise InvalidAnnotationError("Annotation must be within the track interval.")
+            if track.subject_id is not None:
+                if subject_id is not None and subject_id != track.subject_id:
+                    raise InvalidAnnotationError("Track is already assigned to another subject.")
+                subject_id = track.subject_id
 
+        # 6. Validate explicit or inferred subject once, after locking Track.
         if subject_id is not None:
             subject = self.subject_repository.lock_subject(subject_id)
-
             if subject is None:
-                raise EntityNotFoundError(
-                    f"Subject {subject_id} does not exist."
-                )
-
+                raise EntityNotFoundError(f"Subject {subject_id} does not exist.")
             if subject.project_id != video.project_id:
-                raise InvalidAnnotationError(
-                    "Subject and video must belong "
-                    "to the same project."
-                )
+                raise InvalidAnnotationError("Subject and video must belong to the same project.")
             if not subject.is_active:
-                raise InvalidAnnotationError(
-                    "Archived subjects cannot be used for new annotations."
-                )
-
-        # 6. Validate track
-        track = None
-
-        if track_id is not None:
-            track = self.track_repository.get_by_id(track_id)
-
-            if track is None:
-                raise EntityNotFoundError(
-                    f"Track {track_id} does not exist."
-                )
-
-            if track.video_id != video.id:
-                raise InvalidAnnotationError(
-                    "Track must belong to the selected video."
-                )
-
-            # Annotation must be inside the track interval.
-            if (
-                start_time < track.start_time
-                or end_time > track.end_time
-            ):
-                raise InvalidAnnotationError(
-                    "Annotation must be within the track interval."
-                )
-
-            # Validate the subject already assigned to this track.
-            if track.subject_id is not None:
-                if subject_id is not None and track.subject_id != subject_id:
-                    raise InvalidAnnotationError(
-                        "Track is already assigned to another subject."
-                    )
-                track_subject = (
-                    self.subject_repository.lock_subject(
-                        track.subject_id
-                    )
-                )
-
-                if track_subject is None:
-                    raise EntityNotFoundError(
-                        "The subject assigned to this track "
-                        "does not exist."
-                    )
-
-                if track_subject.project_id != video.project_id:
-                    raise InvalidAnnotationError(
-                        "Track subject and video must belong "
-                        "to the same project."
-                    )
-
-                if not track_subject.is_active:
-                    raise InvalidAnnotationError(
-                        "Archived subjects cannot be used for new annotations."
-                    )
-
-                if subject_id is None:
-                    subject_id = track.subject_id
-
+                raise InvalidAnnotationError("Archived subjects cannot be used for new annotations.")
 
         # 7. Validate spatial segment
         if segment_id is not None:

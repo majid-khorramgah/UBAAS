@@ -247,6 +247,13 @@ class Track(Base, TimestampMixin):
             "start_time >= 0 AND end_time >= start_time",
             name="ck_track_time_range",
         ),
+        CheckConstraint("revision >= 1", name="ck_track_revision_positive"),
+        CheckConstraint(
+            "(is_active AND archived_at IS NULL AND archive_reason IS NULL) OR "
+            "(NOT is_active AND archived_at IS NOT NULL AND archive_reason IS NOT NULL "
+            "AND length(btrim(archive_reason)) > 0)",
+            name="ck_track_archive_state",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -282,6 +289,15 @@ class Track(Base, TimestampMixin):
     is_manual: Mapped[bool] = mapped_column(
         Boolean, default=True, nullable=False
     )
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, server_default=text("true"), nullable=False,
+    )
+    revision: Mapped[int] = mapped_column(
+        BigInteger, server_default=text("1"), nullable=False,
+    )
+    archived_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    archive_reason: Mapped[Optional[str]] = mapped_column(String(500))
 
     video: Mapped["Video"] = relationship(
         back_populates="tracks"
@@ -376,6 +392,7 @@ class BehaviouralEvent(Base, TimestampMixin):
     track_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("tracks.id", ondelete="SET NULL"),
         nullable=True,
+        index=True,
     )
 
     behaviour_category_id: Mapped[int] = mapped_column(

@@ -1,8 +1,11 @@
 
+import math
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from src.database.models import BehaviouralEvent
+from src.database.repositories.track_repository import TrackRepository
 
 
 class BehaviouralEventRepository:
@@ -10,6 +13,26 @@ class BehaviouralEventRepository:
 
     def __init__(self, session: Session):
         self.session = session
+
+    def _validate_track_interval(self, track_id, video_id, start_time, end_time):
+        if track_id is None:
+            return
+        track = TrackRepository(self.session).lock_track(track_id)
+        if track is None:
+            # Preserve existing FK error behavior for nonexistent Track IDs.
+            return
+        if not track.is_active:
+            raise ValueError("Archived tracks cannot be used for new or changed event links.")
+        if track.video_id != video_id:
+            raise ValueError("Event and track must belong to the same video.")
+        try:
+            valid = all(type(x) in (int, float) and math.isfinite(x)
+                        for x in (start_time, end_time, track.start_time, track.end_time))
+        except (OverflowError, ValueError):
+            valid = False
+        if (not valid or start_time < 0 or end_time < start_time
+                or start_time < track.start_time or end_time > track.end_time):
+            raise ValueError("Event must be within the finite track interval.")
 
     def create(
         self,
@@ -26,6 +49,7 @@ class BehaviouralEventRepository:
         notes: str | None = None,
     ) -> BehaviouralEvent:
 
+        self._validate_track_interval(track_id, video_id, start_time, end_time)
         event = BehaviouralEvent(
             project_id=project_id,
             video_id=video_id,
@@ -117,17 +141,24 @@ class BehaviouralEventRepository:
             "notes",
         }
 
-        event = self.get_by_id(event_id)
-
+        # Serialize concurrent changes to the same event. Metadata-only
+        # historical reviews do not require an active Track.
+        event = self.session.scalar(select(BehaviouralEvent).where(
+            BehaviouralEvent.id == event_id
+        ).with_for_update().execution_options(populate_existing=True))
         if event is None:
             return None
 
-        for field, value in fields.items():
+        for field in fields:
             if field not in allowed_fields:
-                raise ValueError(
-                    f"Field '{field}' cannot be updated."
-                )
-
+                raise ValueError(f"Field '{field}' cannot be updated.")
+        if any(field in fields and fields[field] != getattr(event, field)
+               for field in ("track_id", "start_time", "end_time")):
+            self._validate_track_interval(
+                fields.get("track_id", event.track_id), event.video_id,
+                fields.get("start_time", event.start_time), fields.get("end_time", event.end_time),
+            )
+        for field, value in fields.items():
             setattr(event, field, value)
 
         self.session.flush()

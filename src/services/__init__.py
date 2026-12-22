@@ -90,3 +90,12 @@ __all__ += [
     "SubjectService", "SubjectSnapshot", "DuplicateSubjectCodeError",
     "SubjectRevisionConflict", "SubjectStateError",
 ]
+
+from src.services.track_service import (
+    TrackService, TrackSnapshot, DuplicateTrackCodeError,
+    TrackRevisionConflict, TrackStateError, TrackIntervalConflict,
+)
+__all__ += [
+    "TrackService", "TrackSnapshot", "DuplicateTrackCodeError",
+    "TrackRevisionConflict", "TrackStateError", "TrackIntervalConflict",
+]
