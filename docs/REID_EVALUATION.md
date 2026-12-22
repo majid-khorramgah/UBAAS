@@ -36,3 +36,14 @@ The service materializes the complete original source slice and requires
 exact queue replay. Reports add database-local source provenance while
 preserving standalone export compatibility. Reviewer decisions are not
 ground truth. The service performs no database writes or identity matching.
+
+
+## Phase 9.9.9: Phase acceptance
+
+See [REID_PHASE_ACCEPTANCE.md](REID_PHASE_ACCEPTANCE.md) for engineering
+acceptance across native OSNet export, appearance extraction, gallery,
+matching, independent continuity review/persistence, evaluation and export.
+The JUnit evidence audit separates required software checks, genuine
+checkpoint verification and research validation. Phase acceptance does not
+claim real-data Re-ID accuracy, automatic identity linking or appearance/
+geometry fusion.

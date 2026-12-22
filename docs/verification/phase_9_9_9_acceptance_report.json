@@ -1,0 +1,34 @@
+{
+  "checkpoint_verification": "pending",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 2190,
+    "skipped": 1,
+    "tests": 2191
+  },
+  "failed_or_errored": [],
+  "junit_sha256": "74ae7dd5ddf1fb0572845ffd691d4911d4a805771cc42e8a29b0840f8446cbb1",
+  "minimum_collection": 2170,
+  "missing_required_tests": [],
+  "nonpassing_workflow_tests": [],
+  "passed_checkpoints": [
+    "test_botsort_tracker::test_real_yolo_and_real_botsort",
+    "test_bytetrack_tracker::test_real_yolo_and_real_bytetrack",
+    "test_detection_persistence_service::test_real_checkpoint_single_frame_persistence",
+    "test_tracking_service::test_real_yolo_detection_to_tracking_service",
+    "test_video_detection_pipeline::test_real_yolo_sampled_video_to_database",
+    "test_yolo_integration::test_real_checkpoint_image",
+    "test_yolo_integration::test_real_checkpoint_video"
+  ],
+  "pending_checkpoints": [
+    {
+      "reason": "Set both UBAAS_OSNET_WEIGHTS and UBAAS_OSNET_WEIGHTS_SHA256 to verify a trusted pretrained checkpoint",
+      "test": "test_reid_osnet_export::test_pretrained_osnet_opt_in"
+    }
+  ],
+  "research_validation": "not_assessed",
+  "schema_version": 1,
+  "software_acceptance": "passed",
+  "unexpected_skips": []
+}
