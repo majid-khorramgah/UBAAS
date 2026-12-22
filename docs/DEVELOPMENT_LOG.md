@@ -725,3 +725,13 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Added integration tests covering all domains, pagination, scope, serialization, validation and conflict preservation. No new dependencies or database migrations: head remains 1073a1e00001.
 - See docs/UNIFIED_REVISION_HISTORY.md and docs/verification/PHASE_10_7_PART5.md.
 - Local verification: 29 dedicated tests passed, 448 related tests passed, full regression 2710 passed and 1 existing optional trusted OSNet checkpoint skip (76.99 s), zero failures. Alembic check clean. Expected Windows collection with all previously enabled checkpoints: 2711.
+
+
+## Phase 10.8 — Research Track Management Integrity Tests (2026-12-22)
+
+- Researcher confirmed Phase 10.7 Part 5 on Windows: 29 dedicated tests (24.02 s), 448 related tests (94.63 s), and **2711 passed, 0 skipped, 0 failed (328.29 s)** in the full suite, with Alembic check clean and Git working tree clean (commit 2c764de).
+- Added read-only PostgreSQL repeatable-read TrackIntegrityService, immutable diagnostic report and JSON CLI (scripts.audit_research_tracks). The scoped audit checks Track/Subject and event integrity, manual geometry, state/assignment/lifecycle journal replay, split/merge provenance and shared revision consistency; it does not repair or mutate data.
+- Added 28 acceptance and integrity tests using the real PostgreSQL schema, covering a mixed research workflow, deliberate corruption, cross-video isolation, read-only snapshot, CLI, concurrent assignment versus annotation and protection of original detection/tracking/Re-ID evidence.
+- Local verification: 28 dedicated tests passed (4.24 s), 554 combined tests passed (17.74 s), full regression 2738 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (89.19 s); one unrelated AnyIO deprecation warning. Expected Windows collection with all previously enabled checkpoints: 2739.
+- Alembic metadata check clean; no schema, dependency, model or checkpoint changes. Head remains 1073a1e00001. See docs/RESEARCH_TRACK_MANAGEMENT_INTEGRITY.md and docs/verification/PHASE_10_8.md. Audit is diagnostic, not exhaustive or tamper-proof; scientific validation remains separate.
+- Next planned step: Phase 11.1 — Trajectory data models.

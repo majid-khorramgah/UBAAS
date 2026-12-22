@@ -138,3 +138,6 @@ from src.services.unified_revision_service import (
     UnifiedRevisionService, UnifiedRevisionEntry, UnifiedRevisionPage, RevisionCursor,
 )
 __all__ += ["UnifiedRevisionService", "UnifiedRevisionEntry", "UnifiedRevisionPage", "RevisionCursor"]
+
+from src.services.track_integrity_service import TrackIntegrityService, TrackIntegrityReport, TrackIntegrityFinding
+__all__ += ["TrackIntegrityService", "TrackIntegrityReport", "TrackIntegrityFinding"]
