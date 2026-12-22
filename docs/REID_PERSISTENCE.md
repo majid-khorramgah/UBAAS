@@ -145,3 +145,14 @@ controls/backups for operational protection.
 No actual manual identity linking, subject creation, biometric embedding
 storage, GUI, authentication layer, or research accuracy validation is part of
 this stage. Next: Phase 9.9 — Re-ID Evaluation.
+
+
+## Phase 9.9.8: Evaluation source
+
+`ReIDPersistenceService.load_evaluation_source(batch_id)` validates stored
+queue evidence/audit history, reads the source frame slice within the same
+transaction and returns immutable current endpoints, batch and source
+provenance. Use `ReIDEvaluationService` to require exact candidate replay
+and compute independent research metrics. The existing batch fingerprint
+does not prove every original observation was unchanged. See
+[REID_EVALUATION_SERVICE.md](REID_EVALUATION_SERVICE.md).

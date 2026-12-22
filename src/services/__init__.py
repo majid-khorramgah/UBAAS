@@ -77,3 +77,7 @@ from src.services.reid_persistence_service import (
     ReIDPersistenceService, ReIDPersistenceError, PersistedReviewSnapshot,
 )
 __all__ += ["ReIDPersistenceService", "ReIDPersistenceError", "PersistedReviewSnapshot"]
+
+from src.services.reid_persistence_service import PersistedEvaluationSource
+from src.services.reid_evaluation_service import ReIDEvaluationService
+__all__ += ["PersistedEvaluationSource", "ReIDEvaluationService"]

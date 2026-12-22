@@ -26,3 +26,13 @@ See [REID_ERROR_ANALYSIS.md](REID_ERROR_ANALYSIS.md) for directed-pair outcome d
 ## Phase 9.9.7: Evaluation reporting and export
 
 See [REID_EVALUATION_REPORTING.md](REID_EVALUATION_REPORTING.md) for versioned single-case reports and standalone multi-video policy exports, JSON/CSV schemas, optional pair diagnostics, no-overwrite export, byte budgets, manifest verification, explicit source-span schema and CLI. The report is read-only, does not calibrate on test data, and does not change existing metric definitions.
+
+
+## Phase 9.9.8: Evaluation service and integration
+
+See [REID_EVALUATION_SERVICE.md](REID_EVALUATION_SERVICE.md) for direct
+evaluation of persisted review batches against independent references.
+The service materializes the complete original source slice and requires
+exact queue replay. Reports add database-local source provenance while
+preserving standalone export compatibility. Reviewer decisions are not
+ground truth. The service performs no database writes or identity matching.

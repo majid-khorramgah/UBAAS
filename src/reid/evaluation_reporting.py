@@ -26,6 +26,36 @@ MAX_MANIFEST_BYTES = 64 * 1024
 
 
 @dataclass(frozen=True)
+class PersistedEvaluationProvenance:
+    """Database source identity; not a signature of original observations."""
+    batch_id: int
+    tracking_run_id: int
+    detection_run_id: int
+    project_id: int
+    video_id: int
+    tracking_session_id: str
+    first_frame: int
+    last_frame: int
+    frame_step: int
+    batch_fingerprint: str
+
+    def __post_init__(self):
+        ids = (self.batch_id, self.tracking_run_id, self.detection_run_id,
+               self.project_id, self.video_id, self.frame_step)
+        if (any(type(v) is not int or v < 1 for v in ids)
+                or type(self.first_frame) is not int or type(self.last_frame) is not int
+                or not 0 <= self.first_frame <= self.last_frame
+                or (self.last_frame - self.first_frame) % self.frame_step
+                or not _nonblank(self.tracking_session_id)
+                or not _digest_ok(self.batch_fingerprint)):
+            raise ValueError('Invalid persisted evaluation provenance')
+
+    @property
+    def scope(self) -> tuple[int, str]:
+        return self.video_id, self.tracking_session_id
+
+
+@dataclass(frozen=True)
 class ResearchEvaluationReport:
     experiment_id: str
     split: str
@@ -37,6 +67,7 @@ class ResearchEvaluationReport:
     errors: ErrorAnalysisReport
     policy_comparison: PolicyEvaluationReport | None
     protocol: str = EVALUATION_REPORT_PROTOCOL
+    persisted_source: PersistedEvaluationProvenance | None = None
 
 
 @dataclass(frozen=True)
@@ -181,6 +212,11 @@ def _single_csv(report, include_diagnostics):
         'uncertain_not_retained':e.uncertain_not_retained,
         'false_positives_with_alternatives':e.false_positives_with_alternatives,
     }
+    if report.persisted_source is not None:
+        source = asdict(report.persisted_source)
+        source.pop('video_id')
+        source.pop('tracking_session_id')
+        summary.update(source)
     files = {
         'summary.csv':_csv_bytes(tuple(summary), (summary,)),
         'ranking.csv':_csv_bytes(_RANKING, (_rank_row(x) for x in r.at_k)),
@@ -259,6 +295,10 @@ def _validate_single(report):
             or e.eligible_count!=r.eligible_count or e.omitted_candidate_count!=r.omitted_candidate_count
             or report.metrics!=calculate_evaluation_metrics(e.counts)):
         raise ValueError('Inconsistent research evaluation report')
+    source = report.persisted_source
+    if source is not None and (not isinstance(source, PersistedEvaluationProvenance)
+                               or source.scope != e.scope):
+        raise ValueError('Inconsistent persisted evaluation source')
     p=report.policy_comparison
     if p is not None:
         if (not isinstance(p,PolicyEvaluationReport) or p.protocol!=POLICY_EVALUATION_PROTOCOL
@@ -320,6 +360,9 @@ def export_evaluation_report(
         kind='single_case'
         comparison=report.policy_comparison
         data=asdict(report)
+        if report.persisted_source is None:
+            # Preserve byte-compatible standalone Phase 9.9.7 exports.
+            data.pop('persisted_source')
         if not include_diagnostics:
             data['errors'].pop('diagnostics')
         payloads=_single_csv(report,include_diagnostics)

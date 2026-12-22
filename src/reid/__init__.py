@@ -75,3 +75,6 @@ from .evaluation_reporting import (EVALUATION_REPORT_PROTOCOL, EXPORT_PROTOCOL,
 __all__ += ['EVALUATION_REPORT_PROTOCOL', 'EXPORT_PROTOCOL', 'ResearchEvaluationReport',
             'ExportFile', 'ExportManifest', 'build_research_evaluation_report',
             'export_evaluation_report', 'verify_evaluation_export']
+
+from .evaluation_reporting import PersistedEvaluationProvenance
+__all__ += ['PersistedEvaluationProvenance']

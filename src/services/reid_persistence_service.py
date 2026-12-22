@@ -9,11 +9,12 @@ from sqlalchemy.orm import Session
 
 from src.database.models import (
     DetectionFrame, DetectionRun, ReIDReviewBatch, ReIDReviewCandidate, ReIDReviewEvent,
-    TrackingFrame, TrackingObservationRecord, TrackingRun,
+    TrackingFrame, TrackingObservationRecord, TrackingRun, Video,
 )
 from src.database.repositories.tracking_repository import TrackingRepository, TrackingRunNotFoundError
 from src.reid import (
     CandidateBatch, CandidatePolicy, CandidateReviewQueue, ContinuityProposal,
+    PersistedEvaluationProvenance,
     RankedContinuityProposal, ReviewCase, ReviewEvent, ReviewSummary,
     TrackEndpoint, TrackKey, TrackSpan, generate_continuity_candidates,
 )
@@ -35,6 +36,14 @@ class PersistedReviewSnapshot:
     cases: tuple[ReviewCase, ...]
     history: tuple[ReviewEvent, ...]
     summary: ReviewSummary
+
+
+@dataclass(frozen=True)
+class PersistedEvaluationSource:
+    """Stored batch plus current source endpoints, materialized in one transaction."""
+    provenance: PersistedEvaluationProvenance
+    batch: CandidateBatch
+    spans: tuple[TrackSpan, ...]
 
 
 def _integer(value, label, minimum=1, maximum=2**63-1):
@@ -243,6 +252,41 @@ class ReIDPersistenceService:
             return PersistedReviewSnapshot(row.id, row.tracking_run_id, video_id,
                                            row.first_frame, row.last_frame, row.fingerprint,
                                            queue.batch, queue.cases(), queue.history(), queue.summary())
+
+    def load_evaluation_source(self, batch_id: int) -> PersistedEvaluationSource:
+        """Read and validate review history and collect the complete source slice.
+
+        The evaluation report builder must replay the candidate generator before
+        using these endpoints. Run-then-batch lock order matches batch creation.
+        Completed source data is immutable through the supported write services.
+        """
+        batch_id = _integer(batch_id, 'batch ID')
+        with self._session_factory() as session, session.begin():
+            run_id = session.scalar(select(ReIDReviewBatch.tracking_run_id).where(
+                ReIDReviewBatch.id == batch_id))
+            if run_id is None:
+                raise ReIDPersistenceError('Review batch not found')
+            try:
+                run = TrackingRepository(session).lock_run(run_id)
+            except TrackingRunNotFoundError as exc:
+                raise ReIDPersistenceError('Tracking run not found') from exc
+            row, video_id, queue = self._restore(session, batch_id)
+            if row.tracking_run_id != run.id:
+                raise ReIDPersistenceError('Review batch source changed')
+            if (row.first_frame < 0 or row.last_frame < row.first_frame
+                    or (row.last_frame-row.first_frame) % run.frame_step
+                    or (row.last_frame-row.first_frame)//run.frame_step + 1 > self.max_frames):
+                raise ReIDPersistenceError('Invalid frame step or slice exceeds frame budget')
+            project_id = session.scalar(select(Video.project_id).where(Video.id == video_id))
+            if project_id is None:
+                raise ReIDPersistenceError('Source video not found')
+            spans = self._collect(session, run, video_id, row.first_frame, row.last_frame,
+                                  queue.batch.policy.max_input_spans)
+            provenance = PersistedEvaluationProvenance(
+                row.id, run.id, run.detection_run_id, project_id, video_id,
+                run.tracking_session_id, row.first_frame, row.last_frame,
+                run.frame_step, row.fingerprint)
+            return PersistedEvaluationSource(provenance, queue.batch, spans)
 
     def review(self, batch_id: int, candidate_id: str, action, *, reviewer_id: str,
                reason: str, reviewed_at, expected_revision: int) -> ReviewCase:
