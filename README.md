@@ -2830,3 +2830,13 @@ Persistent compensating box revisions with optimistic concurrency and redo branc
 ## Phase 10.7 Part 2 — Track state undo/redo
 
 Append-only state compensation journal; per-Track undo/redo, overlap-aware effective state resolution, revision protection. PostgreSQL and full regression pending. See docs/TRACK_STATE_UNDO_REDO.md.
+
+
+## Phase 10.7 Part 3 — Track/Subject Assignment Undo/Redo (2026-12-22)
+
+- Researcher-confirmed Phase 10.7 Part 2: 2601 passing tests, no failures or skips; previous database revision 1071a1e00001.
+- Added TrackAssignmentRevisionService for explicit researcher-approved, per-Track LIFO undo/redo of assignment, reassignment and detachment. Original approval decisions remain unchanged. The shared Track revision is checked under lock; normal assignment after undo invalidates the redo branch without deleting journal entries.
+- New additive migration 1072a1e00001 creates track_assignment_revisions and a same-Track composite foreign key to original decisions. Each compensation stores its actual before/after Subject IDs, target decision, reviewer, reason, revision and timestamp; link update, revision and journal append are atomic.
+- Replayed history is checked before assignment edits. Active same-project target Subjects, linked event compatibility and archived/consumed Track protections remain enforced. Legacy/inherited assignments have no fabricated history. No raw tracker data, Re-ID proposals or behavioural annotations are modified.
+- See [Track assignment undo/redo](docs/TRACK_ASSIGNMENT_UNDO_REDO.md) and [verification](docs/verification/PHASE_10_7_PART3.md). No new dependencies or weights. Lifecycle/split/merge undo/redo and unified history remain future work.
+- Local verification: 64 dedicated tests passed (2.34 s); 490 related tests passed (21.90 s); full regression 2664 passed, 1 existing optional trusted OSNet checkpoint skip, zero failures (60.73 s). Real PostgreSQL predecessor migration, legacy assignment preservation, empty downgrade/re-upgrade, populated downgrade guard and Alembic check passed. Expected researcher Windows collection: 2665 tests; rerun with the previously configured genuine weights to confirm all pass.
