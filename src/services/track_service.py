@@ -334,6 +334,10 @@ class TrackService:
             _, track = self._locked(session, project_id, video_id, track_id, expected_revision)
             if not track.is_active:
                 raise TrackStateError("Restore archived track before changing assignment.")
+            # Validate the combined journal before appending a new decision.
+            # A new normal decision invalidates the redo branch during replay.
+            from src.services.track_assignment_revision_service import validated_assignment_history
+            validated_assignment_history(session, track)
             if track.subject_id != previous_subject_id:
                 raise TrackAssignmentConflict("Current subject differs from the expected assignment.")
             if new_subject_id is not None:

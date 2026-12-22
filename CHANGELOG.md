@@ -460,3 +460,12 @@ Persistent compensating box revisions with optimistic concurrency and redo branc
 ## Phase 10.7 Part 2 — Track state undo/redo
 
 Append-only state compensation journal; per-Track undo/redo, overlap-aware effective state resolution, revision protection. PostgreSQL and full regression pending. See docs/TRACK_STATE_UNDO_REDO.md.
+
+
+## Phase 10.7 Part 3 — Assignment undo/redo
+
+- Added `TrackAssignmentRevision`, migration `1072a1e00001`, validated assignment replay, immutable stack and compensation snapshots, and researcher-confirmed undo/redo.
+- Guarded ordinary approved assignment writes against inconsistent replay history; the existing corrupt-journal rollback regression now expects rejection before mutation instead of a later database constraint error.
+- Enforced scoped original target, stale revision, same-project active Subject, event compatibility and branch invalidation; added 64 dedicated tests. No dependencies changed.
+- Documented migration and downgrade guard, current limitations, and acceptance evidence.
+- Local verification: 64 dedicated tests passed (2.34 s); 490 related tests passed (21.90 s); full regression 2664 passed, 1 existing optional trusted OSNet checkpoint skip, zero failures (60.73 s). Real PostgreSQL predecessor migration, legacy assignment preservation, empty downgrade/re-upgrade, populated downgrade guard and Alembic check passed. Expected researcher Windows collection: 2665 tests; rerun with the previously configured genuine weights to confirm all pass.

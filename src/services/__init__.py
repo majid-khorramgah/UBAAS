@@ -123,3 +123,8 @@ __all__ += ["RevisionService"]
 
 from src.services.track_state_revision_service import TrackStateRevisionService, StateRevisionSnapshot
 __all__ += ['TrackStateRevisionService', 'StateRevisionSnapshot']
+
+from src.services.track_assignment_revision_service import (
+    TrackAssignmentRevisionService, AssignmentRevisionSnapshot, AssignmentStackSnapshot,
+)
+__all__ += ["TrackAssignmentRevisionService", "AssignmentRevisionSnapshot", "AssignmentStackSnapshot"]

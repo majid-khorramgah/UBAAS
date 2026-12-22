@@ -379,11 +379,11 @@ def test_journal_db_constraints(svc,case,values):
 
 def test_atomic_rollback_if_journal_insert_conflicts(svc,case):
     t=make(svc,case)
-    # Deliberate inconsistent admin insert to force journal constraint failure.
+    # Phase 10.7 Part 3 detects a future journal row before any live write.
     with SessionLocal.begin() as session:
         session.add(TrackAssignmentDecision(track_id=t.track_id,track_revision=2,
             previous_subject_id=None,new_subject_id=case["a"],operation="assign",reviewer_id="test",reason="fixture"))
-    with pytest.raises(IntegrityError):
+    with pytest.raises(ValidationError, match="assignment history revision"):
         assign(svc,t,case["a"])
     assert svc.get(*key(t))==t and len(history(svc,t))==1
 

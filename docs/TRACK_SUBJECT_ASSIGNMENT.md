@@ -192,3 +192,8 @@ EventRepository update/delete now locks old/proposed Track IDs first,
 then the event, replacing the event-first lock order described for Phase 10.3.
 This serializes event movement and ordinary event edits. For full rules,
 see [Track Split and Approved Merge](TRACK_SPLIT_MERGE.md).
+
+
+## Phase 10.7 Part 3 — assignment undo/redo
+
+Original decisions remain available via list_assignment_history. Researcher-approved compensations now use TrackAssignmentRevisionService and a separate journal. See [Track assignment undo/redo](TRACK_ASSIGNMENT_UNDO_REDO.md) for stack semantics, evidence constraints and migration.
