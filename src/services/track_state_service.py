@@ -64,12 +64,15 @@ class TrackStateService:
         with self._session_factory() as session, session.begin():
             video, track = BoundingBoxService._track(session, project_id, video_id, track_id)
             validate_state(track, video, 'visibility', 'unknown', timestamp, timestamp)
+            from src.services.track_state_revision_service import load_history, replay_states
+            decisions, compensations = load_history(session, track_id)
+            active, _ = replay_states(decisions, compensations)
+            active = set(active)
             result = {}
             for dimension in STATES:
-                row = session.scalar(select(ResearchTrackState).where(
-                    ResearchTrackState.track_id == track_id, ResearchTrackState.dimension == dimension,
-                    ResearchTrackState.start_time <= timestamp, ResearchTrackState.end_time >= timestamp
-                ).order_by(ResearchTrackState.track_revision.desc()).limit(1))
+                row = max((r for r in decisions if r.id in active and r.dimension == dimension
+                           and r.start_time <= timestamp <= r.end_time),
+                          key=lambda r: r.track_revision, default=None)
                 result[dimension] = _snapshot(row) if row is not None else None
             return result
 

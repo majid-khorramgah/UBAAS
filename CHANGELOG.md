@@ -455,3 +455,8 @@ Research geometry service, revision journal and migration 1050a1e00001 added. Or
 
 ### Phase 10.7 — Bounding box revision undo/redo (partial)
 Persistent compensating box revisions with optimistic concurrency and redo branch invalidation. Other research operations are not yet reversible. PostgreSQL and full regression acceptance pending. See docs/REVISION_UNDO_REDO.md.
+
+
+## Phase 10.7 Part 2 — Track state undo/redo
+
+Append-only state compensation journal; per-Track undo/redo, overlap-aware effective state resolution, revision protection. PostgreSQL and full regression pending. See docs/TRACK_STATE_UNDO_REDO.md.

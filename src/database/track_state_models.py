@@ -22,3 +22,20 @@ class ResearchTrackState(Base):
     reviewer_id: Mapped[str] = mapped_column(String(80))
     reason: Mapped[str] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class TrackStateRevision(Base):
+    """Compensating decisions; original interval rows remain immutable."""
+    __tablename__ = 'track_state_revisions'
+    __table_args__ = (
+        UniqueConstraint('track_id', 'track_revision', name='uq_state_compensation_revision'),
+        CheckConstraint("track_revision >= 1 AND operation IN ('undo','redo')", name='ck_state_compensation_operation'),
+    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    track_id: Mapped[int] = mapped_column(ForeignKey('tracks.id', ondelete='CASCADE'), index=True)
+    track_revision: Mapped[int] = mapped_column(BigInteger)
+    target_id: Mapped[int] = mapped_column(ForeignKey('research_track_states.id', ondelete='CASCADE'))
+    operation: Mapped[str] = mapped_column(String(4))
+    reviewer_id: Mapped[str] = mapped_column(String(80))
+    reason: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
