@@ -9,7 +9,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, Video
+from src.database.models import BehaviouralEvent, Track, TrackAssignmentDecision, Video, ResearchBoundingBox
 from src.database.repositories.track_repository import TrackRepository
 from src.database.repositories.subject_repository import SubjectRepository
 from src.services.exceptions import EntityNotFoundError, ValidationError
@@ -239,6 +239,8 @@ class TrackService:
                     ).limit(1))
                     if excluded is not None:
                         raise TrackIntervalConflict("Track interval would exclude a linked event.")
+                    if session.scalar(select(ResearchBoundingBox.id).where(ResearchBoundingBox.track_id == track.id, or_(ResearchBoundingBox.timestamp < start, ResearchBoundingBox.timestamp > end)).limit(1)) is not None:
+                        raise TrackIntervalConflict("Track interval would exclude research geometry.")
                     track.start_time, track.end_time = start, end
                 if code_changed:
                     track.track_code = track_code

@@ -111,3 +111,6 @@ __all__ += [
     "TrackEditService", "TrackEditConflict", "TrackEditResult", "TrackEditSnapshot",
     "TrackEditEventMoveSnapshot",
 ]
+
+from src.services.bounding_box_service import BoundingBoxService, BoundingBoxSnapshot
+__all__ += ['BoundingBoxService', 'BoundingBoxSnapshot']

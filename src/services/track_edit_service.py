@@ -123,6 +123,9 @@ class TrackEditService:
             _interval(row.start_time, row.end_time, video.duration)
             if row.start_time >= row.end_time:
                 raise TrackEditConflict("Source Track must have positive duration.")
+            from src.database.models import ResearchBoundingBox
+            if session.scalar(select(ResearchBoundingBox.id).where(ResearchBoundingBox.track_id == tid).limit(1)) is not None:
+                raise TrackEditConflict("Track has research geometry; explicit geometry transfer is not yet supported.")
             tracks.append(row)
         # Lock order is numeric ID; operation semantics use chronological order.
         return sorted(tracks, key=lambda row: (row.start_time, row.id))
