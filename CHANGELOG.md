@@ -300,3 +300,12 @@ Added bounded in-memory appearance galleries scoped by video, tracking session a
 Adds immutable endpoint evidence and pending-only proposals for distinct tracks within one video and tracking session. Requires strictly increasing frame and time, caller-supplied positive time and pixel-distance limits, and actual first/last observations in a shared fixed-camera coordinate system. No appearance matching, identity assignment, automatic merging, persistence or review workflow. Thresholds require local calibration. This is a pairwise primitive, not a batch candidate generator.
 
 Verification: 14 dedicated synthetic tests passed in the Linux environment. Full Windows regression remains pending. No dependency or schema changes.
+
+
+## Phase 9.6 Part 2 — Batch local continuity candidate generation
+
+- User-confirmed Part 1 on Windows: 1665 total, 50 shared and 14 dedicated tests passed.
+- Added immutable first/last detector-associated track spans and collection from chronological TrackingResult objects, explicit candidate policy, scoped temporal-window generation, duplicate/conflict controls, deterministic IDs and review ranking by time gap then pixel distance. The batch records checked/rejected/eligible/omitted counts; input/pair budgets fail closed and the output cap reports truncation.
+- All proposals remain pending, in-memory, within a single fixed-camera video/session slice. No appearance comparison, automatic identity linking, persistence, GUI or subject mutations. Thresholds must be calibrated; ranks are review order, not identity probabilities.
+- Verification on Linux CPU PyTorch 2.16.0+cpu: 37 new tests passed, 87 shared tests passed, 170 Re-ID tests passed and one skipped, full suite 1701 passed and one optional pretrained OSNet test skipped. One unrelated AnyIO deprecation warning. Alembic check clean. Expected user full total with previous optional tests enabled: 1702.
+- No new dependencies, schema changes or model changes. See `docs/REID_CANDIDATES.md`, `docs/verification/PHASE_9_6.md` and `docs/verification/phase_9_6_batch_candidates.json`. Next: 9.7 — Human-in-the-Loop Re-ID Review.

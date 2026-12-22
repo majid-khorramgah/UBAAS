@@ -18,3 +18,13 @@ __all__ += ['SimilarityResult', 'compare_tracks']
 
 from .candidates import TrackEndpoint, ContinuityProposal, propose_continuity
 __all__ += ["TrackEndpoint", "ContinuityProposal", "propose_continuity"]
+
+from .candidate_batch import (
+    CONTINUITY_CANDIDATE_PROTOCOL, TrackSpan, CandidatePolicy, RankedContinuityProposal,
+    CandidateBatch, collect_track_spans, generate_continuity_candidates,
+)
+__all__ += [
+    'CONTINUITY_CANDIDATE_PROTOCOL', 'TrackSpan', 'CandidatePolicy',
+    'RankedContinuityProposal', 'CandidateBatch', 'collect_track_spans',
+    'generate_continuity_candidates',
+]
