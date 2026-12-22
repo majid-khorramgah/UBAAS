@@ -546,3 +546,12 @@ Verification: 14 dedicated synthetic tests passed in the Linux environment. Full
 - All proposals remain pending, in-memory, within a single fixed-camera video/session slice. No appearance comparison, automatic identity linking, persistence, GUI or subject mutations. Thresholds must be calibrated; ranks are review order, not identity probabilities.
 - Verification on Linux CPU PyTorch 2.16.0+cpu: 37 new tests passed, 87 shared tests passed, 170 Re-ID tests passed and one skipped, full suite 1701 passed and one optional pretrained OSNet test skipped. One unrelated AnyIO deprecation warning. Alembic check clean. Expected user full total with previous optional tests enabled: 1702.
 - No new dependencies, schema changes or model changes. See `docs/REID_CANDIDATES.md`, `docs/verification/PHASE_9_6.md` and `docs/verification/phase_9_6_batch_candidates.json`. Next: 9.7 — Human-in-the-Loop Re-ID Review.
+
+
+## Phase 9.7 — Human-in-the-Loop Re-ID Review
+
+- User confirmed Phase 9.6 Part 2 on Windows: 1702 total, 87 combined and 37 dedicated tests passed.
+- Added a bounded single-worker candidate review queue with explicit approve, reject, uncertain, defer and reopen actions, validated immutable candidate evidence, status filtering and summaries. Each decision requires a reviewer ID, reason, UTC timestamp and expected revision; corrections require a separately logged reopening. Incompatible simultaneous approvals of alternative successors/predecessors are rejected without automatically resolving other proposals.
+- Immutable append-only in-memory audit events preserve the candidate ID, reviewer, timestamp, action, previous/new status, sequence, revision and reason. Approval refers to a local continuity proposal only, never identity assignment or a track/subject merge. No automatic appearance matching, authentication, database changes or GUI. Durable review storage and multi-worker transactions remain future work.
+- Linux CPU PyTorch 2.16.0+cpu verification: 51 new tests passed, 102 shared tests passed, 221 Re-ID tests passed with one optional pretrained OSNet test skipped, full suite 1752 passed with that one skip. One unrelated AnyIO deprecation warning; Alembic check clean. Expected Windows full count with the previous optional tests enabled: 1753.
+- All previous requirements and model artifacts are unchanged. See `docs/REID_REVIEW.md`, `docs/verification/PHASE_9_7.md` and `docs/verification/phase_9_7_review_example.json`. Next: Phase 9.8 — Re-ID Persistence.

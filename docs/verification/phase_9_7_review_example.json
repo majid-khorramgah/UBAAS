@@ -1,0 +1,229 @@
+{
+  "origin": "synthetic",
+  "note": "Generated engineering example, not human identity labels.",
+  "batch": {
+    "policy": {
+      "max_gap_seconds": 2.0,
+      "max_distance_pixels": 20.0,
+      "max_input_spans": 10000,
+      "max_pair_checks": 100000,
+      "max_candidates": 1000
+    },
+    "candidates": [
+      {
+        "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+        "rank": 1,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 1
+            },
+            "frame_index": 0,
+            "timestamp": 0.0,
+            "x": 10,
+            "y": 20
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 2
+            },
+            "frame_index": 1,
+            "timestamp": 1.0,
+            "x": 11,
+            "y": 20
+          },
+          "gap_seconds": 1.0,
+          "distance_pixels": 1.0,
+          "status": "pending"
+        }
+      },
+      {
+        "candidate_id": "381abbbf11ba4b97e5733f4d3a4723b81f354bec76a5dc1a9c7bb5f77f085e9b",
+        "rank": 2,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 1
+            },
+            "frame_index": 0,
+            "timestamp": 0.0,
+            "x": 10,
+            "y": 20
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 3
+            },
+            "frame_index": 1,
+            "timestamp": 1.0,
+            "x": 12,
+            "y": 20
+          },
+          "gap_seconds": 1.0,
+          "distance_pixels": 2.0,
+          "status": "pending"
+        }
+      }
+    ],
+    "input_count": 3,
+    "unique_track_count": 3,
+    "pair_checks": 2,
+    "eligible_count": 2,
+    "protocol": "ubaas-local-continuity-v1"
+  },
+  "summary": {
+    "pending": 0,
+    "approved": 0,
+    "rejected": 1,
+    "uncertain": 1,
+    "deferred": 0
+  },
+  "current_cases": [
+    {
+      "candidate": {
+        "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+        "rank": 1,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 1
+            },
+            "frame_index": 0,
+            "timestamp": 0.0,
+            "x": 10,
+            "y": 20
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 2
+            },
+            "frame_index": 1,
+            "timestamp": 1.0,
+            "x": 11,
+            "y": 20
+          },
+          "gap_seconds": 1.0,
+          "distance_pixels": 1.0,
+          "status": "pending"
+        }
+      },
+      "status": "rejected",
+      "revision": 3,
+      "latest_event": {
+        "sequence": 3,
+        "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+        "revision": 3,
+        "reviewer_id": "synthetic-test-reviewer",
+        "action": "reject",
+        "previous_status": "pending",
+        "status": "rejected",
+        "reviewed_at": "2026-12-22T07:00:02+00:00",
+        "reason": "Synthetic correction"
+      }
+    },
+    {
+      "candidate": {
+        "candidate_id": "381abbbf11ba4b97e5733f4d3a4723b81f354bec76a5dc1a9c7bb5f77f085e9b",
+        "rank": 2,
+        "proposal": {
+          "previous": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 1
+            },
+            "frame_index": 0,
+            "timestamp": 0.0,
+            "x": 10,
+            "y": 20
+          },
+          "following": {
+            "key": {
+              "video_id": 1,
+              "tracking_session_id": "synthetic-review-example",
+              "tracker_id": 3
+            },
+            "frame_index": 1,
+            "timestamp": 1.0,
+            "x": 12,
+            "y": 20
+          },
+          "gap_seconds": 1.0,
+          "distance_pixels": 2.0,
+          "status": "pending"
+        }
+      },
+      "status": "uncertain",
+      "revision": 1,
+      "latest_event": {
+        "sequence": 4,
+        "candidate_id": "381abbbf11ba4b97e5733f4d3a4723b81f354bec76a5dc1a9c7bb5f77f085e9b",
+        "revision": 1,
+        "reviewer_id": "synthetic-test-reviewer",
+        "action": "mark_uncertain",
+        "previous_status": "pending",
+        "status": "uncertain",
+        "reviewed_at": "2026-12-22T07:00:03+00:00",
+        "reason": "Synthetic ambiguous fragment"
+      }
+    }
+  ],
+  "audit_history": [
+    {
+      "sequence": 1,
+      "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+      "revision": 1,
+      "reviewer_id": "synthetic-test-reviewer",
+      "action": "approve",
+      "previous_status": "pending",
+      "status": "approved",
+      "reviewed_at": "2026-12-22T07:00:00+00:00",
+      "reason": "Synthetic endpoint review"
+    },
+    {
+      "sequence": 2,
+      "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+      "revision": 2,
+      "reviewer_id": "synthetic-test-reviewer",
+      "action": "reopen",
+      "previous_status": "approved",
+      "status": "pending",
+      "reviewed_at": "2026-12-22T07:00:01+00:00",
+      "reason": "Synthetic second review"
+    },
+    {
+      "sequence": 3,
+      "candidate_id": "25a3902855741cda49bee245ebecbf5fa659fba6d691e73a9f0deaef6e29d3aa",
+      "revision": 3,
+      "reviewer_id": "synthetic-test-reviewer",
+      "action": "reject",
+      "previous_status": "pending",
+      "status": "rejected",
+      "reviewed_at": "2026-12-22T07:00:02+00:00",
+      "reason": "Synthetic correction"
+    },
+    {
+      "sequence": 4,
+      "candidate_id": "381abbbf11ba4b97e5733f4d3a4723b81f354bec76a5dc1a9c7bb5f77f085e9b",
+      "revision": 1,
+      "reviewer_id": "synthetic-test-reviewer",
+      "action": "mark_uncertain",
+      "previous_status": "pending",
+      "status": "uncertain",
+      "reviewed_at": "2026-12-22T07:00:03+00:00",
+      "reason": "Synthetic ambiguous fragment"
+    }
+  ]
+}
