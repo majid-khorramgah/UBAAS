@@ -575,3 +575,8 @@ Added immutable scoped reference pairs and read-only confusion counts for retain
 ## Phase 9.9.2 — Reference Dataset and Ground Truth
 
 Phase 9.9.2 adds strict schema-version-1 JSON loading for local track continuity references. Each file has a reference ID, video ID, tracking session ID, annotation source, version and ordered labelled pairs. Labels are positive, negative or uncertain; unlabelled pairs are omitted. Duplicate JSON keys, duplicate directed pairs, invalid IDs and unknown fields are rejected. SHA-256 fingerprints original bytes, not annotation authenticity. Input is limited to 16 MiB. The example is synthetic. Annotation independence and track existence require researcher verification. No database or dependency changes.
+
+
+## Phase 9.9.3 — Evaluation Metrics
+
+Phase 9.9.3 adds descriptive metrics for retained local continuity proposals: precision, recall, F1, specificity, accuracy, negative predictive value and definite-label prediction coverage. Undefined ratios return None (JSON null); uncertain and unlabelled predictions are excluded from confusion-based metrics. Accuracy and specificity apply only to explicitly labelled pairs. Recall measures the retained queue, not uncapped generation. F1 uses 2TP/(2TP+FP+FN). No identity linking, dependency or database changes. Ranking, threshold analysis and real-data validation remain future work. 39 dedicated tests and 167 related tests passed locally; full regression pending. Expected Windows total: 1861.

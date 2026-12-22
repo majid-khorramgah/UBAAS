@@ -45,3 +45,6 @@ __all__ += ['ReferenceLabel', 'ContinuityPair', 'ReferencePair',
 
 from .reference_dataset import ReferenceDataset, load_reference_dataset
 __all__ += ['ReferenceDataset', 'load_reference_dataset']
+
+from .evaluation_metrics import EvaluationMetrics, calculate_evaluation_metrics
+__all__ += ['EvaluationMetrics', 'calculate_evaluation_metrics']
