@@ -152,3 +152,8 @@ __all__ += ["TrajectoryEndpointService", "TrajectoryEndpointReport", "endpoints_
 
 from src.services.trajectory_visualisation_service import TrajectoryVisualisationService, VisualTrackRequest
 __all__ += ["TrajectoryVisualisationService", "VisualTrackRequest"]
+
+from src.services.trajectory_point_edit_service import (
+    TrajectoryPointEditService, TrajectoryEditSnapshot, EditablePoint,
+)
+__all__ += ["TrajectoryPointEditService", "TrajectoryEditSnapshot", "EditablePoint"]

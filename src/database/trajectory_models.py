@@ -81,3 +81,39 @@ class TrajectoryPoint(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
     trajectory: Mapped["Trajectory"] = relationship(back_populates="points")
+
+
+from sqlalchemy.dialects.postgresql import JSONB
+
+
+class TrajectoryPointRevision(Base):
+    """Append-only service journal; evidence survives manual corrections."""
+    __tablename__ = "trajectory_point_revisions"
+    __table_args__ = (
+        UniqueConstraint("point_id", "point_revision", name="uq_trajectory_point_history"),
+        CheckConstraint("point_revision >= 1 AND trajectory_revision >= 1 AND track_revision >= 1",
+                        name="ck_trajectory_history_revisions"),
+        CheckConstraint("operation IN ('create','move','delete','restore')", name="ck_trajectory_history_operation"),
+        CheckConstraint("(operation = 'create' AND before IS NULL AND point_revision = 1) OR "
+                        "(operation <> 'create' AND before IS NOT NULL AND point_revision > 1)",
+                        name="ck_trajectory_history_before"),
+        CheckConstraint("jsonb_typeof(after) = 'object' AND (before IS NULL OR jsonb_typeof(before) = 'object')",
+                        name="ck_trajectory_history_snapshot"),
+    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    point_id: Mapped[int] = mapped_column(ForeignKey("trajectory_points.id", ondelete="CASCADE"))
+    point_revision: Mapped[int] = mapped_column(BigInteger)
+    trajectory_revision: Mapped[int] = mapped_column(BigInteger)
+    track_revision: Mapped[int] = mapped_column(BigInteger)
+    operation: Mapped[str] = mapped_column(String(10))
+    before: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    after: Mapped[dict] = mapped_column(JSONB(none_as_null=True))
+    observation_id: Mapped[int | None] = mapped_column(ForeignKey(
+        "tracking_observations.id", name="fk_trajectory_history_observation",
+        deferrable=True, initially="DEFERRED"))
+    box_revision_id: Mapped[int | None] = mapped_column(ForeignKey(
+        "bounding_box_revisions.id", name="fk_trajectory_history_box",
+        deferrable=True, initially="DEFERRED"))
+    reviewer_id: Mapped[str] = mapped_column(String(80))
+    reason: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

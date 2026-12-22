@@ -546,3 +546,5 @@ from src.database.track_assignment_models import TrackAssignmentRevision  # noqa
 from src.database.track_revision_models import TrackLifecycleRevision, TrackTopologyRevision  # noqa: E402,F401
 
 from src.database.trajectory_models import Trajectory, TrajectoryPoint  # noqa: E402,F401
+
+from src.database.trajectory_models import TrajectoryPointRevision  # noqa: E402,F401
