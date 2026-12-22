@@ -42,3 +42,6 @@ from .evaluation import (ReferenceLabel, ContinuityPair, ReferencePair,
                          EvaluationReference, EvaluationCounts, evaluate_candidates)
 __all__ += ['ReferenceLabel', 'ContinuityPair', 'ReferencePair',
             'EvaluationReference', 'EvaluationCounts', 'evaluate_candidates']
+
+from .reference_dataset import ReferenceDataset, load_reference_dataset
+__all__ += ['ReferenceDataset', 'load_reference_dataset']

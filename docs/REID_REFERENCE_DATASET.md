@@ -1,0 +1,3 @@
+Phase 9.9.2 adds strict schema-version-1 JSON loading for local track continuity references. Each file has a reference ID, video ID, tracking session ID, annotation source, version and ordered labelled pairs. Labels are positive, negative or uncertain; unlabelled pairs are omitted. Duplicate JSON keys, duplicate directed pairs, invalid IDs and unknown fields are rejected. SHA-256 fingerprints original bytes, not annotation authenticity. Input is limited to 16 MiB. The example is synthetic. Annotation independence and track existence require researcher verification. No database or dependency changes.
+
+Use `load_reference_dataset(path).reference` with `evaluate_candidates`. See `docs/examples/reid_reference_dataset.example.json`.

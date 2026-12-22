@@ -1,0 +1,1 @@
+{"schema_version":1,"reference_id":"synthetic-reference","video_id":1,"tracking_session_id":"s","annotation_source":"synthetic demonstration only","version":"1","pairs":[{"previous_tracker_id":0,"following_tracker_id":1,"label":"positive"},{"previous_tracker_id":1,"following_tracker_id":2,"label":"negative"},{"previous_tracker_id":0,"following_tracker_id":2,"label":"uncertain"}]}
