@@ -544,3 +544,5 @@ from src.database.track_state_models import ResearchTrackState  # noqa: E402,F40
 from src.database.track_assignment_models import TrackAssignmentRevision  # noqa: E402,F401
 
 from src.database.track_revision_models import TrackLifecycleRevision, TrackTopologyRevision  # noqa: E402,F401
+
+from src.database.trajectory_models import Trajectory, TrajectoryPoint  # noqa: E402,F401

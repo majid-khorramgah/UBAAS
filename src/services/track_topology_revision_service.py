@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from sqlalchemy import select
-from src.database.models import BehaviouralEvent, ResearchBoundingBox, ResearchTrackState, TrackEditEventMove
+from src.database.models import BehaviouralEvent, ResearchBoundingBox, ResearchTrackState, TrackEditEventMove, Trajectory
 from src.database.track_revision_models import TrackTopologyRevision
 from src.database.repositories.track_repository import TrackRepository
 from src.services.track_edit_service import TrackEditService, TrackEditConflict, _approval, MAX_EVENT_MOVES
@@ -87,8 +87,8 @@ class TrackTopologyRevisionService(TrackEditService):
                 if track.is_active != (tid in active) or track.subject_id != original.subject_id:
                     raise TrackEditConflict("Participant state or assignment changed.")
                 if any(session.scalar(select(model.id).where(model.track_id == tid).limit(1)) is not None
-                       for model in (ResearchBoundingBox, ResearchTrackState)):
-                    raise TrackEditConflict("Research geometry/state prevents topology compensation.")
+                       for model in (ResearchBoundingBox, ResearchTrackState, Trajectory)):
+                    raise TrackEditConflict("Research geometry/state/trajectory prevents topology compensation.")
             self._validate_subject(session, project_id, list(tracks.values()))
             # Every original move must exist and still link to its expected current Track.
             moves = list(session.scalars(select(TrackEditEventMove).where(

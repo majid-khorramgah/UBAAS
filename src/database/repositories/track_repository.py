@@ -172,10 +172,10 @@ class TrackRepository:
         if track is None:
             return False
 
-        from src.database.models import ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision
+        from src.database.models import ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision, Trajectory
         has_research_history = any(self.session.scalar(select(model.id).where(
             model.track_id == track.id).limit(1)) is not None
-            for model in (ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision))
+            for model in (ResearchBoundingBox, ResearchTrackState, TrackLifecycleRevision, Trajectory))
         if has_research_history or self.has_edit_history(track.id) or self.has_assignment_history(track.id) or track.subject_id is not None or self.session.scalar(
             select(BehaviouralEvent.id).where(BehaviouralEvent.track_id == track_id).limit(1)
         ) is not None:

@@ -248,6 +248,9 @@ class TrackService:
                     from src.database.models import ResearchTrackState
                     if session.scalar(select(ResearchTrackState.id).where(ResearchTrackState.track_id == track.id, or_(ResearchTrackState.start_time < start, ResearchTrackState.end_time > end)).limit(1)) is not None:
                         raise TrackIntervalConflict("Track interval would exclude research state history.")
+                    from src.database.repositories.trajectory_repository import TrajectoryRepository
+                    if TrajectoryRepository(session).excludes_points(track.id, start, end):
+                        raise TrackIntervalConflict("Track interval would exclude trajectory points.")
                     track.start_time, track.end_time = start, end
                 if code_changed:
                     track.track_code = track_code

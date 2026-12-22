@@ -40,3 +40,7 @@ __all__ = [
     "BehaviourCategoryRepository",
     "BehaviouralEventRepository",
 ]
+
+from src.database.repositories.trajectory_repository import TrajectoryRepository
+
+__all__ += ["TrajectoryRepository"]

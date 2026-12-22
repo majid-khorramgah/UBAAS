@@ -129,6 +129,9 @@ class TrackEditService:
             from src.database.models import ResearchTrackState
             if session.scalar(select(ResearchTrackState.id).where(ResearchTrackState.track_id == tid).limit(1)) is not None:
                 raise TrackEditConflict("Track has research state history; explicit state transfer is not yet supported.")
+            from src.database.repositories.trajectory_repository import TrajectoryRepository
+            if TrajectoryRepository(session).exists(tid):
+                raise TrackEditConflict("Track has a trajectory; explicit trajectory transfer is not yet supported.")
             tracks.append(row)
         # Lock order is numeric ID; operation semantics use chronological order.
         return sorted(tracks, key=lambda row: (row.start_time, row.id))

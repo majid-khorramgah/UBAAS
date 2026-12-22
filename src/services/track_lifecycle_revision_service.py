@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
-from src.database.models import BehaviouralEvent, ResearchBoundingBox, ResearchTrackState
+from src.database.models import BehaviouralEvent, ResearchBoundingBox, ResearchTrackState, Trajectory
+from src.database.repositories.trajectory_repository import TrajectoryRepository
 from src.database.track_revision_models import TrackLifecycleRevision
 from src.database.repositories.track_repository import TrackRepository
 from src.services.track_service import (TrackService, TrackStateError, TrackRevisionConflict,
@@ -83,11 +84,13 @@ def snapshot(row):
 
 def evidence_exists(session, tid):
     return any(session.scalar(select(model.id).where(model.track_id == tid).limit(1)) is not None
-               for model in (BehaviouralEvent, ResearchBoundingBox, ResearchTrackState))
+               for model in (BehaviouralEvent, ResearchBoundingBox, ResearchTrackState, Trajectory))
 
 
 def validate_interval(session, track, video, desired):
     start, end = _interval(desired["start"], desired["end"], video.duration)
+    if TrajectoryRepository(session).excludes_points(track.id, start, end):
+        raise TrackStateError("Restored interval would exclude trajectory points.")
     for model, low, high in ((BehaviouralEvent, BehaviouralEvent.start_time, BehaviouralEvent.end_time),
                               (ResearchBoundingBox, ResearchBoundingBox.timestamp, ResearchBoundingBox.timestamp),
                               (ResearchTrackState, ResearchTrackState.start_time, ResearchTrackState.end_time)):
