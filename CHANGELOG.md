@@ -343,3 +343,12 @@ Phase 9.9.2 adds strict schema-version-1 JSON loading for local track continuity
 ## Phase 9.9.3 — Evaluation Metrics
 
 Phase 9.9.3 adds descriptive metrics for retained local continuity proposals: precision, recall, F1, specificity, accuracy, negative predictive value and definite-label prediction coverage. Undefined ratios return None (JSON null); uncertain and unlabelled predictions are excluded from confusion-based metrics. Accuracy and specificity apply only to explicitly labelled pairs. Recall measures the retained queue, not uncapped generation. F1 uses 2TP/(2TP+FP+FN). No identity linking, dependency or database changes. Ranking, threshold analysis and real-data validation remain future work. 39 dedicated tests and 167 related tests passed locally; full regression pending. Expected Windows total: 1861.
+
+
+## Phase 9.9.4 — Candidate Ranking Evaluation (2026-12-22)
+
+- Researcher confirmed Phase 9.9.3 on Windows: 39 dedicated, 65 evaluation-related, 167 combined and 1861 full-suite tests passed.
+- Added read-only, versioned Top-K evaluation of the original retained global local-continuity review queue. Configurable cutoffs, judged precision, recall of known positive pairs, definite-label coverage, precision lower/upper bounds, first known positive rank, and explicit retained/eligible/omitted counts. Unknowns occupy their original ranks, and zero-denominator ratios return None (JSON null).
+- Prefix size is min(k, retained_count); no padding or inferred negatives. Empty batches require caller-supplied original source scope. Scope, evidence, canonical IDs, ordering and counts are validated using the existing candidate review validator. No identity assignment, automatic merges, model or schema changes. No real-data performance claim or per-query identity retrieval mAP/CMC.
+- Local Linux Python 3.12.16 / PyTorch 2.16.0+cpu: 51 dedicated, 116 evaluation-related and 218 combined tests passed; full regression 1911 passed and 1 optional pretrained OSNet test skipped (one unrelated AnyIO deprecation warning). Alembic check clean on isolated PostgreSQL. Expected researcher Windows total with the previous optional test enabled: 1912. See docs/REID_RANKING_EVALUATION.md, docs/verification/PHASE_9_9_4.md and the synthetic ranking example JSON.
+- Requirements and migrations unchanged. Next planned subphase: 9.9.5 — Threshold and Policy Evaluation.

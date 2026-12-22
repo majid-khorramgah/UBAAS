@@ -1,0 +1,140 @@
+{
+  "origin": "synthetic demonstration only; not real-data evidence",
+  "candidate_policy": {
+    "max_gap_seconds": 1.0,
+    "max_distance_pixels": 20.0,
+    "max_input_spans": 10000,
+    "max_pair_checks": 100000,
+    "max_candidates": 1000
+  },
+  "candidate_order": [
+    {
+      "rank": 1,
+      "previous_tracker_id": 0,
+      "following_tracker_id": 1
+    },
+    {
+      "rank": 2,
+      "previous_tracker_id": 1,
+      "following_tracker_id": 2
+    },
+    {
+      "rank": 3,
+      "previous_tracker_id": 2,
+      "following_tracker_id": 3
+    },
+    {
+      "rank": 4,
+      "previous_tracker_id": 3,
+      "following_tracker_id": 4
+    }
+  ],
+  "reference_labels": [
+    {
+      "previous_tracker_id": 0,
+      "following_tracker_id": 1,
+      "label": "uncertain"
+    },
+    {
+      "previous_tracker_id": 1,
+      "following_tracker_id": 2,
+      "label": "positive"
+    },
+    {
+      "previous_tracker_id": 3,
+      "following_tracker_id": 4,
+      "label": "negative"
+    },
+    {
+      "previous_tracker_id": 0,
+      "following_tracker_id": 4,
+      "label": "positive"
+    }
+  ],
+  "result": {
+    "reference_id": "synthetic-ranking-example",
+    "video_id": 1,
+    "tracking_session_id": "s",
+    "candidate_protocol": "ubaas-local-continuity-v1",
+    "retained_count": 4,
+    "eligible_count": 4,
+    "omitted_candidate_count": 0,
+    "reference_positive_count": 2,
+    "reference_negative_count": 1,
+    "reference_uncertain_count": 1,
+    "first_known_positive_rank": 2,
+    "at_k": [
+      {
+        "k": 1,
+        "retrieved_count": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "uncertain_predictions": 1,
+        "unlabelled_predictions": 0,
+        "missed_reference_positives": 2,
+        "judged_precision": null,
+        "recall_at_k": 0.0,
+        "labelled_prediction_coverage": 0.0,
+        "precision_lower_bound": 0.0,
+        "precision_upper_bound": 1.0
+      },
+      {
+        "k": 2,
+        "retrieved_count": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "uncertain_predictions": 1,
+        "unlabelled_predictions": 0,
+        "missed_reference_positives": 1,
+        "judged_precision": 1.0,
+        "recall_at_k": 0.5,
+        "labelled_prediction_coverage": 0.5,
+        "precision_lower_bound": 0.5,
+        "precision_upper_bound": 1.0
+      },
+      {
+        "k": 3,
+        "retrieved_count": 3,
+        "true_positive": 1,
+        "false_positive": 0,
+        "uncertain_predictions": 1,
+        "unlabelled_predictions": 1,
+        "missed_reference_positives": 1,
+        "judged_precision": 1.0,
+        "recall_at_k": 0.5,
+        "labelled_prediction_coverage": 0.3333333333333333,
+        "precision_lower_bound": 0.3333333333333333,
+        "precision_upper_bound": 1.0
+      },
+      {
+        "k": 4,
+        "retrieved_count": 4,
+        "true_positive": 1,
+        "false_positive": 1,
+        "uncertain_predictions": 1,
+        "unlabelled_predictions": 1,
+        "missed_reference_positives": 1,
+        "judged_precision": 0.5,
+        "recall_at_k": 0.5,
+        "labelled_prediction_coverage": 0.5,
+        "precision_lower_bound": 0.25,
+        "precision_upper_bound": 0.75
+      },
+      {
+        "k": 10,
+        "retrieved_count": 4,
+        "true_positive": 1,
+        "false_positive": 1,
+        "uncertain_predictions": 1,
+        "unlabelled_predictions": 1,
+        "missed_reference_positives": 1,
+        "judged_precision": 0.5,
+        "recall_at_k": 0.5,
+        "labelled_prediction_coverage": 0.5,
+        "precision_lower_bound": 0.25,
+        "precision_upper_bound": 0.75
+      }
+    ],
+    "protocol": "ubaas-local-continuity-ranking-v1"
+  }
+}

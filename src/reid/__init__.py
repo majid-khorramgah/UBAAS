@@ -48,3 +48,8 @@ __all__ += ['ReferenceDataset', 'load_reference_dataset']
 
 from .evaluation_metrics import EvaluationMetrics, calculate_evaluation_metrics
 __all__ += ['EvaluationMetrics', 'calculate_evaluation_metrics']
+
+from .ranking_evaluation import (RANKING_EVALUATION_PROTOCOL, RankingAtK,
+                                 CandidateRankingEvaluation, evaluate_candidate_ranking)
+__all__ += ['RANKING_EVALUATION_PROTOCOL', 'RankingAtK',
+            'CandidateRankingEvaluation', 'evaluate_candidate_ranking']

@@ -6,3 +6,8 @@ Evaluate retained local continuity proposals against independently annotated dir
 ## Phase 9.9.3 — Evaluation Metrics
 
 Phase 9.9.3 adds descriptive metrics for retained local continuity proposals: precision, recall, F1, specificity, accuracy, negative predictive value and definite-label prediction coverage. Undefined ratios return None (JSON null); uncertain and unlabelled predictions are excluded from confusion-based metrics. Accuracy and specificity apply only to explicitly labelled pairs. Recall measures the retained queue, not uncapped generation. F1 uses 2TP/(2TP+FP+FN). No identity linking, dependency or database changes. Ranking, threshold analysis and real-data validation remain future work. 39 dedicated tests and 167 related tests passed locally; full regression pending. Expected Windows total: 1861.
+
+
+## Phase 9.9.4: Candidate ranking
+
+See [REID_RANKING_EVALUATION.md](REID_RANKING_EVALUATION.md) for the versioned retained-queue ranking protocol, Top-K cutoffs, judged precision, recall, uncertainty bounds, coverage, empty scope requirements and limitations. Unknown labels occupy their original ranks. This is a separate read-only evaluation API; existing confusion counts and metric definitions are unchanged.
