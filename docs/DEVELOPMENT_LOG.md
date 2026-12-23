@@ -930,3 +930,13 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Added reusable Qt panel and synthetic/live demo. The host owns transaction commit; confidence filters are display-only. Full desktop integration and approval/recovery workflows remain later phases.
 - Linux regression: 42 new cases; 176 focused, 452 related, 3629 full passed, 1 existing trusted OSNet skip and 1 upstream warning. Alembic clean before/after at 1270a1e00001; no dependency/migration changes. Windows collection target 3630; acceptance pending.
 - Details: [Event metadata](EVENT_METADATA.md), [Phase 13.5 verification](verification/PHASE_13_5.md). Next: Phase 13.6 — Validation and Approval.
+
+
+## Phase 13.6 — Validation and Approval
+
+Managed review queue, explicit researcher decisions, stale revision checks, status-only reopening and standalone review panel. See docs/MANUAL_REVIEW.md and docs/verification/PHASE_13_6.md. Focused contract tests passed; live integration and full regression pending.
+
+
+## Phase 13.7 — Undo/Redo and Revision History
+
+Explicit event history comparison and recovery, latest-correction undo and immediate recovery reversal. Recovery creates a new pending revision with actor, reason and source revision. See docs/MANUAL_HISTORY.md. Target-platform integration verification pending.

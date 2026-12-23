@@ -691,3 +691,13 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Added a reusable PySide6 metadata editor, synthetic/live demo, 42 tests, user guide and verification report.
 - Linux regression: 176 focused, 452 related, 3629 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. Alembic clean; no dependency/schema change. Windows collection target 3630; acceptance pending.
 - Next: Phase 13.6 — Validation and Approval.
+
+
+## Phase 13.6 — Validation and Approval
+
+Managed review queue, explicit researcher decisions, stale revision checks, status-only reopening and standalone review panel. See docs/MANUAL_REVIEW.md and docs/verification/PHASE_13_6.md. Focused contract tests passed; live integration and full regression pending.
+
+
+## Phase 13.7 — Undo/Redo and Revision History
+
+Explicit event history comparison and recovery, latest-correction undo and immediate recovery reversal. Recovery creates a new pending revision with actor, reason and source revision. See docs/MANUAL_HISTORY.md. Target-platform integration verification pending.
