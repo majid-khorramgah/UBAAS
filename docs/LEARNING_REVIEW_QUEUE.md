@@ -1,0 +1,5 @@
+# Phase 15.1 — Review Queue
+
+`src.learning.review_queue.ReviewQueue(project_id, capacity=10000)` is a bounded, process-local FIFO queue for phase 14.6 TemporalProposal objects. `enqueue(proposal, code_sha256=..., settings=..., environment=...)` captures phase 14.8 provenance and returns an immutable ReviewItem. Identical complete provenance hashes are idempotent, including concurrent submissions. Different settings or model versions may create distinct items for the same event. `snapshot(video_id=None, category_id=None, offset=0, limit=100)` returns an immutable filtered page. Pages are snapshots per call, not a stable multi-call cursor. No prediction is eligible for training.
+
+Capacity is an item count, not a memory budget. The caller supplies code and environment metadata; the queue does not verify video files, database membership or all evidence semantics. The queue is lost on process exit. Persistence, scoring, review decisions, annotation revision linkage and approved-label eligibility are subsequent stages. No dependencies or migration are added.

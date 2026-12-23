@@ -1005,3 +1005,10 @@ Added scoped temporal IoU and point matching, explicit exhaustive review coverag
 ## Phase 14.8 - Prediction Provenance
 
 Content-addressed recognition and temporal proposal snapshots, explicit caller metadata, exclusive file creation and trusted-digest verification. Predictions remain unapproved. See docs/PREDICTION_PROVENANCE.md. Standalone tests passed; integration and scientific validation pending.
+
+
+## Phase 15.1 — Review Queue
+
+- Windows Phase 14 regression: 3876 passed; 201 focused chapter tests passed.
+- Added bounded project-scoped in-memory temporal proposal queue with immutable provenance, duplicate protection, FIFO pagination and filters. No automatic approval or training eligibility.
+- 17 local focused tests passed; Windows full regression pending. No migration or dependency changes. Persistence and decisions remain future work. See docs/LEARNING_REVIEW_QUEUE.md.
