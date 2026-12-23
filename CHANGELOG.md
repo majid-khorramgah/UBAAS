@@ -666,3 +666,11 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Local software verification: 29 new tests, 64 focused with selection, 340 combined, 3517 full passed with one trusted OSNet skip and one upstream warning; final form-layout subset 20 passed. Alembic clean, no dependency/schema change. Windows collection target 3518, acceptance pending.
 - Added user guide and verification report; README appended with planned Phase 18 desktop design/theme and Phase 22 cross-platform packaging refinements.
 - Next: Phase 13.3 — Timeline Event Operations.
+
+
+## Phase 13.3 — Timeline Event Operations
+
+- Added immutable timeline projections, overlap lane packing, point/interval display, shared-event projections and filters; atomic time-only move/resize service reuses the managed revision journal and validates scope, identity, definition, track interval and segment policy.
+- Added reusable Qt timeline and synthetic/live demo with independent zoom/pan, event picker, seek request, drag proposals, precise numeric input and explicit pending save. Operational evidence reconfirmation is recorded; no physical deletion, implicit adoption or approval.
+- Local software verification: 39 new tests, 103 focused, 379 combined, 3556 full passed with one existing trusted OSNet skip and an upstream warning. Final domain/Qt subset 30 passed. Alembic clean; no dependency/schema change. Windows collection target 3557, acceptance pending.
+- Added user guide and verification report; README appended. Next: Phase 13.4 — Batch Annotation and Keyboard Shortcuts.

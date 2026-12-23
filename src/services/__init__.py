@@ -190,3 +190,6 @@ __all__ += ["AnnotationSelectionService", "StaleAnnotationSelection"]
 
 from .manual_event_service import ManualEventService, StaleEventCategory
 __all__ += ["ManualEventService", "StaleEventCategory"]
+
+from .timeline_service import TimelineService
+__all__ += ["TimelineService"]

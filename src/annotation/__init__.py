@@ -36,3 +36,8 @@ __all__ += ["SelectionContext", "SelectionMode", "SubjectChoice", "TrackChoice",
 
 from .event_editing import EventCategoryChoice, EventEditTarget, ManualEventRequest
 __all__ += ["EventCategoryChoice", "EventEditTarget", "ManualEventRequest"]
+
+from .timeline import (TimelineOperation, TimelineSegmentPolicy, TimelineEvent,
+                       TimelineSnapshot, TimelineEdit, TimelineRow, edited_interval, layout_rows)
+__all__ += ["TimelineOperation", "TimelineSegmentPolicy", "TimelineEvent", "TimelineSnapshot",
+            "TimelineEdit", "TimelineRow", "edited_interval", "layout_rows"]
