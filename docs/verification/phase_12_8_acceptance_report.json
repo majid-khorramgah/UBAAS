@@ -1,0 +1,56 @@
+{
+  "junit": {
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 418,
+      "skipped": 0,
+      "tests": 418
+    },
+    "junit_sha256": "ea7478f34a8bf819b33e8c25e051c503342643d5e9d79977ba9aa75fb5bfe648",
+    "minimum_collection": 418,
+    "missing_modules": [],
+    "missing_workflows": [],
+    "passed": true,
+    "unexpected_modules": [],
+    "unsuccessful": []
+  },
+  "missing_files": [],
+  "native_diagnostic": false,
+  "required_modules": [
+    "test_behaviour_validation",
+    "test_behaviour_revision_service",
+    "test_segment_association",
+    "test_segment_association_service",
+    "test_operational_definitions",
+    "test_operational_event_service",
+    "test_multi_subject_events",
+    "test_multi_subject_event_service",
+    "test_behaviour_temporal",
+    "test_behaviour_temporal_integration",
+    "test_behaviour_domain",
+    "test_behaviour_domain_service",
+    "test_ethogram",
+    "test_ethogram_service",
+    "test_annotation_service",
+    "test_annotation_repositories",
+    "test_subject_lifecycle",
+    "test_database_integrity",
+    "test_database_schema",
+    "test_behaviour_annotation_integration"
+  ],
+  "required_workflows": [
+    "test_behaviour_annotation_integration::test_catalogue_evolution_preserves_history",
+    "test_behaviour_annotation_integration::test_exclusive_group_conflict_recovery_and_gate",
+    "test_behaviour_annotation_integration::test_legacy_adoption_and_current_approval_not_historical",
+    "test_behaviour_annotation_integration::test_outer_transaction_rollback_removes_event_members_and_history",
+    "test_behaviour_annotation_integration::test_scope_and_failed_writes_preserve_event_and_members",
+    "test_behaviour_annotation_integration::test_segment_boundaries_and_group_queries",
+    "test_behaviour_annotation_integration::test_sequential_concurrent_point_and_repeated_behaviour",
+    "test_behaviour_annotation_integration::test_social_group_membership_revision_and_read_models"
+  ],
+  "research_validation": "not_assessed",
+  "returncode": 0,
+  "schema": "ubaas-behaviour-acceptance-v1",
+  "software_acceptance": "passed"
+}
