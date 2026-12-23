@@ -1,0 +1,3 @@
+# Local MLflow tracking
+
+Install requirements.txt. Call log_report(report, database=Path('data/mlflow/tracking.db')) with a TrainingReport from run_offline. Local SQLite metadata and sibling artifacts directory are used. No global tracking URI is changed. Each invocation creates a distinct MLflow run; source run ID and dataset digest are tags. Parameters, metrics and canonical JSON report are logged. Failed writes are marked FAILED on a best-effort basis. No automatic approval, model registration or activation. Keep database and artifacts private and out of Git. Concurrent experiment creation and idempotent retry are not implemented. Report hashes are not signatures. Real approved datasets are not connected.

@@ -1041,3 +1041,8 @@ Added synthetic binary active learning benchmark with five acquisition strategie
 ## Phase 15.6 - Training and Evaluation Orchestration
 
 Added synthetic offline binary training and independent development evaluation, immutable run reports and leakage checks. No automatic approval or production training. 15 new tests; 108 learning tests passed locally. Windows regression pending. See docs/LEARNING_ORCHESTRATION.md.
+
+
+## Phase 15.7 — MLflow Tracking
+
+Added local SQLite MLflow tracking for offline training reports, parameters, metrics and JSON artifacts. No model approval or activation. See docs/LEARNING_MLFLOW.md. Six mock tests passed; real MLflow integration awaits target verification.
