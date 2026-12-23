@@ -3158,3 +3158,8 @@ Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten 
 ## Phase 14.3 stability patch
 
 Explicit group-disjoint SVM probability calibration replaces deprecated probability=True. Insufficient independent calibration groups are rejected; retrain old SVM artifacts. Windows native Qt COM and geometry diagnostics remain open; offscreen is diagnostic only. See docs/verification/PHASE_14_3_STABILITY.md.
+
+
+## Phase 14.4 — YOLO-Pose and temporal model integration
+
+Local trusted YOLO-Pose adapter and experimental single-track multi-label GRU, explicit missing-joint masks, reviewed-label training and group-disjoint validation. See docs/POSE_TEMPORAL.md. Seven focused CPU tests passed; real checkpoint, CUDA and full regression pending. Native Windows COM remains open.
