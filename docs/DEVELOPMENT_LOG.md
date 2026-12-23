@@ -1065,3 +1065,8 @@ Read-only PostgreSQL snapshot adapter, current managed approval matching, conser
 ## Phase 16.3 — Clip and Pose Dataset Preparation
 
 Added manifest-bound RGB/Pose preparation using existing ClipPlan and extractor, explicit CFR event ranges, track/source checks, coverage and provenance. Positive labels only; no training authorization. 12 new tests; 52 dataset tests passed locally. Real decoder/pose integration and persistent dataset export remain pending. No new dependencies or migrations.
+
+
+## Phase 16.4 — Video, Subject and Independent-range Splitting
+
+Implemented deterministic group-preserving train/validation/test reference splitting, configurable ratios, seed and temporal gap, manifest-bound fingerprint and explicit insufficient-group failure. See docs/DATASET_SPLITTING.md. No training authorization or new dependencies. 21 new tests; full regression pending.

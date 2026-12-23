@@ -1,0 +1,7 @@
+# Dataset splitting (16.4)
+
+`split_manifest(manifest, SplitPolicy())` returns immutable sample-ID partitions bound to the manifest SHA256. Default VIDEO mode groups identical source video hashes, shared research subject IDs and track IDs, including transitive links. SUBJECT mode preserves subject/track groups and overlapping or touching intervals of identical source content. INDEPENDENT_RANGE additionally supports a configurable temporal gap in seconds. All modes preserve known subject/track links; subject and range modes can share source videos and are not video-independent evaluations.
+
+Three positive ratios sum to one (default .70/.15/.15). Seed defaults to 42. Groups are shuffled reproducibly, sorted by descending size and greedily allocated by incremental squared count error; each partition is nonempty or the operation fails when fewer than three groups exist. Ratios are approximate, not class stratified. All references are assigned exactly once. No media copied or modified. The split fingerprint includes policy and manifest hash. No training authorization.
+
+Only annotated intervals are considered, not actual decoded frame windows or augmentation. IDs are assumed project-global; unknown shared subjects, near-duplicate videos, contextual correlation and clip padding are not detected. Use VIDEO mode for stronger separation; independent range is not proof of statistical independence. Phase 16.5 will audit leakage. No database or dependencies changed.
