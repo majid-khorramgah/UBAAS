@@ -62,8 +62,13 @@ class ManualEventRequest:
         for value, maximum in ((self.actor, 200), (self.reason, 10000)):
             if not isinstance(value, str) or not value.strip() or len(value.strip()) > maximum or "\x00" in value or any(0xD800 <= ord(c) <= 0xDFFF for c in value):
                 raise BehaviourDomainError("Valid actor and reason required")
+        # A correction may preserve legacy notes byte-for-byte; the managed
+        # writer validates changed values against its locked current snapshot.
         if self.notes is not None and (not isinstance(self.notes,str) or "\x00" in self.notes or any(0xD800 <= ord(c) <= 0xDFFF for c in self.notes)):
             raise BehaviourDomainError("Invalid notes")
+        if self.target is None:
+            from .event_metadata import validate_notes
+            validate_notes(self.notes)
         if self.target is not None:
             c = self.selection.context
             if not isinstance(self.target, EventEditTarget) or (self.target.project_id,self.target.video_id)!=(c.project_id,c.video_id):

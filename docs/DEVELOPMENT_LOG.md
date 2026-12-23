@@ -921,3 +921,12 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Extended README with cross-cutting editable management requirements for all relevant project, annotation, tracking, dataset/model, UI and configuration modules. This is a future acceptance target rather than current complete GUI support.
 - Linux regression: 134 focused, 410 combined, 3587 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. 31 new tests; 44 final batch/ethogram recheck passed after refinements. Alembic clean at 1270a1e00001; no dependency/migration changes. Windows collection target 3588; acceptance pending.
 - Details: [Batch annotation guide](BATCH_ANNOTATION.md), [Phase 13.4 verification](verification/PHASE_13_4.md). Next: Phase 13.5 — Notes and Confidence Fields.
+
+
+## 2026-12-23 — Phase 13.5 — Notes and Confidence Fields
+
+- Implemented independent keep/set/clear metadata commands, Unicode note validation, optional finite confidence, detached snapshots and read-only confidence filters. Historical retained notes are not truncated.
+- Added metadata-only corrections through the managed revision journal with scope/revision checks, actor/reason, pending review and preserved interval/identity/ethogram/segment/evidence. No automatic approval or unmanaged adoption.
+- Added reusable Qt panel and synthetic/live demo. The host owns transaction commit; confidence filters are display-only. Full desktop integration and approval/recovery workflows remain later phases.
+- Linux regression: 42 new cases; 176 focused, 452 related, 3629 full passed, 1 existing trusted OSNet skip and 1 upstream warning. Alembic clean before/after at 1270a1e00001; no dependency/migration changes. Windows collection target 3630; acceptance pending.
+- Details: [Event metadata](EVENT_METADATA.md), [Phase 13.5 verification](verification/PHASE_13_5.md). Next: Phase 13.6 — Validation and Approval.

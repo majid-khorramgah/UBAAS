@@ -682,3 +682,12 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Added editable ethogram panel and version-aware facade for creating, editing, assigning/clearing shortcuts, archiving and reactivating behaviours. Refreshed ORM catalogue rows before uniqueness checks; historical annotations and stable identifiers remain protected. Added cross-cutting editability requirement to README for relevant future modules.
 - Local software verification: 31 new tests, 134 focused, 410 combined, 3587 full passed with one existing trusted OSNet skip and upstream warning; final batch/ethogram subset 44 passed. Alembic clean; no dependencies/schema changes. Windows target 3588 collected, acceptance pending.
 - Next: Phase 13.5 — Notes and Confidence Fields.
+
+
+## Phase 13.5 — Notes and Confidence Fields
+
+- Added independent explicit note/confidence operations, strict validation, managed metadata snapshots and confidence filtering.
+- Added stale-safe metadata-only pending corrections using the existing revision service, preserving all other research data and historical definitions. Enforced validity for newly supplied notes in managed submissions/corrections without truncating retained historical notes.
+- Added a reusable PySide6 metadata editor, synthetic/live demo, 42 tests, user guide and verification report.
+- Linux regression: 176 focused, 452 related, 3629 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. Alembic clean; no dependency/schema change. Windows collection target 3630; acceptance pending.
+- Next: Phase 13.6 — Validation and Approval.

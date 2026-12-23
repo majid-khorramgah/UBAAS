@@ -44,3 +44,9 @@ __all__ += ["TimelineOperation", "TimelineSegmentPolicy", "TimelineEvent", "Time
 
 from .batch import (BatchDraft, MAX_BATCH_SIZE, ShortcutBinding, ShortcutMap, EthogramRow, EthogramChange)
 __all__ += ["BatchDraft","MAX_BATCH_SIZE","ShortcutBinding","ShortcutMap","EthogramRow","EthogramChange"]
+
+from .event_metadata import (MAX_NOTE_LENGTH, FieldOperation, ConfidenceFilter, NotesPatch,
+    ConfidencePatch, MetadataEdit, EventMetadataSnapshot, changed_values, filter_confidence,
+    validate_notes, validate_confidence)
+__all__ += ["MAX_NOTE_LENGTH","FieldOperation","ConfidenceFilter","NotesPatch","ConfidencePatch",
+    "MetadataEdit","EventMetadataSnapshot","changed_values","filter_confidence","validate_notes","validate_confidence"]

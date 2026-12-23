@@ -11,6 +11,7 @@ from sqlalchemy import select, text, delete
 from src.annotation import (BehaviourEventDraft, MultiSubjectEventDraft, OperationalEvidence,
                             ValidationEvent, ValidationStatus, validate_event, validate_operational_event)
 from src.annotation.domain import BehaviourDomainError, _id
+from src.annotation.event_metadata import MetadataEdit, changed_values, validate_notes
 from src.database.models import BehaviouralEvent, BehaviourEventRevision, EventSubject
 from src.database.repositories import BehaviouralEventRepository, SubjectRepository, SpatialSegmentRepository
 from src.services.annotation_service import AnnotationService
@@ -147,6 +148,7 @@ class BehaviourRevisionService:
     def submit(self, draft, *, actor, reason, auto_associate_segment=True):
         actor, reason = _metadata(actor, reason)
         event_draft, _, _ = self._unpack(draft)
+        validate_notes(event_draft.notes)
         with self.session.begin_nested():
             self._serialize(event_draft.video_id)
             if isinstance(draft, MultiSubjectEventDraft):
@@ -265,6 +267,8 @@ class BehaviourRevisionService:
         if (d.project_id, d.video_id) != (event.project_id, event.video_id):
             raise InvalidAnnotationError("Correction cannot change project/video")
         before = self._state(event.id)
+        if action == "correct" and d.notes != before["notes"]:
+            validate_notes(d.notes)
         prepared = self.annotations._prepare_event(
             d.video_id, d.behaviour_category_id, d.start_time, d.end_time, d.subject_id, d.track_id,
             d.segment_id, d.confidence, d.notes, auto_associate_segment=auto_associate_segment)
@@ -304,6 +308,30 @@ class BehaviourRevisionService:
             self._serialize(video_id)
             event = self._lock(project_id, video_id, event_id, expected_revision, d.track_id)
             return self._correct(event, draft, actor, reason, "correct", None, auto_associate_segment)
+
+    def correct_metadata(self, edit):
+        """Audited time/identity-independent notes/confidence correction.
+
+        Keep historical definition/segment/evidence snapshots exactly as recorded.
+        Do not rebind historical identity or recapture mutable catalogue metadata.
+        Any actual edit reopens pending review, even on archived identities.
+        """
+        if not isinstance(edit, MetadataEdit):
+            raise InvalidAnnotationError("Expected metadata edit")
+        actor, reason = _metadata(edit.actor, edit.reason)
+        t = edit.target
+        with self.session.begin_nested():
+            self._serialize(t.video_id)
+            event = self._lock(t.project_id,t.video_id,t.event_id,t.expected_revision)
+            if event.revision == 0:
+                raise InvalidAnnotationError("Adopt a legacy event before correction")
+            before = self._state(event.id)
+            notes,confidence = changed_values(edit,before["notes"],before["confidence"])
+            with self._authorized(event.id):
+                event.validation_status = "pending"
+                event.notes = notes
+                event.confidence = confidence
+                return self._record(event,"correct",actor,reason,before)
 
     def restore(self, project_id, video_id, event_id, source_revision, *, expected_revision, actor, reason):
         """Restore historical content as a new pending revision using today's valid catalogue."""

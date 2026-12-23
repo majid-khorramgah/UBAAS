@@ -196,3 +196,6 @@ __all__ += ["TimelineService"]
 
 from .batch_annotation_service import BatchAnnotationService, BatchAnnotationError, EditableEthogramService
 __all__ += ["BatchAnnotationService","BatchAnnotationError","EditableEthogramService"]
+
+from .event_metadata_service import EventMetadataService, metadata_snapshot
+__all__ += ["EventMetadataService","metadata_snapshot"]
