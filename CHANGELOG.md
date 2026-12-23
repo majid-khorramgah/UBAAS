@@ -841,3 +841,8 @@ Independent reference partition audit with immutable findings, SHA256 report, me
 ## Phase 16.6 — Class Distribution Analysis
 
 Added version-aware positive-event counts, point-event counts, summed durations, distinct research subjects and source hashes, rare/absent class reporting and partition imbalance statistics. Optional split requires passing independent leakage audit. Immutable JSON report with SHA256; no training authorization. 17 new tests, 98 combined passed locally. No new dependency or migration. Co-occurrence and actual clip coverage remain separate tasks.
+
+
+### Phase 16.7 — Dataset Versioning and Provenance
+
+Hash-linked reference bundles, explicit researcher confirmation, event changes, fresh leakage and distribution reports, exclusive JSON export. No automatic training authorization or persistent registry. See docs/DATASET_VERSIONING.md.
