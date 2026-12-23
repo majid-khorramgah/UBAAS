@@ -3252,3 +3252,8 @@ Added manifest-bound RGB/Pose preparation using existing ClipPlan and extractor,
 ## Phase 16.4 — Video, Subject and Independent-range Splitting
 
 Implemented deterministic group-preserving train/validation/test reference splitting, configurable ratios, seed and temporal gap, manifest-bound fingerprint and explicit insufficient-group failure. See docs/DATASET_SPLITTING.md. No training authorization or new dependencies. 21 new tests; full regression pending.
+
+
+## Phase 16.5 — Leakage Checks
+
+Independent reference partition audit with immutable findings, SHA256 report, membership and identity checks, source hash and temporal conflict detection. Shared source warnings in non-video modes; no automatic training authorization. See docs/DATASET_LEAKAGE.md and docs/verification/PHASE_16_5.md.
