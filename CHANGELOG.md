@@ -756,3 +756,8 @@ Added experimental TorchVision R3D-18 RGB adapter, strict observed clip preproce
 ## Phase 14.6 - Confidence and Temporal Event Generation
 
 Added configurable per-category hysteresis, trailing score smoothing, minimum duration, independent point and duration proposals, strict missing-gap boundaries and evidence provenance. No automatic approval. Overlapping duration evidence is rejected. Focused synthetic tests: 14 passed; full Windows regression and research validation pending. See docs/TEMPORAL_EVENTS.md.
+
+
+## Phase 14.7 - Per-class event evaluation
+
+Added scoped temporal IoU and point matching, explicit exhaustive review coverage, unknown exclusion, one-to-one matching and per-class/micro/macro metrics. See docs/PER_CLASS_EVALUATION.md. Dedicated tests: 20 passed; full regression pending. Research validation not assessed.
