@@ -169,3 +169,6 @@ from src.services.calibrated_movement_service import (
 )
 __all__ += ["CalibratedMovementService","CalibratedMovementReport","GroundContact","GroundContactReview",
             "GroundContactPreview","GroundContactProposal","ProjectedPoint","MetricSegment"]
+
+from src.services.behaviour_domain_service import BehaviourDomainService
+__all__ += ['BehaviourDomainService']
