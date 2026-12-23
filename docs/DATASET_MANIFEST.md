@@ -1,0 +1,5 @@
+# Dataset manifests and sample references
+
+Use `src.datasets.manifest.SampleReference` and `DatasetManifest`. IDs are research pseudonyms scoped to the project. Each event references its annotation revision, video SHA256, sorted unique subject and track IDs, category and definition version, and start/end seconds. Point events are allowed. Multiple labels use separate event IDs. One revision per event per manifest. Manifest ordering is canonical by event ID. `to_json()` returns bytes; `from_json(payload, expected_sha256=...)` requires an independently trusted digest and canonical encoding. Hashes provide integrity, not authenticity. No media or biometric embeddings are stored.
+
+The caller supplies all references; the module cannot establish approval, subject-track membership, video duration, current revision or actual file hash. Unassigned tracks and empty manifests are excluded by initial design. The 100000 sample and 64 MiB import limits are engineering limits. Version is caller supplied, not a persistent registry. No split or leakage guarantee. Training authorization always false. Phase 16.2 will extract approved annotations.
