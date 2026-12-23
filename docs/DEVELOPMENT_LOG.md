@@ -826,3 +826,8 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Added an adapter to the existing AnnotationService, preserving pending creation, project scope, inferred subject and caller-owned transactions. Approval is necessary but not sufficient for training eligibility.
 - 27 dedicated tests passed locally (24 domain and 3 mocked adapter tests); PostgreSQL and full Windows regression pending. No schema or dependency changes. Phase 11.8 Windows: 3102 passed; native Qt diagnostic 0x8001010d remains unresolved.
 - Next: 12.2 — Editable Ethogram definitions and shortcuts.
+
+
+## Phase 12.2 - Editable Ethogram Definitions and Shortcuts
+
+Added validated editable definitions, dimensions, optional exclusive groups, colours, project-scoped shortcuts, optimistic versions and event-time snapshots. Concurrent and sequential behaviours remain independent events. Legacy historical definitions remain unknown. PostgreSQL migration 1220a1e00001; no new dependencies. Full temporal conflict validation and GUI bindings remain future work. Local domain tests: 10 passed; database integration and migration verification pending.

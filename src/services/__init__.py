@@ -172,3 +172,6 @@ __all__ += ["CalibratedMovementService","CalibratedMovementReport","GroundContac
 
 from src.services.behaviour_domain_service import BehaviourDomainService
 __all__ += ['BehaviourDomainService']
+
+from src.services.ethogram_service import EthogramService
+__all__ += ['EthogramService']

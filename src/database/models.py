@@ -349,6 +349,10 @@ class BehaviourCategory(Base, TimestampMixin):
         Boolean, default=True, nullable=False
     )
 
+    dimension: Mapped[str] = mapped_column(String(50), server_default="UNCLASSIFIED", nullable=False)
+    exclusive_group: Mapped[Optional[str]] = mapped_column(String(50))
+    definition_version: Mapped[int] = mapped_column(Integer, server_default="1", nullable=False)
+
     project: Mapped["Project"] = relationship(
         back_populates="behaviour_categories"
     )
@@ -394,6 +398,9 @@ class BehaviouralEvent(Base, TimestampMixin):
         nullable=True,
         index=True,
     )
+
+    # Null means the historical definition was not captured (legacy event).
+    ethogram_snapshot: Mapped[Optional[dict]] = mapped_column(JSONB(none_as_null=True))
 
     behaviour_category_id: Mapped[int] = mapped_column(
         ForeignKey("behaviour_categories.id"),

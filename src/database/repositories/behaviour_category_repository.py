@@ -2,7 +2,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviourCategory
+from src.database.models import BehaviourCategory, Project
 
 
 class BehaviourCategoryRepository:
@@ -94,18 +94,25 @@ class BehaviourCategoryRepository:
             "is_active",
         }
 
-        category = self.get_by_id(category_id)
-
+        project_id = self.session.scalar(select(BehaviourCategory.project_id).where(BehaviourCategory.id == category_id))
+        if project_id is None:
+            return None
+        self.session.scalar(select(Project.id).where(Project.id == project_id).with_for_update())
+        category = self.session.scalar(select(BehaviourCategory).where(BehaviourCategory.id == category_id).with_for_update().execution_options(populate_existing=True))
         if category is None:
             return None
 
+        changed = False
         for field, value in fields.items():
             if field not in allowed_fields:
                 raise ValueError(
                     f"Field '{field}' cannot be updated."
                 )
 
+            changed |= getattr(category, field) != value
             setattr(category, field, value)
+        if changed:
+            category.definition_version += 1
 
         self.session.flush()
 

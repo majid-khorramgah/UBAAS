@@ -4,7 +4,7 @@ import math
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Subject, Video
+from src.database.models import BehaviouralEvent, BehaviourCategory, Subject, Video
 from src.database.repositories.track_repository import TrackRepository
 
 
@@ -42,6 +42,17 @@ class BehaviouralEventRepository:
                 or start_time < track.start_time or end_time > track.end_time):
             raise ValueError("Event must be within the finite track interval.")
 
+    def _ethogram_snapshot(self, category_id, project_id):
+        category = self.session.scalar(select(BehaviourCategory).where(
+            BehaviourCategory.id == category_id).with_for_update().execution_options(populate_existing=True))
+        if category is None:
+            return None  # Existing FK validation remains authoritative.
+        if category.project_id != project_id or not category.is_active:
+            raise ValueError("Invalid or inactive behaviour category")
+        return {key: getattr(category, key) for key in (
+            "code", "name", "definition", "dimension", "exclusive_group", "color",
+            "shortcut", "is_active", "definition_version")}
+
     def create(
         self,
         project_id: int,
@@ -63,6 +74,7 @@ class BehaviouralEventRepository:
             project_id=project_id,
             video_id=video_id,
             behaviour_category_id=behaviour_category_id,
+            ethogram_snapshot=self._ethogram_snapshot(behaviour_category_id, project_id),
             start_time=start_time,
             end_time=end_time,
             segment_id=segment_id,
@@ -188,6 +200,8 @@ class BehaviouralEventRepository:
                 fields.get("start_time", event.start_time), fields.get("end_time", event.end_time),
                 project_id=event.project_id, subject_id=fields.get("subject_id", event.subject_id),
             )
+        if "behaviour_category_id" in fields and fields["behaviour_category_id"] != event.behaviour_category_id:
+            event.ethogram_snapshot = self._ethogram_snapshot(fields["behaviour_category_id"], event.project_id)
         for field, value in fields.items():
             setattr(event, field, value)
 
