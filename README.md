@@ -3031,3 +3031,26 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Next: Phase 13.2 — Event Creation and Editing.
 
 - Final local full regression: 3488 passed, one trusted-pretrained-OSNet opt-in skip, one upstream warning; Alembic clean before/after. Windows target: 3489 collected with checkpoints enabled, acceptance pending.
+
+
+## Phase 13.2 — Event Creation and Editing
+
+- Added immutable manual event commands for instantaneous, duration, ordinary and multi-subject observations. Scope and identity derive from explicitly selected tokens; category definition versions, selection state and expected event revisions are revalidated before saving.
+- Added a transaction-aware manual event service using the existing managed revision journal. New and corrected events remain pending; corrections of approved events reopen the approval gate. Sequential, repeated and overlapping annotations are independently stored. SOCIAL and GROUP still require their distinct observed evidence.
+- Added an embeddable PySide6 event editor and standalone preview (`python -m scripts.demo_annotation_editor`), with explicit opt-in live database mode, existing managed event loading, segment choices, basic notes/confidence and researcher/reason. Legacy events are not implicitly adopted. See [Manual event editing](docs/MANUAL_EVENT_EDITING.md) and [Phase 13.2 verification](docs/verification/PHASE_13_2.md).
+- No new dependencies or migrations. Phase 13.3 will add timeline event operations; advanced notes/confidence, review, undo/redo and workflow acceptance remain in their stated later stages.
+
+### Supplementary desktop design and deployment targets (Phases 18 and 22)
+
+These planned refinements extend the existing 23-phase roadmap without replacing earlier requirements or renumbering stages.
+
+- Proposed Phase 18.0: establish the shared PySide6 desktop design system (typography, spacing, iconography, semantic colours, accessible contrast, focus states and common components).
+- Phase 18.1–18.5: integrate a professional, modular research workspace with a central video viewer, resizable panels for Subjects/Tracks, Behaviour/Ethogram, Timeline/Spatial Segments, Review Queue and Research Tools. Support consistent menus, navigation and recoverable workspace layouts.
+- Phase 18.6: integrate independent overlay display controls, light/dark/system-following themes, user colour preferences and persistent layout/theme settings.
+- Phase 18.7–18.9: responsive background tasks, progress/cancellation, keyboard workflows, session recovery, accessibility/usability and integrated GUI testing.
+- Phase 22.4: target native Windows executable/installer, Linux distributable (e.g. AppImage or DEB), and macOS application bundle/DMG where supported. Select packaging tools after platform compatibility assessment; build per OS/architecture, document PostgreSQL/model asset provisioning, and test the actual supported distributions.
+- Phase 22.8: clean-environment install, execution, upgrade and platform compatibility acceptance. Signing/notarization and additional platform support depend on available tooling and credentials.
+
+These are planned deliverables, not claims that the final desktop or platform packages already exist. The current Phase 13 widgets are reusable workflow components.
+
+- Local verification: 29 new test cases; 64 focused with selection, 340 combined, 3517 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Final form-layout subset: 20 passed. Alembic checks clean, Windows target 3518 collected; Windows acceptance pending.
