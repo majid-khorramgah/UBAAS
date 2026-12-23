@@ -3020,3 +3020,14 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Local software acceptance: 26 new tests passed, 418 behaviour acceptance tests passed (no skips), and 3453 full tests passed with one trusted-pretrained-OSNet opt-in skip and one upstream warning. Alembic checks clean before/after regression at 1270a1e00001. Windows collection target 3454; Windows acceptance pending; Phase 12.7 Windows output not supplied. No dependency, production-code or migration changes.
 - Phase 12 backend software integration accepted locally. Managed revisions remain opt-in for legacy events, and current approval is only a prerequisite for dataset eligibility. GUI workflows, automated recognition, scientific field validation, authentication/retention and the prior native Qt concern remain outside this acceptance.
 - Details: [Integration tests](docs/BEHAVIOUR_ANNOTATION_INTEGRATION_TESTS.md), [Phase 12.8 verification](docs/verification/PHASE_12_8.md). Next: Phase 13 — Manual Annotation Tools, 13.1 Subject and track selection.
+
+
+## Phase 13.1 — Subject and Track Selection
+
+- Added immutable, distinct selection contexts/choices/tokens for subject-only, assigned or unassigned track, and multiple subjects. Active project/video scope and inclusive recorded track interval at the playhead are enforced. No identity assignment or visibility inference is made; unavailable linked subjects block track selection.
+- Added read-only catalogue and stale-target revalidation (subject/track revisions, assignment, metadata, scope and annotation interval). Optional caller-owned READ COMMITTED write handoff serializes managed video operations and locks Track then ordered Subjects. The existing managed annotation service retains final validation; selection is not authorization or approval.
+- Added embeddable PySide6 selection panel, explicit Use selection, clear/reload/mode invalidation and standalone synthetic demo (`python -m scripts.demo_annotation_selection`). Optional live catalogue preview is read-only. Complete GUI/player integration, event editing and timeline controls remain later stages.
+- Local software verification: 35 dedicated tests (18 pure contracts, 10 PostgreSQL, 7 Qt) and 311 related tests passed. No dependencies or migrations added. See [Subject and track selection](docs/ANNOTATION_SELECTION.md) and [Phase 13.1 verification](docs/verification/PHASE_13_1.md) for final full regression and limitations. Windows acceptance and research validation remain pending.
+- Next: Phase 13.2 — Event Creation and Editing.
+
+- Final local full regression: 3488 passed, one trusted-pretrained-OSNet opt-in skip, one upstream warning; Alembic clean before/after. Windows target: 3489 collected with checkpoints enabled, acceptance pending.
