@@ -54,3 +54,25 @@ def test_artifact(tmp_path):
     assert loaded.spec.weights_sha256==digest
     assert loaded.predict(example(9).window)==model.predict(example(9).window)
     with pytest.raises(RecognitionError): evaluate_baseline(loaded,[example(0)])
+
+def test_svm_group_calibration():
+    rows=[example(i) for i in range(12)]
+    rows[1]=replace(rows[1],group=rows[0].group)
+    rows[2]=replace(rows[2],window=replace(rows[2].window,video_id=rows[1].window.video_id))
+    folds=calibration_splits(rows,[i%2 for i in range(12)],42)
+    assert sorted(i for _,b in folds for i in b)==list(range(12))
+    for a,b in folds:
+        check_split([rows[i] for i in a],[rows[i] for i in b])
+
+
+def test_svm_insufficient_groups():
+    with pytest.raises(RecognitionError,match='independent'):
+        train_baseline(specification(),[example(0),example(1)],'svm')
+
+
+def test_svm_artifact(tmp_path):
+    model=train_baseline(specification(),[example(i) for i in range(12)],'svm')
+    path=tmp_path/'svm.pkl'
+    digest=save_baseline(model,path)
+    loaded=load_baseline(path,digest,trusted=True)
+    assert loaded.predict(example(15).window)==model.predict(example(15).window)

@@ -7,3 +7,8 @@ ReviewedExample requires explicit positive/negative labels and a review referenc
 Use train_baseline(spec, examples, algorithm, seed, parameters), recognize(model, window), evaluate_baseline(model, held_out_examples). The demo uses synthetic labels only. Model persistence uses pickle: never load untrusted files; checksum verifies integrity, not trust. Use the same Python/scikit-learn environment for loading. Files are created exclusively, not overwritten. Split metadata is retained, not source images. Model registry integration uses the existing recognizer interface.
 
 Run `python -m scripts.demo_behaviour_baselines` and `python -m pytest tests/test_behaviour_baselines.py -q`. Install the single requirements.txt. No migration. Scientific validation not assessed.
+
+
+## Phase 14.3 stability patch
+
+Explicit group-disjoint SVM probability calibration replaces deprecated probability=True. Insufficient independent calibration groups are rejected; retrain old SVM artifacts. Windows native Qt COM and geometry diagnostics remain open; offscreen is diagnostic only. See docs/verification/PHASE_14_3_STABILITY.md.

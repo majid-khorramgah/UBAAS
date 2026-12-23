@@ -112,10 +112,37 @@ class BaselineRecognizer:
         return tuple(output)
 
 
+def calibration_splits(examples, y, seed):
+    """Connected components prevent shared group, video ID or hash across folds."""
+    from sklearn.model_selection import StratifiedGroupKFold
+    parent = list(range(len(examples)))
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    seen = {}
+    for i, e in enumerate(examples):
+        for key in ((0,e.group),(1,e.window.project_id,e.window.video_id),(2,e.window.video_sha256)):
+            if key in seen:
+                parent[root(i)] = root(seen[key])
+            else:
+                seen[key] = i
+    groups = np.array([root(i) for i in range(len(examples))])
+    y = np.asarray(y)
+    for n in range(min(5,len(set(groups)),int(sum(y==0)),int(sum(y==1))),1,-1):
+        cv = StratifiedGroupKFold(n_splits=n,shuffle=True,random_state=seed)
+        folds = list(cv.split(np.zeros(len(y)),y,groups))
+        if all(set(y[a]) == set(y[b]) == {0,1} for a,b in folds):
+            return folds
+    raise RecognitionError('Insufficient independent positive and negative groups for SVM calibration')
+
+
 def train_baseline(spec, examples, algorithm='random_forest', seed=42, parameters=None):
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.svm import SVC
+    from sklearn.calibration import CalibratedClassifierCV
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
     from dataclasses import replace
@@ -131,7 +158,8 @@ def train_baseline(spec, examples, algorithm='random_forest', seed=42, parameter
         raise RecognitionError('Unsupported parameter')
     models={}
     for label in spec.labels:
-        rows=[(features(e.window,spec),dict(e.labels)[label.category_id]) for e in examples if label.category_id in dict(e.labels)]
+        selected=[e for e in examples if label.category_id in dict(e.labels)]
+        rows=[(features(e.window,spec),dict(e.labels)[label.category_id]) for e in selected]
         if {y for x,y in rows}!={0,1}:
             raise RecognitionError('Each label requires reviewed positives and negatives')
         x,y=zip(*rows)
@@ -140,7 +168,8 @@ def train_baseline(spec, examples, algorithm='random_forest', seed=42, parameter
         elif algorithm=='logistic_regression':
             model=make_pipeline(StandardScaler(),LogisticRegression(random_state=seed,**params))
         else:
-            model=make_pipeline(StandardScaler(),SVC(probability=True,random_state=seed,**params))
+            folds=calibration_splits(selected,y,seed)
+            model=CalibratedClassifierCV(make_pipeline(StandardScaler(),SVC(random_state=seed,**params)),cv=folds,ensemble=False)
         model.fit(np.array(x),np.array(y))
         models[label.category_id]=model
     return BaselineRecognizer(replace(spec,backend='sklearn-'+algorithm,weights_sha256=None),algorithm,models,examples)

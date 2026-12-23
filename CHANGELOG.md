@@ -732,3 +732,8 @@ Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten 
 
 - Added independent Random Forest, Logistic Regression and SVM duration-window classifiers, reviewed-label contract, grouped leakage checks, held-out metrics and trusted model persistence. Added scikit-learn to the single requirements file. No database approval writes or migration.
 - Local 92 focused tests passed; PostgreSQL setup unavailable, full regression pending. Synthetic demo only; scientific validation not assessed. See docs/BEHAVIOUR_BASELINES.md and docs/verification/PHASE_14_3.md.
+
+
+## Phase 14.3 stability patch
+
+Explicit group-disjoint SVM probability calibration replaces deprecated probability=True. Insufficient independent calibration groups are rejected; retrain old SVM artifacts. Windows native Qt COM and geometry diagnostics remain open; offscreen is diagnostic only. See docs/verification/PHASE_14_3_STABILITY.md.
