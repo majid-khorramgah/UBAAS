@@ -576,3 +576,8 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Local dedicated tests: 45 passed; combined trajectory, Track, revision and DB regression: 907 passed. Synthetic CLI validated. See docs/TRAJECTORY_CALIBRATION.md and docs/verification/PHASE_11_7.md.
 - Full local regression: **3091 passed, 1 pre-existing optional trusted OSNet checkpoint skip, zero failures (87.98 s)**; Alembic check clean. Expected Windows with previously enabled checkpoints: 3092 passed.
 - Next: Phase 11.8 — Trajectory integration tests.
+
+
+## Phase 11.8 — Trajectory Integration Tests
+
+- Added cross-service trajectory acceptance tests and isolated Qt acceptance runner. Full acceptance pending PostgreSQL/Qt execution.
