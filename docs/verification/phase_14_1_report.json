@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "phase": "14.1",
+  "baseline_windows": {
+    "phase": "13.8",
+    "passed": 3675,
+    "seconds": 390.75
+  },
+  "phase_13_local_acceptance": {
+    "software_acceptance": "passed",
+    "research_validation": "not_assessed",
+    "returncode": 0,
+    "junit_valid": true,
+    "native_diagnostic": false,
+    "missing_test_modules": [],
+    "tests": 287,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "missing_files": []
+  },
+  "new_cases": 73,
+  "focused": {
+    "passed": 73,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "full": {
+    "passed": 3747,
+    "skipped": 1,
+    "warnings": 1,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 112.44
+  },
+  "skip_reason": "Trusted pretrained OSNet checkpoint variables not set",
+  "platform": "Linux / Python 3.12 / PostgreSQL / offscreen PySide6",
+  "alembic_head": "1270a1e00001",
+  "alembic_check": "clean before and after",
+  "dependencies_changed": false,
+  "migration_changed": false,
+  "windows_expected_collection": 3748,
+  "windows_acceptance": "pending",
+  "software_acceptance": "passed",
+  "research_validation": "not_assessed"
+}

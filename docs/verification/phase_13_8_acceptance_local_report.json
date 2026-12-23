@@ -1,0 +1,13 @@
+{
+  "software_acceptance": "passed",
+  "research_validation": "not_assessed",
+  "returncode": 0,
+  "junit_valid": true,
+  "native_diagnostic": false,
+  "missing_test_modules": [],
+  "tests": 287,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "missing_files": []
+}

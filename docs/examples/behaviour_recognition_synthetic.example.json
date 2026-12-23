@@ -1,0 +1,103 @@
+{
+  "model": {
+    "project_id": 1,
+    "model_id": "synthetic-demo",
+    "version": "v1",
+    "backend": "scripted-test-double",
+    "labels": [
+      {
+        "category_id": 1,
+        "code": "WALK",
+        "definition_version": 1,
+        "target": "individual",
+        "kinds": [
+          "duration"
+        ],
+        "operational_profile": null
+      },
+      {
+        "category_id": 2,
+        "code": "PHONE",
+        "definition_version": 1,
+        "target": "individual",
+        "kinds": [
+          "instantaneous",
+          "duration"
+        ],
+        "operational_profile": null
+      },
+      {
+        "category_id": 3,
+        "code": "LOOK",
+        "definition_version": 1,
+        "target": "individual",
+        "kinds": [
+          "instantaneous",
+          "duration"
+        ],
+        "operational_profile": null
+      }
+    ],
+    "modalities": [
+      "box"
+    ],
+    "min_frames": 1,
+    "weights_sha256": null,
+    "pose_schema": null
+  },
+  "project_id": 1,
+  "video_id": 1,
+  "video_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "input_sha256": "858a9a65d71b9f792b479288274243ffa28f544337b256f223c96a51dcf71ccb",
+  "track_ids": [
+    101
+  ],
+  "window_start": 0,
+  "window_end": 2,
+  "policy": {
+    "default": 0.5,
+    "overrides": [
+      [
+        2,
+        0.7
+      ]
+    ]
+  },
+  "candidates": [
+    {
+      "category_id": 1,
+      "start": 0,
+      "end": 2,
+      "score": 0.81
+    },
+    {
+      "category_id": 3,
+      "start": 1,
+      "end": 1,
+      "score": 0.25
+    },
+    {
+      "category_id": 2,
+      "start": 1,
+      "end": 2,
+      "score": 0.72
+    }
+  ],
+  "protocol": "ubaas-behaviour-recognition-v1",
+  "synthetic": true,
+  "eligible_for_training": false,
+  "suggestions": [
+    {
+      "category_id": 1,
+      "start": 0,
+      "end": 2,
+      "score": 0.81
+    },
+    {
+      "category_id": 2,
+      "start": 1,
+      "end": 2,
+      "score": 0.72
+    }
+  ]
+}

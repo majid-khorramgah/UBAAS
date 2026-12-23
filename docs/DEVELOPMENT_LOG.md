@@ -945,3 +945,13 @@ Explicit event history comparison and recovery, latest-correction undo and immed
 ## Phase 13.8 — Manual Annotation Integration Tests
 
 Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten verifier tests and 31 review/history contract tests passed locally. Full regression, PostgreSQL and Qt acceptance remain pending on the target environment. See docs/MANUAL_ANNOTATION_INTEGRATION_TESTS.md.
+
+
+## Phase 14.1 — Model-independent Behaviour Recognition Architecture
+
+- Researcher-reported Windows Phase 13.8 full regression: 3675 passed in 390.75 s. Independent local Phase 13 acceptance: 287 passed, zero skips or missing modules.
+- Added immutable source-window, multi-track observation, RGB/pose/context, model/version/vocabulary and multilabel candidate contracts. Track targets are not subject identity assignments. Independent per-class thresholds retain all raw candidates; no automatic approvals or training eligibility.
+- Added pluggable recognition protocol, explicit project/model/version registry, active-catalogue compatibility helper, operational profile checks for SOCIAL/GROUP and deterministic source-input fingerprints. Provenance is in-memory only; the source/weights hashes are caller-supplied and their actual bytes must be verified by future loaders.
+- Added synthetic interface demo and 73 contract tests. Local Linux isolated PostgreSQL/offscreen Qt full regression: 3747 passed, 1 existing trusted OSNet opt-in skip, 1 upstream warning, 112.44 s. Alembic clean before/after; Windows collection target 3748, acceptance pending. No new dependencies, migrations or actual trained behaviour models.
+- See [Behaviour recognition](docs/BEHAVIOUR_RECOGNITION.md) and [Phase 14.1 verification](docs/verification/PHASE_14_1.md). Scientific accuracy not assessed.
+- Next: 14.2 — Subject-centred clip and pose extraction.
