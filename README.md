@@ -2967,3 +2967,8 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 ## Phase 12.2 - Editable Ethogram Definitions and Shortcuts
 
 Added validated editable definitions, dimensions, optional exclusive groups, colours, project-scoped shortcuts, optimistic versions and event-time snapshots. Concurrent and sequential behaviours remain independent events. Legacy historical definitions remain unknown. PostgreSQL migration 1220a1e00001; no new dependencies. Full temporal conflict validation and GUI bindings remain future work. Local domain tests: 10 passed; database integration and migration verification pending.
+
+
+## Phase 12.3 - Instantaneous and Duration-based Events
+
+Added explicit temporal event constructors, derived event kind, half-open interval queries and scoped overlap predicates. Independent repeated and concurrent events retain subject/track links and pending review. No migration or dependency changes. Local: 56 unit tests passed (22 new); one PostgreSQL integration test pending because DATABASE_URL is unavailable. Windows baseline: 3142 passed; native Qt diagnostic remains open. Next: 12.4 Multi-subject Events.
