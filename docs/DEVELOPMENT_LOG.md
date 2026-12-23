@@ -1075,3 +1075,8 @@ Implemented deterministic group-preserving train/validation/test reference split
 ## Phase 16.5 — Leakage Checks
 
 Independent reference partition audit with immutable findings, SHA256 report, membership and identity checks, source hash and temporal conflict detection. Shared source warnings in non-video modes; no automatic training authorization. See docs/DATASET_LEAKAGE.md and docs/verification/PHASE_16_5.md.
+
+
+## Phase 16.6 — Class Distribution Analysis
+
+Added version-aware positive-event counts, point-event counts, summed durations, distinct research subjects and source hashes, rare/absent class reporting and partition imbalance statistics. Optional split requires passing independent leakage audit. Immutable JSON report with SHA256; no training authorization. 17 new tests, 98 combined passed locally. No new dependency or migration. Co-occurrence and actual clip coverage remain separate tasks.
