@@ -121,6 +121,23 @@ class AnnotationService:
         Researcher approval must be performed separately.
         """
 
+        fields = self._prepare_event(
+            video_id, behaviour_category_id, start_time, end_time,
+            subject_id, track_id, segment_id, confidence, notes,
+            auto_associate_segment=auto_associate_segment)
+        try:
+            return self.event_repository.create(
+                **fields, validation_status="pending",
+                is_multi_subject=_shared_event, operational_evidence=_operational_evidence)
+        except LookupError as exc:
+            raise EntityNotFoundError(str(exc)) from exc
+        except BehaviourDomainError as exc:
+            raise InvalidAnnotationError(str(exc)) from exc
+
+    def _prepare_event(self, video_id, behaviour_category_id, start_time, end_time,
+                       subject_id=None, track_id=None, segment_id=None,
+                       confidence=None, notes=None, *, auto_associate_segment=True):
+        """Shared validation for creation and audited corrections."""
         # 1. Validate video
         video = self.session.get(Video, video_id)
 
@@ -202,28 +219,10 @@ class AnnotationService:
             except BehaviourDomainError as exc:
                 raise InvalidAnnotationError(str(exc)) from exc
 
-        # 8. Create event; shared callers own the atomic membership savepoint.
-        try:
-            return self.event_repository.create(
-                project_id=video.project_id,
-                video_id=video.id,
-                behaviour_category_id=category.id,
-                start_time=start_time,
-                end_time=end_time,
-                subject_id=subject_id,
-                track_id=track_id,
-                segment_id=segment_id,
-                confidence=confidence,
-                validation_status="pending",
-                notes=notes,
-                is_multi_subject=_shared_event,
-                operational_evidence=_operational_evidence,
-            )
-        except LookupError as exc:
-            raise EntityNotFoundError(str(exc)) from exc
-        except BehaviourDomainError as exc:
-            raise InvalidAnnotationError(str(exc)) from exc
-
+        return dict(project_id=video.project_id, video_id=video.id,
+            behaviour_category_id=category.id, start_time=start_time, end_time=end_time,
+            subject_id=subject_id, track_id=track_id, segment_id=segment_id,
+            confidence=confidence, notes=notes)
 
     def review_event(
         self,

@@ -19,3 +19,10 @@ New annotations may automatically associate with one fully containing
 video-relative spatial segment. Ambiguous or boundary-crossing intervals stay
 unassigned; no timestamps are clipped or shifted. See
 [Segment association](SEGMENT_ASSOCIATION.md) for automatic/explicit point boundaries.
+
+### Phase 12.7 revision-aware validation
+
+Use the managed BehaviourRevisionService for new researcher decisions.
+Explicit exclusive-group conflicts are checked against approved peers with
+shared identity and half-open temporal overlap. Repeated and independent
+behaviours remain valid. See [Validation and revisions](BEHAVIOUR_VALIDATION_REVISIONS.md).

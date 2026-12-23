@@ -25,3 +25,6 @@ from .segment_association import (SegmentWindow, SegmentResolution, SegmentResol
                                   SegmentLinkSnapshot, resolve_segments)
 __all__ += ["SegmentWindow", "SegmentResolution", "SegmentResolutionStatus",
             "SegmentLinkSnapshot", "resolve_segments"]
+
+from .validation import Severity, ValidationFinding, ValidationReport, ValidationEvent, validate_event
+__all__ += ["Severity", "ValidationFinding", "ValidationReport", "ValidationEvent", "validate_event"]

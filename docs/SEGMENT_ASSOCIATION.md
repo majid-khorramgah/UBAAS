@@ -161,3 +161,11 @@ python -m pytest tests/ -q -rs
 ```
 
 No new Python dependencies.
+
+### Phase 12.7 managed revisions
+
+Managed corrections can change segment links and timing after reopening the
+annotation to pending, preserving the previous location snapshot in the journal.
+The existing pending-link shortcut remains available for legacy events only;
+managed events require an audited correction. See
+[Validation and revisions](BEHAVIOUR_VALIDATION_REVISIONS.md).

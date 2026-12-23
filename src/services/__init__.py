@@ -181,3 +181,6 @@ __all__ += ['MultiSubjectEventService']
 
 from src.services.segment_association_service import SegmentAssociationService
 __all__ += ["SegmentAssociationService"]
+
+from src.services.behaviour_revision_service import BehaviourRevisionService, BehaviourRevisionEntry, StaleBehaviourRevision
+__all__ += ["BehaviourRevisionService", "BehaviourRevisionEntry", "StaleBehaviourRevision"]

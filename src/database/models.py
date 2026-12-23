@@ -373,6 +373,7 @@ class BehaviouralEvent(Base, TimestampMixin):
     __tablename__ = "behavioural_events"
 
     __table_args__ = (
+        CheckConstraint("revision >= 0", name="ck_event_revision_nonnegative"),
         UniqueConstraint("id", "project_id", name="uq_event_id_project"),
         ForeignKeyConstraint(["segment_id", "video_id"], ["spatial_segments.id", "spatial_segments.video_id"],
                              ondelete="NO ACTION", deferrable=True, initially="DEFERRED",
@@ -472,6 +473,9 @@ class BehaviouralEvent(Base, TimestampMixin):
     )
 
     notes: Mapped[Optional[str]] = mapped_column(Text)
+    # Zero identifies pre-contract/legacy events; managed histories start at one.
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+
 
 
 class DetectionRun(Base, TimestampMixin):
@@ -604,3 +608,5 @@ from src.database.trajectory_models import Trajectory, TrajectoryPoint  # noqa: 
 from src.database.trajectory_models import TrajectoryPointRevision  # noqa: E402,F401
 
 from src.database.event_subject_models import EventSubject  # noqa: E402,F401
+
+from src.database.behaviour_revision_models import BehaviourEventRevision

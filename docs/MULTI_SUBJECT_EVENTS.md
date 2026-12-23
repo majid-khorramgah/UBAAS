@@ -121,3 +121,10 @@ A shared event has at most one segment association. The scoped association
 service supports pending reassignment without altering participants, operational
 evidence or timestamps; query by segment returns full membership.
 See [Segment association](SEGMENT_ASSOCIATION.md).
+
+### Phase 12.7 group-aware corrections
+
+The managed revision service atomically corrects complete membership and
+operational evidence; edits return the event to pending, retain its ID and
+append an audit record. Earlier membership and evidence remain in its journal.
+See [Validation and revisions](BEHAVIOUR_VALIDATION_REVISIONS.md).

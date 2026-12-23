@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "phase": "12.7",
+  "migration": "1270a1e00001",
+  "baseline_local": {"phase": "12.6", "passed": 3382, "skipped": 1},
+  "local": {
+    "platform": "Linux", "python": "3.12", "database": "PostgreSQL",
+    "focused": {"passed": 45, "skipped": 0, "warnings": 1, "seconds": 2.61},
+    "combined": {"passed": 410, "skipped": 0, "warnings": 1, "seconds": 6.60},
+    "full": {"passed": 3427, "skipped": 1, "warnings": 1, "seconds": 83.54},
+    "skip_reason": "Trusted pretrained OSNet checkpoint variables not set",
+    "warning": "anyio pytest plugin CallSpec2 deprecation",
+    "alembic_check": "clean before and after full regression",
+    "empty_downgrade_and_reupgrade": "passed",
+    "populated_downgrade_refusal": "passed",
+    "legacy_migration_and_adoption": "passed",
+    "concurrent_managed_approvals": "one approved, one blocked"
+  },
+  "windows_phase_12_7": {"status": "pending", "expected_collection": 3428},
+  "research_validation": "not_assessed"
+}
