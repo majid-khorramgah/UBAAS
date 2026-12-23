@@ -742,3 +742,8 @@ Explicit group-disjoint SVM probability calibration replaces deprecated probabil
 ## Phase 14.4 — YOLO-Pose and temporal model integration
 
 Local trusted YOLO-Pose adapter and experimental single-track multi-label GRU, explicit missing-joint masks, reviewed-label training and group-disjoint validation. See docs/POSE_TEMPORAL.md. Seven focused CPU tests passed; real checkpoint, CUDA and full regression pending. Native Windows COM remains open.
+
+
+## Phase 14.4.2 — Temporal checkpoint and local pose smoke test
+
+Tensor-only GRU checkpoint save/load with SHA-256, explicit model specification and review references. Existing files are not overwritten. Optional local YOLO-Pose smoke test uses UBAAS_POSE_WEIGHTS and a blank RGB crop; it does not validate pedestrian pose accuracy. CUDA, real pedestrian inference and scientific validation remain pending. Native Windows Qt diagnostic remains open.
