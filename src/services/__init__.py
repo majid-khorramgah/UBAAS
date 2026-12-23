@@ -184,3 +184,6 @@ __all__ += ["SegmentAssociationService"]
 
 from src.services.behaviour_revision_service import BehaviourRevisionService, BehaviourRevisionEntry, StaleBehaviourRevision
 __all__ += ["BehaviourRevisionService", "BehaviourRevisionEntry", "StaleBehaviourRevision"]
+
+from src.services.annotation_selection_service import AnnotationSelectionService, StaleAnnotationSelection
+__all__ += ["AnnotationSelectionService", "StaleAnnotationSelection"]

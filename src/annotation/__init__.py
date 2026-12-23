@@ -28,3 +28,8 @@ __all__ += ["SegmentWindow", "SegmentResolution", "SegmentResolutionStatus",
 
 from .validation import Severity, ValidationFinding, ValidationReport, ValidationEvent, validate_event
 __all__ += ["Severity", "ValidationFinding", "ValidationReport", "ValidationEvent", "validate_event"]
+
+from .selection import (SelectionContext, SelectionMode, SubjectChoice, TrackChoice,
+                        SelectionToken, SelectionCatalog)
+__all__ += ["SelectionContext", "SelectionMode", "SubjectChoice", "TrackChoice",
+            "SelectionToken", "SelectionCatalog"]
