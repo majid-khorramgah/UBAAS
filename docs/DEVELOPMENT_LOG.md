@@ -965,3 +965,9 @@ Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten 
 - Added synthetic CLI example, 44 automated tests and independent synthetic clip-to-recognition smoke check. Local Linux isolated PostgreSQL/offscreen Qt: 117 focused passed; full regression 3791 passed, 1 existing trusted OSNet opt-in skip, 1 upstream warning, 102.10 s. Alembic clean before/after, no dependency or migration changes. Target Windows expected collection: 3792; acceptance pending. Scientific model accuracy not assessed.
 - Details: [Behaviour clip extraction](docs/BEHAVIOUR_CLIP_EXTRACTION.md) and [Phase 14.2 verification](docs/verification/PHASE_14_2.md).
 - Next: 14.3 — Scikit-learn baselines.
+
+
+## Phase 14.3 — Scikit-learn behaviour baselines
+
+- Added independent Random Forest, Logistic Regression and SVM duration-window classifiers, reviewed-label contract, grouped leakage checks, held-out metrics and trusted model persistence. Added scikit-learn to the single requirements file. No database approval writes or migration.
+- Local 92 focused tests passed; PostgreSQL setup unavailable, full regression pending. Synthetic demo only; scientific validation not assessed. See docs/BEHAVIOUR_BASELINES.md and docs/verification/PHASE_14_3.md.

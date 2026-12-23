@@ -48,3 +48,6 @@ scipy>=1.13,<2
 
 # 12. Process memory and performance diagnostics
 psutil>=5.9,<8
+
+# 13. Classical behaviour recognition baselines
+scikit-learn>=1.5,<2
