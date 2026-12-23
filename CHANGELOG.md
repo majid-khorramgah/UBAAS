@@ -797,3 +797,8 @@ Added a read-only matching gate for current ACCEPT/CHANGE decisions and supplied
 ## Phase 15.5 — Active Learning Experiments
 
 Added synthetic binary active learning benchmark with five acquisition strategies, fixed development evaluation, group/video leakage checks, budgets and learning curves. Local isolated tests: 16 passed; synthetic demo executed. Windows regression pending. No new dependencies or migrations. Real approved dataset integration and scientific validation remain open. See docs/LEARNING_EXPERIMENTS.md.
+
+
+## Phase 15.6 - Training and Evaluation Orchestration
+
+Added synthetic offline binary training and independent development evaluation, immutable run reports and leakage checks. No automatic approval or production training. 15 new tests; 108 learning tests passed locally. Windows regression pending. See docs/LEARNING_ORCHESTRATION.md.
