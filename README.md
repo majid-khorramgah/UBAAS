@@ -3112,3 +3112,13 @@ UI and acceptance documentation.
 - Added an independent reusable PySide6 metadata panel and synthetic preview (`python -m scripts.demo_event_metadata`); scoped live mode is documented in [Event metadata](docs/EVENT_METADATA.md). Final integrated desktop remains planned for Phase 18.
 - Local software verification: 42 new tests; 176 focused, 452 related, 3629 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Alembic clean before/after; no new dependencies or migrations. Windows collection target 3630, acceptance pending. See [Phase 13.5 verification](docs/verification/PHASE_13_5.md).
 - Next: Phase 13.6 — Validation and Approval.
+
+
+## Phase 13.6 — Validation and Approval
+
+Managed review queue, explicit researcher decisions, stale revision checks, status-only reopening and standalone review panel. See docs/MANUAL_REVIEW.md and docs/verification/PHASE_13_6.md. Focused contract tests passed; live integration and full regression pending.
+
+
+## Phase 13.7 — Undo/Redo and Revision History
+
+Explicit event history comparison and recovery, latest-correction undo and immediate recovery reversal. Recovery creates a new pending revision with actor, reason and source revision. See docs/MANUAL_HISTORY.md. Target-platform integration verification pending.
