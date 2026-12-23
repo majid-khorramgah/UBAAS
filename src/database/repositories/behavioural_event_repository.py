@@ -4,6 +4,8 @@ import math
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from src.annotation.operational import validate_operational_event
+from src.annotation.domain import BehaviourDomainError
 from src.database.models import BehaviouralEvent, BehaviourCategory, EventSubject, Subject, Video
 from src.database.repositories.track_repository import TrackRepository
 
@@ -49,9 +51,12 @@ class BehaviouralEventRepository:
             return None  # Existing FK validation remains authoritative.
         if category.project_id != project_id or not category.is_active:
             raise ValueError("Invalid or inactive behaviour category")
-        return {key: getattr(category, key) for key in (
+        snapshot = {key: getattr(category, key) for key in (
             "code", "name", "definition", "dimension", "exclusive_group", "color",
             "shortcut", "is_active", "definition_version")}
+        if category.operational_profile is not None:
+            snapshot["operational_profile"] = category.operational_profile
+        return snapshot
 
     def create(
         self,
@@ -66,15 +71,28 @@ class BehaviouralEventRepository:
         confidence: float | None = None,
         validation_status: str = "pending",
         notes: str | None = None,
+        *,
+        is_multi_subject: bool = False,
+        operational_evidence=None,
     ) -> BehaviouralEvent:
 
         self._validate_track_interval(track_id, video_id, start_time, end_time,
                                       project_id=project_id, subject_id=subject_id)
+        if type(is_multi_subject) is not bool:
+            raise BehaviourDomainError("Invalid shared event marker")
+        if is_multi_subject and (subject_id is not None or track_id is not None):
+            raise BehaviourDomainError("Shared event cannot have a primary subject or track")
+        snapshot = self._ethogram_snapshot(behaviour_category_id, project_id)
+        validate_operational_event((snapshot or {}).get("operational_profile"), operational_evidence,
+                                   is_multi_subject=is_multi_subject, start_time=start_time, end_time=end_time)
+        if operational_evidence is not None:
+            snapshot["operational_evidence"] = operational_evidence.to_record()
         event = BehaviouralEvent(
             project_id=project_id,
             video_id=video_id,
             behaviour_category_id=behaviour_category_id,
-            ethogram_snapshot=self._ethogram_snapshot(behaviour_category_id, project_id),
+            ethogram_snapshot=snapshot,
+            is_multi_subject=is_multi_subject,
             start_time=start_time,
             end_time=end_time,
             segment_id=segment_id,
@@ -214,7 +232,11 @@ class BehaviouralEventRepository:
                 project_id=event.project_id, subject_id=fields.get("subject_id", event.subject_id),
             )
         if "behaviour_category_id" in fields and fields["behaviour_category_id"] != event.behaviour_category_id:
-            event.ethogram_snapshot = self._ethogram_snapshot(fields["behaviour_category_id"], event.project_id)
+            snapshot = self._ethogram_snapshot(fields["behaviour_category_id"], event.project_id)
+            validate_operational_event((snapshot or {}).get("operational_profile"), None,
+                                       is_multi_subject=False, start_time=fields.get("start_time", event.start_time),
+                                       end_time=fields.get("end_time", event.end_time))
+            event.ethogram_snapshot = snapshot
         for field, value in fields.items():
             setattr(event, field, value)
 

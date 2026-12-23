@@ -11,6 +11,12 @@ class BehaviourDomainService:
         self.annotations = AnnotationService(session)
 
     def submit(self, draft: BehaviourEventDraft) -> BehaviourEventSnapshot:
+        return self._submit(draft)
+
+    def _submit_shared(self, draft: BehaviourEventDraft, evidence) -> BehaviourEventSnapshot:
+        return self._submit(draft, _shared_event=True, _operational_evidence=evidence)
+
+    def _submit(self, draft: BehaviourEventDraft, **shared_fields) -> BehaviourEventSnapshot:
         if not isinstance(draft, BehaviourEventDraft):
             raise InvalidAnnotationError('Expected BehaviourEventDraft')
         video = self.session.get(Video, draft.video_id)
@@ -22,7 +28,7 @@ class BehaviourDomainService:
             video_id=draft.video_id, behaviour_category_id=draft.behaviour_category_id,
             start_time=draft.start_time, end_time=draft.end_time,
             subject_id=draft.subject_id, track_id=draft.track_id,
-            segment_id=draft.segment_id, confidence=draft.confidence, notes=draft.notes)
+            segment_id=draft.segment_id, confidence=draft.confidence, notes=draft.notes, **shared_fields)
         return snapshot_event(event)
 
 

@@ -14,3 +14,9 @@ __all__ += ['EventKind', 'active_at', 'overlaps']
 
 from .multi_subject import MultiSubjectEventDraft, MultiSubjectEventSnapshot
 __all__ += ['MultiSubjectEventDraft', 'MultiSubjectEventSnapshot']
+
+from .operational import (OperationalProfile, OperationalEvidence, EvidenceCue,
+                          OperationalRule, operational_rule, validate_operational_event)
+from .ethogram import social_group_definitions
+__all__ += ["OperationalProfile", "OperationalEvidence", "EvidenceCue", "OperationalRule",
+            "operational_rule", "validate_operational_event", "social_group_definitions"]

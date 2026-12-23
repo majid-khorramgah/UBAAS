@@ -103,3 +103,13 @@ python -m pytest tests/ -q -rs
 ```
 
 No new Python dependency. Use the existing unified requirements.txt.
+
+
+## Phase 12.5 extension
+
+When a category's operational profile is activated, shared submission now
+requires a matching immutable observation/evidence record. GROUP needs positive
+duration; SOCIAL may be instantaneous or durational. The event snapshot retains
+the evidence and the existing shared-event member linkage remains independent.
+Unprofiled historical events retain their original semantics. See
+[SOCIAL_GROUP_OPERATIONAL_DEFINITIONS.md](SOCIAL_GROUP_OPERATIONAL_DEFINITIONS.md).

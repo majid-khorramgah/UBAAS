@@ -4,7 +4,7 @@ from itertools import groupby
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.annotation import MultiSubjectEventDraft, MultiSubjectEventSnapshot
+from src.annotation import MultiSubjectEventDraft, MultiSubjectEventSnapshot, OperationalEvidence
 from src.annotation.domain import _id
 from src.database.models import BehaviouralEvent, EventSubject, Video
 from src.database.repositories.subject_repository import SubjectRepository
@@ -42,16 +42,14 @@ class MultiSubjectEventService:
                 if not subject.is_active:
                     raise InvalidAnnotationError("Archived subject cannot join a new event")
 
-            created = self.domain.submit(event)
+            created = self.domain._submit_shared(event, draft.operational_evidence)
             row = self.session.get(BehaviouralEvent, created.event_id)
-            row.is_multi_subject = True
-            self.session.flush()
             self.session.add_all([
                 EventSubject(event_id=row.id, subject_id=sid, project_id=event.project_id)
                 for sid in draft.participant_ids
             ])
             self.session.flush()
-            return MultiSubjectEventSnapshot(created, draft.participant_ids)
+            return MultiSubjectEventSnapshot(created, draft.participant_ids, draft.operational_evidence)
 
     @staticmethod
     def _query(project_id, video_id):
@@ -72,8 +70,11 @@ class MultiSubjectEventService:
         result = []
         for _, group in groupby(rows, key=lambda pair: pair[0].id):
             members = list(group)
+            event = members[0][0]
+            record = (event.ethogram_snapshot or {}).get("operational_evidence")
+            evidence = OperationalEvidence.from_record(record) if record is not None else None
             result.append(MultiSubjectEventSnapshot(
-                snapshot_event(members[0][0]), tuple(pair[1] for pair in members)))
+                snapshot_event(event), tuple(pair[1] for pair in members), evidence))
         return tuple(result)
 
     def get(self, project_id: int, video_id: int, event_id: int) -> MultiSubjectEventSnapshot:

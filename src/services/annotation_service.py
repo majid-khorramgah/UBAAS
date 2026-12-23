@@ -3,6 +3,7 @@ import math
 
 from sqlalchemy.orm import Session
 
+from src.annotation.domain import BehaviourDomainError
 from src.database.models import (
     Video,
     Subject,
@@ -107,6 +108,9 @@ class AnnotationService:
         segment_id: int | None = None,
         confidence: float | None = None,
         notes: str | None = None,
+        *,
+        _shared_event: bool = False,
+        _operational_evidence=None,
     ):
         """
         Create a new behavioural event.
@@ -209,20 +213,26 @@ class AnnotationService:
                     "Annotation must be within the spatial segment interval."
                 )
 
-        # 8. Create event
-        return self.event_repository.create(
-            project_id=video.project_id,
-            video_id=video.id,
-            behaviour_category_id=category.id,
-            start_time=start_time,
-            end_time=end_time,
-            subject_id=subject_id,
-            track_id=track_id,
-            segment_id=segment_id,
-            confidence=confidence,
-            validation_status="pending",
-            notes=notes,
-        )
+        # 8. Create event; shared callers own the atomic membership savepoint.
+        try:
+            return self.event_repository.create(
+                project_id=video.project_id,
+                video_id=video.id,
+                behaviour_category_id=category.id,
+                start_time=start_time,
+                end_time=end_time,
+                subject_id=subject_id,
+                track_id=track_id,
+                segment_id=segment_id,
+                confidence=confidence,
+                validation_status="pending",
+                notes=notes,
+                is_multi_subject=_shared_event,
+                operational_evidence=_operational_evidence,
+            )
+        except BehaviourDomainError as exc:
+            raise InvalidAnnotationError(str(exc)) from exc
+
 
     def review_event(
         self,

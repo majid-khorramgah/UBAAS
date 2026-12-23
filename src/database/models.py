@@ -313,6 +313,12 @@ class BehaviourCategory(Base, TimestampMixin):
     __tablename__ = "behaviour_categories"
 
     __table_args__ = (
+        CheckConstraint("""operational_profile IS NULL OR (
+    exclusive_group IS NULL AND (
+        (operational_profile = 'SOCIAL_V1' AND code = 'SOCIAL' AND dimension = 'SOCIAL_INTERACTION')
+        OR (operational_profile = 'GROUP_V1' AND code = 'GROUP' AND dimension = 'GROUP_MEMBERSHIP')
+    )
+)""", name="ck_category_operational_profile"),
         UniqueConstraint(
             "project_id",
             "code",
@@ -353,6 +359,7 @@ class BehaviourCategory(Base, TimestampMixin):
     dimension: Mapped[str] = mapped_column(String(50), server_default="UNCLASSIFIED", nullable=False)
     exclusive_group: Mapped[Optional[str]] = mapped_column(String(50))
     definition_version: Mapped[int] = mapped_column(Integer, server_default="1", nullable=False)
+    operational_profile: Mapped[Optional[str]] = mapped_column(String(50))
 
     project: Mapped["Project"] = relationship(
         back_populates="behaviour_categories"
@@ -364,6 +371,28 @@ class BehaviouralEvent(Base, TimestampMixin):
 
     __table_args__ = (
         UniqueConstraint("id", "project_id", name="uq_event_id_project"),
+        CheckConstraint("""(
+    (ethogram_snapshot->>'operational_profile') IS NULL
+    AND (ethogram_snapshot->'operational_evidence') IS NULL
+) OR (
+    is_multi_subject
+    AND COALESCE(
+        ((ethogram_snapshot->>'operational_profile') = 'SOCIAL_V1'
+         AND (ethogram_snapshot->>'code') = 'SOCIAL'
+         AND (ethogram_snapshot->>'dimension') = 'SOCIAL_INTERACTION')
+        OR ((ethogram_snapshot->>'operational_profile') = 'GROUP_V1'
+         AND (ethogram_snapshot->>'code') = 'GROUP'
+         AND (ethogram_snapshot->>'dimension') = 'GROUP_MEMBERSHIP'
+         AND end_time > start_time), false)
+    AND ((ethogram_snapshot->'operational_evidence'->>'profile')
+         = (ethogram_snapshot->>'operational_profile')) IS TRUE
+    AND (jsonb_typeof(ethogram_snapshot->'operational_evidence') = 'object') IS TRUE
+    AND (CASE WHEN jsonb_typeof(ethogram_snapshot->'operational_evidence'->'cues') = 'array'
+              THEN jsonb_array_length(ethogram_snapshot->'operational_evidence'->'cues') > 0
+              ELSE false END)
+    AND (jsonb_typeof(ethogram_snapshot->'operational_evidence'->'observation') = 'string'
+         AND length(btrim(ethogram_snapshot->'operational_evidence'->>'observation')) BETWEEN 1 AND 2000) IS TRUE
+)""", name="ck_event_operational_snapshot"),
         CheckConstraint(
             "NOT is_multi_subject OR (subject_id IS NULL AND track_id IS NULL)",
             name="ck_event_multi_subject_no_primary",
