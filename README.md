@@ -3238,3 +3238,7 @@ Adds a process-local, project/model-family scoped offline registry with immutabl
 ## Phase 16.1 — Dataset manifests and sample references
 
 Windows phase 15.8 regression confirmed: 4007 passed. Added immutable project-scoped sample references and canonical JSON manifests with SHA256, event revision, video hash, subject/track IDs, category definition version and timestamps. One reference per event per manifest; simultaneous labels use separate event IDs. References are not approved training data. No database extraction, media copying, splitting, persistent version registry or training authorization. No new dependencies or migration. 20 dedicated tests passed locally; Windows regression pending (4027 expected). See docs/DATASET_MANIFEST.md.
+
+
+### Phase 16.2 — Approved Annotation Extraction
+Read-only PostgreSQL snapshot adapter, current managed approval matching, conservative subject/track checks, video hashing and exclusion reports. No automatic training authorization. Local row-adapter and manifest tests: 40 passed; live PostgreSQL verification pending. See docs/DATASET_EXTRACTION.md.
