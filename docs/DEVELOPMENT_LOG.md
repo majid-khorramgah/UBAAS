@@ -1000,3 +1000,8 @@ Added configurable per-category hysteresis, trailing score smoothing, minimum du
 ## Phase 14.7 - Per-class event evaluation
 
 Added scoped temporal IoU and point matching, explicit exhaustive review coverage, unknown exclusion, one-to-one matching and per-class/micro/macro metrics. See docs/PER_CLASS_EVALUATION.md. Dedicated tests: 20 passed; full regression pending. Research validation not assessed.
+
+
+## Phase 14.8 - Prediction Provenance
+
+Content-addressed recognition and temporal proposal snapshots, explicit caller metadata, exclusive file creation and trusted-digest verification. Predictions remain unapproved. See docs/PREDICTION_PROVENANCE.md. Standalone tests passed; integration and scientific validation pending.
