@@ -2954,3 +2954,11 @@ Append-only state compensation journal; per-Track undo/redo, overlap-aware effec
 - Added four cross-service and Qt integration scenarios and six acceptance-verifier tests. Covers evidence preservation, editing/recovery, gap consistency, stale reviews and scope isolation.
 - Added isolated-process acceptance runner with JUnit and native diagnostic checks. See docs/TRAJECTORY_INTEGRATION_TESTS.md and docs/verification/PHASE_11_8.md.
 - Local: 34 verifier/calibration tests passed; PostgreSQL/Qt and full regression pending. No dependency or migration changes.
+
+
+## Phase 12.1 — Behaviour domain interfaces
+
+- Added immutable event drafts and snapshots, explicit validation status, and a storage-independent writer protocol.
+- Added an adapter to the existing AnnotationService, preserving pending creation, project scope, inferred subject and caller-owned transactions. Approval is necessary but not sufficient for training eligibility.
+- 27 dedicated tests passed locally (24 domain and 3 mocked adapter tests); PostgreSQL and full Windows regression pending. No schema or dependency changes. Phase 11.8 Windows: 3102 passed; native Qt diagnostic 0x8001010d remains unresolved.
+- Next: 12.2 — Editable Ethogram definitions and shortcuts.
