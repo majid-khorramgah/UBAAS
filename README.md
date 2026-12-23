@@ -3064,3 +3064,42 @@ These are planned deliverables, not claims that the final desktop or platform pa
 - Run the non-persistent synthetic preview with `python -m scripts.demo_timeline_editor`; optional explicit live project/video mode is documented in [Timeline event operations](docs/TIMELINE_EVENT_OPERATIONS.md). No new dependencies or migrations.
 - Local verification: 39 new cases; 103 focused, 379 combined, 3556 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Final domain/Qt refinement subset: 30 passed. Alembic clean before/after; Windows collection target 3557, acceptance pending. See [Phase 13.3 verification](docs/verification/PHASE_13_3.md).
 - Next: Phase 13.4 — Batch Annotation and Keyboard Shortcuts.
+
+
+## Phase 13.4 — Batch Annotation and Keyboard Shortcuts
+
+- Added bounded, immutable, editable new-observation batch drafts with add/replace/remove/clear, single project/video scope and duplicate protection. Independent overlapping and multi-subject observations remain supported. An atomic batch facade uses the existing managed revision writer, stable lock ordering and all-or-nothing savepoint; partial failure retains draft queue and reports the failing row. Existing revisions are corrected in the established event/timeline editors.
+- Added project-scoped versioned single-letter/digit shortcuts, configurable in a reusable editable ethogram panel. The shortcut pad is deliberately focus-scoped, does not intercept text fields, ignores auto-repeat and never commits data. Enter queues a validated draft; explicit Save all commits pending events.
+- Added separate editable ethogram tab to add behaviour, rename display name, edit definition/dimension/exclusivity/colour/shortcut, archive and reactivate. Stable codes/profiles and prior observation snapshots remain protected. Conflicting imported shortcut mappings are disabled until repaired.
+- Run the synthetic preview (`python -m scripts.demo_batch_annotation`) or explicit live mode. [Batch annotation guide](docs/BATCH_ANNOTATION.md). No new dependencies or migrations.
+
+### Supplementary cross-cutting editability requirement
+
+User requirement: researcher-facing catalogues, workflows, preferences and
+data management should not depend on hard-coded choices. Provide add, edit,
+remove/deactivate, restore where applicable, search/filter, reset/defaults,
+validation and appropriate import/export controls in their relevant modules.
+This is a design/acceptance target throughout the 23-phase roadmap, not a
+claim that every screen is already implemented.
+
+| Scope | Required management controls / intended integration |
+| --- | --- |
+| Projects, video metadata, locations and segments | Create/edit, unlink/archive/delete where safe; preserve source media by default; CRUD integrated into the Phase 18 workspace. |
+| Subjects, tracks, detections, trajectories | Add/edit/reassign/split/merge/archive or remove erroneous items; preserve provenance and revision recovery; expose existing lifecycle and correction services in Phase 18. |
+| Ethogram, behaviour events and annotations | Editable names/definitions/colours/shortcuts/categories; archive/reactivate, create/edit events, reject/restore observations, batch draft editing, timeline and review. Phase 13.4 implements the ethogram/batch components; Phase 13.6–13.8 and 18 expand full workflow. |
+| Models, thresholds, training datasets, review queues | Configurable choices and thresholds, add/retire/select compatible versions, review/curate/version datasets, preserve approved provenance; integrate in Phases 14–17 and 18. |
+| UI and user preferences | Editable theme/colours, overlay visibility, layout, panel sizes, shortcut assignments and other supported preferences; reset to defaults; Phase 18 design system and integration. |
+| Exports and configuration | Choose format, scope, fields, paths and options; validate settings, backup/recovery and platform installation in relevant later phases. |
+
+Stable identifiers, audit records, scientific approval provenance, source
+uploads and immutable model artifacts are not arbitrary editable fields.
+Where records have dependencies, offer archive/reject/supersede/recover rather
+than silent destructive deletion. Actual hard-delete operations must be
+explicit, authorized, checked for references and documented, with confirmation
+and recoverability where practicable. No arbitrary deletion of research
+history or automatic overwriting of original source media. Any restriction,
+dependency or not-yet-implemented management control must be visible in the
+UI and acceptance documentation.
+
+- Phase 13.4 local verification: 31 new tests; 134 focused, 410 combined and 3587 full-suite passed with one existing trusted OSNet skip and an upstream warning. Final batch/ethogram recheck: 44 passed. Alembic clean, Windows collection target 3588 and acceptance pending. See [Phase 13.4 verification](docs/verification/PHASE_13_4.md).
+- Next: Phase 13.5 — Notes and Confidence Fields.
