@@ -18,7 +18,7 @@ class MultiSubjectEventService:
         self.domain = BehaviourDomainService(session)
         self.subjects = SubjectRepository(session)
 
-    def submit(self, draft: MultiSubjectEventDraft) -> MultiSubjectEventSnapshot:
+    def submit(self, draft: MultiSubjectEventDraft, *, auto_associate_segment=True) -> MultiSubjectEventSnapshot:
         """Create one pending event and all member rows, or none.
 
         Caller owns commit/rollback. The savepoint ensures membership failure
@@ -42,7 +42,8 @@ class MultiSubjectEventService:
                 if not subject.is_active:
                     raise InvalidAnnotationError("Archived subject cannot join a new event")
 
-            created = self.domain._submit_shared(event, draft.operational_evidence)
+            created = self.domain._submit_shared(event, draft.operational_evidence,
+                                                 auto_associate_segment=auto_associate_segment)
             row = self.session.get(BehaviouralEvent, created.event_id)
             self.session.add_all([
                 EventSubject(event_id=row.id, subject_id=sid, project_id=event.project_id)
@@ -90,6 +91,16 @@ class MultiSubjectEventService:
     def list_for_video(self, project_id: int, video_id: int) -> tuple[MultiSubjectEventSnapshot, ...]:
         """Shared events ordered by time and event ID for a video timeline."""
         statement = (self._query(project_id, video_id)
+                     .order_by(BehaviouralEvent.start_time, BehaviouralEvent.id,
+                               EventSubject.subject_id))
+        return self._snapshots(self.session.execute(statement))
+
+    def list_for_segment(self, project_id: int, video_id: int,
+                         segment_id: int | None) -> tuple[MultiSubjectEventSnapshot, ...]:
+        """Shared events for the selected segment, with complete membership."""
+        _id(segment_id, "segment ID", optional=True)
+        statement = (self._query(project_id, video_id)
+                     .where(BehaviouralEvent.segment_id == segment_id)
                      .order_by(BehaviouralEvent.start_time, BehaviouralEvent.id,
                                EventSubject.subject_id))
         return self._snapshots(self.session.execute(statement))

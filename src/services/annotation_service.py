@@ -4,12 +4,13 @@ import math
 from sqlalchemy.orm import Session
 
 from src.annotation.domain import BehaviourDomainError
+from src.annotation.segment_association import resolve_segments
+from src.database.repositories.spatial_segment_repository import SpatialSegmentRepository, segment_window
 from src.database.models import (
     Video,
     Subject,
     Track,
     BehaviourCategory,
-    SpatialSegment,
 )
 
 from src.database.repositories import (
@@ -109,6 +110,7 @@ class AnnotationService:
         confidence: float | None = None,
         notes: str | None = None,
         *,
+        auto_associate_segment: bool = True,
         _shared_event: bool = False,
         _operational_evidence=None,
     ):
@@ -188,30 +190,17 @@ class AnnotationService:
             if not subject.is_active:
                 raise InvalidAnnotationError("Archived subjects cannot be used for new annotations.")
 
-        # 7. Validate spatial segment
-        if segment_id is not None:
-            segment = self.session.get(
-                SpatialSegment,
-                segment_id,
-            )
-
-            if segment is None:
-                raise EntityNotFoundError(
-                    f"Spatial segment {segment_id} does not exist."
-                )
-
-            if segment.video_id != video.id:
-                raise InvalidAnnotationError(
-                    "Spatial segment must belong to the selected video."
-                )
-
-            if (
-                start_time < segment.start_time
-                or end_time > segment.end_time
-            ):
-                raise InvalidAnnotationError(
-                    "Annotation must be within the spatial segment interval."
-                )
+        # 7. Automatic association is conservative; explicit links are
+        # validated by the repository using the final selected segment.
+        if type(auto_associate_segment) is not bool:
+            raise InvalidAnnotationError("auto_associate_segment must be boolean")
+        if segment_id is None and auto_associate_segment:
+            try:
+                resolution = resolve_segments(video.id, start_time, end_time,
+                    (segment_window(row) for row in SpatialSegmentRepository(self.session).list_for_video(video.id)))
+                segment_id = resolution.selected_segment_id
+            except BehaviourDomainError as exc:
+                raise InvalidAnnotationError(str(exc)) from exc
 
         # 8. Create event; shared callers own the atomic membership savepoint.
         try:
@@ -230,6 +219,8 @@ class AnnotationService:
                 is_multi_subject=_shared_event,
                 operational_evidence=_operational_evidence,
             )
+        except LookupError as exc:
+            raise EntityNotFoundError(str(exc)) from exc
         except BehaviourDomainError as exc:
             raise InvalidAnnotationError(str(exc)) from exc
 

@@ -11,6 +11,8 @@ from sqlalchemy import (
     Boolean,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
+    FetchedValue,
     CheckConstraint,
     UniqueConstraint,
     Index,
@@ -145,6 +147,7 @@ class SpatialSegment(Base, TimestampMixin):
     __tablename__ = "spatial_segments"
 
     __table_args__ = (
+        UniqueConstraint("id", "video_id", name="uq_segment_id_video"),
         CheckConstraint(
             "start_time >= 0 AND end_time > start_time",
             name="ck_segment_time_range",
@@ -371,6 +374,9 @@ class BehaviouralEvent(Base, TimestampMixin):
 
     __table_args__ = (
         UniqueConstraint("id", "project_id", name="uq_event_id_project"),
+        ForeignKeyConstraint(["segment_id", "video_id"], ["spatial_segments.id", "spatial_segments.video_id"],
+                             ondelete="NO ACTION", deferrable=True, initially="DEFERRED",
+                             name="fk_event_segment_video"),
         CheckConstraint("""(
     (ethogram_snapshot->>'operational_profile') IS NULL
     AND (ethogram_snapshot->'operational_evidence') IS NULL
@@ -417,9 +423,11 @@ class BehaviouralEvent(Base, TimestampMixin):
         index=True,
     )
 
-    segment_id: Mapped[Optional[int]] = mapped_column(
-        ForeignKey("spatial_segments.id", ondelete="SET NULL"),
-        nullable=True,
+    segment_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True, index=True)
+
+    # Captured by the association trigger; NULL for old links whose history is unknown.
+    segment_snapshot: Mapped[Optional[dict]] = mapped_column(
+        JSONB(none_as_null=True), server_default=FetchedValue(), server_onupdate=FetchedValue(),
     )
 
     subject_id: Mapped[Optional[int]] = mapped_column(

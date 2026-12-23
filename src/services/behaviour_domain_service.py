@@ -10,11 +10,13 @@ class BehaviourDomainService:
         self.session = session
         self.annotations = AnnotationService(session)
 
-    def submit(self, draft: BehaviourEventDraft) -> BehaviourEventSnapshot:
-        return self._submit(draft)
+    def submit(self, draft: BehaviourEventDraft, *, auto_associate_segment=True) -> BehaviourEventSnapshot:
+        fields = {} if auto_associate_segment is True else {"auto_associate_segment": auto_associate_segment}
+        return self._submit(draft, **fields)
 
-    def _submit_shared(self, draft: BehaviourEventDraft, evidence) -> BehaviourEventSnapshot:
-        return self._submit(draft, _shared_event=True, _operational_evidence=evidence)
+    def _submit_shared(self, draft: BehaviourEventDraft, evidence, *, auto_associate_segment=True) -> BehaviourEventSnapshot:
+        return self._submit(draft, _shared_event=True, _operational_evidence=evidence,
+                            auto_associate_segment=auto_associate_segment)
 
     def _submit(self, draft: BehaviourEventDraft, **shared_fields) -> BehaviourEventSnapshot:
         if not isinstance(draft, BehaviourEventDraft):

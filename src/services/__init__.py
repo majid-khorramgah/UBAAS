@@ -178,3 +178,6 @@ __all__ += ['EthogramService']
 
 from src.services.multi_subject_event_service import MultiSubjectEventService
 __all__ += ['MultiSubjectEventService']
+
+from src.services.segment_association_service import SegmentAssociationService
+__all__ += ["SegmentAssociationService"]

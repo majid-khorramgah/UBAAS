@@ -8,6 +8,7 @@ from src.annotation.operational import validate_operational_event
 from src.annotation.domain import BehaviourDomainError
 from src.database.models import BehaviouralEvent, BehaviourCategory, EventSubject, Subject, Video
 from src.database.repositories.track_repository import TrackRepository
+from src.database.repositories.spatial_segment_repository import SpatialSegmentRepository
 
 
 class BehaviouralEventRepository:
@@ -78,6 +79,7 @@ class BehaviouralEventRepository:
 
         self._validate_track_interval(track_id, video_id, start_time, end_time,
                                       project_id=project_id, subject_id=subject_id)
+        SpatialSegmentRepository(self.session).validate_link(segment_id, video_id, project_id, start_time, end_time)
         if type(is_multi_subject) is not bool:
             raise BehaviourDomainError("Invalid shared event marker")
         if is_multi_subject and (subject_id is not None or track_id is not None):
@@ -131,6 +133,15 @@ class BehaviouralEventRepository:
         )
 
         return list(self.session.scalars(statement).all())
+
+    def get_by_segment(self, project_id: int, video_id: int, segment_id: int | None):
+        """One event row each; None selects unassigned events in this scope."""
+        statement = (select(BehaviouralEvent).where(
+            BehaviouralEvent.project_id == project_id, BehaviouralEvent.video_id == video_id,
+            BehaviouralEvent.segment_id == segment_id)
+            .order_by(BehaviouralEvent.start_time, BehaviouralEvent.id)
+            .execution_options(populate_existing=True))
+        return list(self.session.scalars(statement))
 
     def get_by_subject(
         self,
@@ -231,6 +242,14 @@ class BehaviouralEventRepository:
                 fields.get("start_time", event.start_time), fields.get("end_time", event.end_time),
                 project_id=event.project_id, subject_id=fields.get("subject_id", event.subject_id),
             )
+        if any(field in fields and fields[field] != getattr(event, field)
+               for field in ("segment_id", "start_time", "end_time")):
+            new_segment = fields.get("segment_id", event.segment_id)
+            if (event.segment_id is not None or new_segment is not None) and event.validation_status != "pending":
+                raise ValueError("Reviewed event segment requires a revision")
+            SpatialSegmentRepository(self.session).validate_link(
+                new_segment, event.video_id, event.project_id,
+                fields.get("start_time", event.start_time), fields.get("end_time", event.end_time))
         if "behaviour_category_id" in fields and fields["behaviour_category_id"] != event.behaviour_category_id:
             snapshot = self._ethogram_snapshot(fields["behaviour_category_id"], event.project_id)
             validate_operational_event((snapshot or {}).get("operational_profile"), None,

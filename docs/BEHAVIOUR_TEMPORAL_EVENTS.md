@@ -11,3 +11,11 @@ The same instantaneous/interval semantics apply to a shared event. Individual
 and shared events can overlap, repeat or occur sequentially without merging
 identities or cloning a shared event per participant. See
 [MULTI_SUBJECT_EVENTS.md](MULTI_SUBJECT_EVENTS.md).
+
+
+## Phase 12.6 extension
+
+New annotations may automatically associate with one fully containing
+video-relative spatial segment. Ambiguous or boundary-crossing intervals stay
+unassigned; no timestamps are clipped or shifted. See
+[Segment association](SEGMENT_ASSOCIATION.md) for automatic/explicit point boundaries.

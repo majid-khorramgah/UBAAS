@@ -20,3 +20,8 @@ from .operational import (OperationalProfile, OperationalEvidence, EvidenceCue,
 from .ethogram import social_group_definitions
 __all__ += ["OperationalProfile", "OperationalEvidence", "EvidenceCue", "OperationalRule",
             "operational_rule", "validate_operational_event", "social_group_definitions"]
+
+from .segment_association import (SegmentWindow, SegmentResolution, SegmentResolutionStatus,
+                                  SegmentLinkSnapshot, resolve_segments)
+__all__ += ["SegmentWindow", "SegmentResolution", "SegmentResolutionStatus",
+            "SegmentLinkSnapshot", "resolve_segments"]

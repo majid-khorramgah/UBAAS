@@ -44,3 +44,6 @@ __all__ = [
 from src.database.repositories.trajectory_repository import TrajectoryRepository
 
 __all__ += ["TrajectoryRepository"]
+
+from src.database.repositories.spatial_segment_repository import SpatialSegmentRepository
+__all__ += ["SpatialSegmentRepository"]

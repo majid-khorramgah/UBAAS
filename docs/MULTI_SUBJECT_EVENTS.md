@@ -113,3 +113,11 @@ duration; SOCIAL may be instantaneous or durational. The event snapshot retains
 the evidence and the existing shared-event member linkage remains independent.
 Unprofiled historical events retain their original semantics. See
 [SOCIAL_GROUP_OPERATIONAL_DEFINITIONS.md](SOCIAL_GROUP_OPERATIONAL_DEFINITIONS.md).
+
+
+## Phase 12.6 extension
+
+A shared event has at most one segment association. The scoped association
+service supports pending reassignment without altering participants, operational
+evidence or timestamps; query by segment returns full membership.
+See [Segment association](SEGMENT_ASSOCIATION.md).
