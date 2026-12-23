@@ -3233,3 +3233,8 @@ Added local SQLite MLflow tracking for offline training reports, parameters, met
 ## Phase 15.8 — Model Approval, Versioning and Rollback
 
 Adds a process-local, project/model-family scoped offline registry with immutable reports, SHA256 compatible with MLflow report tags, explicit registration, approval/rejection, activation and rollback, optimistic revisions and UTC decision history. Approval requires the configured F1 criterion; activation is separate. Rollback targets an older previously active approved version. No production authorization, persistent registry, MLflow registry integration, authenticated reviewers or real-data validation. Rejected versions remain historical. No dependency or migration changes.
+
+
+## Phase 16.1 — Dataset manifests and sample references
+
+Windows phase 15.8 regression confirmed: 4007 passed. Added immutable project-scoped sample references and canonical JSON manifests with SHA256, event revision, video hash, subject/track IDs, category definition version and timestamps. One reference per event per manifest; simultaneous labels use separate event IDs. References are not approved training data. No database extraction, media copying, splitting, persistent version registry or training authorization. No new dependencies or migration. 20 dedicated tests passed locally; Windows regression pending (4027 expected). See docs/DATASET_MANIFEST.md.
