@@ -3054,3 +3054,13 @@ These planned refinements extend the existing 23-phase roadmap without replacing
 These are planned deliverables, not claims that the final desktop or platform packages already exist. The current Phase 13 widgets are reusable workflow components.
 
 - Local verification: 29 new test cases; 64 focused with selection, 340 combined, 3517 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Final form-layout subset: 20 passed. Alembic checks clean, Windows target 3518 collected; Windows acceptance pending.
+
+
+## Phase 13.3 — Timeline Event Operations
+
+- Added immutable timeline projections and time-only edit commands with deterministic overlapping-event subrows, subject/track lanes and point markers. A shared event is displayed on each participant's lane but retains one event ID and one revision history.
+- Added scoped timeline service for move, resize-start and resize-end, preserving event kind, category snapshot, identity, notes, confidence and evidence. Existing segment links are retained by default; optional conservative reassociation/unassignment is explicit. Stale revision, changed definition, invalid track/identity and out-of-bounds edits fail closed. Operational evidence must be explicitly reconfirmed for a revised interval.
+- Added standalone and embeddable PySide6 timeline with selection/picker, colour/status, filter, zoom, scroll, seek signal, drag/resize proposal and precise numeric time input; persistence requires a separate save with researcher and reason. Corrections reopen pending review. No physical deletion or implicit legacy adoption. Rejection, recovery and integrated video/desktop remain later stages.
+- Run the non-persistent synthetic preview with `python -m scripts.demo_timeline_editor`; optional explicit live project/video mode is documented in [Timeline event operations](docs/TIMELINE_EVENT_OPERATIONS.md). No new dependencies or migrations.
+- Local verification: 39 new cases; 103 focused, 379 combined, 3556 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Final domain/Qt refinement subset: 30 passed. Alembic clean before/after; Windows collection target 3557, acceptance pending. See [Phase 13.3 verification](docs/verification/PHASE_13_3.md).
+- Next: Phase 13.4 — Batch Annotation and Keyboard Shortcuts.
