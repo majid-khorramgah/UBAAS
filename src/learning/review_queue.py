@@ -81,3 +81,11 @@ class ReviewQueue:
     def __len__(self):
         with self._lock:
             return len(self._items)
+
+    def ranked(self, *, policy=None, importance=None, limit=100):
+        """Rank a consistent snapshot without holding the lock during scoring."""
+        from .priority import PriorityPolicy, rank_items
+        with self._lock:
+            rows = tuple(self._items.values())
+        return rank_items(rows, policy=PriorityPolicy() if policy is None else policy,
+                          importance=importance, limit=limit)

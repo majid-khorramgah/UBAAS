@@ -1012,3 +1012,8 @@ Content-addressed recognition and temporal proposal snapshots, explicit caller m
 - Windows Phase 14 regression: 3876 passed; 201 focused chapter tests passed.
 - Added bounded project-scoped in-memory temporal proposal queue with immutable provenance, duplicate protection, FIFO pagination and filters. No automatic approval or training eligibility.
 - 17 local focused tests passed; Windows full regression pending. No migration or dependency changes. Persistence and decisions remain future work. See docs/LEARNING_REVIEW_QUEUE.md.
+
+
+## Phase 15.2 - Uncertainty, Diversity and Importance Scoring
+
+Added configurable read-only review ranking, uncertainty boundary, video/category coverage proxy, category importance and stable FIFO ties. No automatic approval or training. See docs/LEARNING_PRIORITY.md and docs/verification/PHASE_15_2.md. Local focused integration: 35 passed; full Windows regression pending.
