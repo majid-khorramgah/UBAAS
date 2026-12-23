@@ -3267,3 +3267,8 @@ Added version-aware positive-event counts, point-event counts, summed durations,
 ### Phase 16.7 — Dataset Versioning and Provenance
 
 Hash-linked reference bundles, explicit researcher confirmation, event changes, fresh leakage and distribution reports, exclusive JSON export. No automatic training authorization or persistent registry. See docs/DATASET_VERSIONING.md.
+
+
+## Phase 16.8 — Dataset Validation Tests
+
+Added five cross-stage integration tests and an explicit chapter 16 acceptance verifier with log, JUnit XML and JSON evidence. Local chapter suite: 129 passed. Windows regression and scientific validation remain separate. No dependency or migration changes.
