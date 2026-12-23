@@ -3103,3 +3103,12 @@ UI and acceptance documentation.
 
 - Phase 13.4 local verification: 31 new tests; 134 focused, 410 combined and 3587 full-suite passed with one existing trusted OSNet skip and an upstream warning. Final batch/ethogram recheck: 44 passed. Alembic clean, Windows collection target 3588 and acceptance pending. See [Phase 13.4 verification](docs/verification/PHASE_13_4.md).
 - Next: Phase 13.5 — Notes and Confidence Fields.
+
+
+## Phase 13.5 — Notes and Confidence Fields
+
+- Added independently editable notes and confidence fields for managed behavioural events with explicit keep/set/clear operations. Notes support multiline Unicode text; new/changed notes are limited to 10,000 characters, while existing legacy notes can be preserved without truncation. Confidence is optional and finite within [0, 1]; zero and unrated are distinct.
+- Added revision-safe metadata-only corrections with a required researcher identifier and reason, preserving the interval, participants, category/segment snapshots and evidence. Successful changes reopen pending review and retain before/after journal history. Confidence filters never imply approval or model calibration.
+- Added an independent reusable PySide6 metadata panel and synthetic preview (`python -m scripts.demo_event_metadata`); scoped live mode is documented in [Event metadata](docs/EVENT_METADATA.md). Final integrated desktop remains planned for Phase 18.
+- Local software verification: 42 new tests; 176 focused, 452 related, 3629 full-suite passed with one existing trusted OSNet opt-in skip and one upstream warning. Alembic clean before/after; no new dependencies or migrations. Windows collection target 3630, acceptance pending. See [Phase 13.5 verification](docs/verification/PHASE_13_5.md).
+- Next: Phase 13.6 — Validation and Approval.
