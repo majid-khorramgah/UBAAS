@@ -1,0 +1,5 @@
+# Temporal behaviour events
+
+Phase 12.3 derives event kind from existing persisted timestamps: equal timestamps represent an instantaneous observation; positive duration represents an interval. No schema change or inferred duration is required. `BehaviourEventDraft.instantaneous` and `.interval` provide explicit constructors. `active_at` uses exact video seconds for instants and half-open intervals [start, end); `overlaps` compares events within the same project and video. It is a temporal predicate, not an identity or semantic conflict detector. Adjacent intervals do not overlap. No tolerance, frame rounding, interpolation or automatic merging is applied.
+
+Each occurrence remains a separate event through BehaviourDomainService and AnnotationService, including repeated labels and overlapping labels for the same subject and track. New events remain pending; existing ethogram snapshots are retained. The caller owns transactions. The existing video/track boundary validation remains authoritative. Multi-subject events, semantic conflict review, timeline rendering and scientific validation remain future phases. No new dependencies.

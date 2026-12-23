@@ -9,6 +9,11 @@ class BehaviourDomainError(ValueError):
     """Invalid domain input."""
 
 
+class EventKind(str, Enum):
+    INSTANTANEOUS = 'instantaneous'
+    DURATION = 'duration'
+
+
 class ValidationStatus(str, Enum):
     PENDING = 'pending'
     APPROVED = 'approved'
@@ -61,6 +66,21 @@ class BehaviourEventDraft:
                 raise BehaviourDomainError('Confidence outside [0, 1]')
         if self.notes is not None and not isinstance(self.notes, str):
             raise BehaviourDomainError('Notes must be text')
+
+    @property
+    def kind(self) -> EventKind:
+        return EventKind.INSTANTANEOUS if self.start_time == self.end_time else EventKind.DURATION
+
+    @classmethod
+    def instantaneous(cls, project_id, video_id, behaviour_category_id, timestamp, **fields):
+        return cls(project_id, video_id, behaviour_category_id, timestamp, timestamp, **fields)
+
+    @classmethod
+    def interval(cls, project_id, video_id, behaviour_category_id, start_time, end_time, **fields):
+        draft = cls(project_id, video_id, behaviour_category_id, start_time, end_time, **fields)
+        if draft.kind is not EventKind.DURATION:
+            raise BehaviourDomainError('Duration event requires positive duration')
+        return draft
 
     @property
     def duration(self) -> float:
