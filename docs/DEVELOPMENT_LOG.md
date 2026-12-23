@@ -1017,3 +1017,14 @@ Content-addressed recognition and temporal proposal snapshots, explicit caller m
 ## Phase 15.2 - Uncertainty, Diversity and Importance Scoring
 
 Added configurable read-only review ranking, uncertainty boundary, video/category coverage proxy, category importance and stable FIFO ties. No automatic approval or training. See docs/LEARNING_PRIORITY.md and docs/verification/PHASE_15_2.md. Local focused integration: 35 passed; full Windows regression pending.
+
+
+## Phase 15.3 - Researcher review actions
+
+# Review actions (15.3)
+
+ReviewQueue.decide requires explicit confirmation, reviewer, reason, action and expected_revision (zero initially). ACCEPT, REJECT, CHANGE, UNCERTAIN and SKIP remove an item from the pending ranking; REOPEN returns it to pending. Snapshot defaults to all records for backward compatibility; pending_only=True selects pending items. history returns immutable decisions with UTC timestamps. Duplicate enqueue does not reopen. Concurrent decisions at the same revision permit only one writer. History is capped at 1000 decisions per item.
+
+CHANGE requires Correction(category_id, start, end, definition_version). It preserves project, video and tracks and is restricted to the original proposal interval and model label catalog, compatible event kind and target cardinality. Wider edits, new categories, participant changes and operational evidence validation require annotation services. ACCEPT/CHANGE are review decisions, not approved annotations. REJECT does not establish a negative training label. All decisions remain ineligible for training until later eligibility checks. Reviewer identity is caller-supplied, not authenticated. Queue and history are volatile; database persistence, GUI and annotation integration remain open.
+
+Verification: 57 focused tests passed (22 new); full Windows regression pending. No new dependencies or migrations.
