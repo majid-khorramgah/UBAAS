@@ -747,3 +747,7 @@ Local trusted YOLO-Pose adapter and experimental single-track multi-label GRU, e
 ## Phase 14.4.2 — Temporal checkpoint and local pose smoke test
 
 Tensor-only GRU checkpoint save/load with SHA-256, explicit model specification and review references. Existing files are not overwritten. Optional local YOLO-Pose smoke test uses UBAAS_POSE_WEIGHTS and a blank RGB crop; it does not validate pedestrian pose accuracy. CUDA, real pedestrian inference and scientific validation remain pending. Native Windows Qt diagnostic remains open.
+
+
+## Phase 14.5 — Compatible RGB video experiment
+Added experimental TorchVision R3D-18 RGB adapter, strict observed clip preprocessing and masked multi-label loss. Random initialization only; VideoMAE and scientific validation pending. See docs/VIDEO_EXPERIMENTS.md and docs/verification/PHASE_14_5.md.
