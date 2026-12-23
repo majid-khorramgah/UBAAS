@@ -33,3 +33,6 @@ from .selection import (SelectionContext, SelectionMode, SubjectChoice, TrackCho
                         SelectionToken, SelectionCatalog)
 __all__ += ["SelectionContext", "SelectionMode", "SubjectChoice", "TrackChoice",
             "SelectionToken", "SelectionCatalog"]
+
+from .event_editing import EventCategoryChoice, EventEditTarget, ManualEventRequest
+__all__ += ["EventCategoryChoice", "EventEditTarget", "ManualEventRequest"]

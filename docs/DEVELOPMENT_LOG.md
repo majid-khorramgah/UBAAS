@@ -895,3 +895,12 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Next: Phase 13.2 — Event Creation and Editing.
 
 - Final local full regression: 3488 passed, one trusted-pretrained-OSNet opt-in skip, one upstream warning; Alembic clean before/after. Windows target: 3489 collected with checkpoints enabled, acceptance pending.
+
+
+## 2026-12-23 — Phase 13.2 — Event Creation and Editing
+
+- Implemented manual event commands and an atomic facade over the Phase 12.7 managed revision workflow. Selection/category/revision staleness rejected; no independent identity overrides. Creation and editing record pending researcher observations, including repeated/concurrent behaviour and distinct SOCIAL/GROUP evidence.
+- Added reusable Qt form and standalone synthetic/live demo. The editor requires explicit identity selection on edits, handles ordinary and shared events, and avoids automatic legacy adoption. Approval/recovery/timeline and final GUI design remain later phases.
+- Linux regression: 64 focused with selection, 340 combined, 3517 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. 29 new tests; 20 final-layout domain/Qt recheck passed. Alembic clean at 1270a1e00001; no new dependencies/migrations. Windows collection target 3518; not yet verified.
+- Supplementary desktop design and deployment targets added to README: proposed Phase 18.0 shared design system, Phase 18 integrated workspace/themes, Phase 22.4 cross-platform builds and 22.8 clean-environment testing. These are plans, not shipped packages.
+- Documentation: [Manual event editing](MANUAL_EVENT_EDITING.md), [Phase 13.2 verification](verification/PHASE_13_2.md). Next: Phase 13.3 — Timeline Event Operations.

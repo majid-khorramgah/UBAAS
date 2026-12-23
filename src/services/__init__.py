@@ -187,3 +187,6 @@ __all__ += ["BehaviourRevisionService", "BehaviourRevisionEntry", "StaleBehaviou
 
 from src.services.annotation_selection_service import AnnotationSelectionService, StaleAnnotationSelection
 __all__ += ["AnnotationSelectionService", "StaleAnnotationSelection"]
+
+from .manual_event_service import ManualEventService, StaleEventCategory
+__all__ += ["ManualEventService", "StaleEventCategory"]

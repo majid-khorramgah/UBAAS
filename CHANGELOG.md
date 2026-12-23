@@ -658,3 +658,11 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Next: Phase 13.2 — Event Creation and Editing.
 
 - Final local full regression: 3488 passed, one trusted-pretrained-OSNet opt-in skip, one upstream warning; Alembic clean before/after. Windows target: 3489 collected with checkpoints enabled, acceptance pending.
+
+
+## Phase 13.2 — Event Creation and Editing
+
+- Added manual event request and versioned category/edit target contracts, stale-safe managed creation/correction service, reusable PySide6 editor and explicit live-database demo. Instantaneous, duration, ordinary, track-linked and shared events supported; editing returns events to pending. No legacy adoption or automatic approval.
+- Local software verification: 29 new tests, 64 focused with selection, 340 combined, 3517 full passed with one trusted OSNet skip and one upstream warning; final form-layout subset 20 passed. Alembic clean, no dependency/schema change. Windows collection target 3518, acceptance pending.
+- Added user guide and verification report; README appended with planned Phase 18 desktop design/theme and Phase 22 cross-platform packaging refinements.
+- Next: Phase 13.3 — Timeline Event Operations.
