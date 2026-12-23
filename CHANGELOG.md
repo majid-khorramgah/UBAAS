@@ -674,3 +674,11 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Added reusable Qt timeline and synthetic/live demo with independent zoom/pan, event picker, seek request, drag proposals, precise numeric input and explicit pending save. Operational evidence reconfirmation is recorded; no physical deletion, implicit adoption or approval.
 - Local software verification: 39 new tests, 103 focused, 379 combined, 3556 full passed with one existing trusted OSNet skip and an upstream warning. Final domain/Qt subset 30 passed. Alembic clean; no dependency/schema change. Windows collection target 3557, acceptance pending.
 - Added user guide and verification report; README appended. Next: Phase 13.4 — Batch Annotation and Keyboard Shortcuts.
+
+
+## Phase 13.4 — Batch Annotation and Keyboard Shortcuts
+
+- Added bounded editable new-event batch commands, atomic pending submission, rollback/failing row feedback, and project-scoped shortcut mappings. Added focus-scoped shortcut pad, editable draft queue and standalone synthetic/live demo.
+- Added editable ethogram panel and version-aware facade for creating, editing, assigning/clearing shortcuts, archiving and reactivating behaviours. Refreshed ORM catalogue rows before uniqueness checks; historical annotations and stable identifiers remain protected. Added cross-cutting editability requirement to README for relevant future modules.
+- Local software verification: 31 new tests, 134 focused, 410 combined, 3587 full passed with one existing trusted OSNet skip and upstream warning; final batch/ethogram subset 44 passed. Alembic clean; no dependencies/schema changes. Windows target 3588 collected, acceptance pending.
+- Next: Phase 13.5 — Notes and Confidence Fields.

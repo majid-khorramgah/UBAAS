@@ -912,3 +912,12 @@ Added explicit temporal event constructors, derived event kind, half-open interv
 - Added reusable PySide6 canvas and panel, event picker, filters, playhead request and numeric/drag proposal. Host owns commit. Synthetic demo does not persist; live project/video mode is explicit. Review/rejection, undo/redo, player synchronization and final desktop design remain later phases.
 - Linux regression: 103 focused, 379 combined, 3556 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. 39 new tests; 30 final domain/Qt recheck passed after refinements. Alembic clean at 1270a1e00001; no new dependencies/migrations. Windows collection target 3557, not yet verified.
 - Details: [Timeline event operations](TIMELINE_EVENT_OPERATIONS.md) and [Phase 13.3 verification](verification/PHASE_13_3.md). Next: Phase 13.4 — Batch Annotation and Keyboard Shortcuts.
+
+
+## 2026-12-23 — Phase 13.4 — Batch Annotation and Keyboard Shortcuts
+
+- Added immutable editable new-observation queues, bounded to one video and 100 drafts. Batch writer prelocks sorted tracks, subjects, categories and delegates to the existing versioned managed annotation path under one savepoint. No partial commit; no automatic approval or existing-event overwrites.
+- Added focus-scoped shortcuts and reusable Qt queue and ethogram panels. Behaviour definition, name, dimension, colour, shortcut, exclusivity and active state are editable through version-checked commands. Deactivation is reversible and does not delete historical observation snapshots. Stable code and activated profiles remain protected.
+- Extended README with cross-cutting editable management requirements for all relevant project, annotation, tracking, dataset/model, UI and configuration modules. This is a future acceptance target rather than current complete GUI support.
+- Linux regression: 134 focused, 410 combined, 3587 full passed, 1 existing optional trusted OSNet skip, 1 upstream warning. 31 new tests; 44 final batch/ethogram recheck passed after refinements. Alembic clean at 1270a1e00001; no dependency/migration changes. Windows collection target 3588; acceptance pending.
+- Details: [Batch annotation guide](BATCH_ANNOTATION.md), [Phase 13.4 verification](verification/PHASE_13_4.md). Next: Phase 13.5 — Notes and Confidence Fields.

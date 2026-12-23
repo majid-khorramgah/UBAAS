@@ -41,3 +41,6 @@ from .timeline import (TimelineOperation, TimelineSegmentPolicy, TimelineEvent,
                        TimelineSnapshot, TimelineEdit, TimelineRow, edited_interval, layout_rows)
 __all__ += ["TimelineOperation", "TimelineSegmentPolicy", "TimelineEvent", "TimelineSnapshot",
             "TimelineEdit", "TimelineRow", "edited_interval", "layout_rows"]
+
+from .batch import (BatchDraft, MAX_BATCH_SIZE, ShortcutBinding, ShortcutMap, EthogramRow, EthogramChange)
+__all__ += ["BatchDraft","MAX_BATCH_SIZE","ShortcutBinding","ShortcutMap","EthogramRow","EthogramChange"]

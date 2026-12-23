@@ -193,3 +193,6 @@ __all__ += ["ManualEventService", "StaleEventCategory"]
 
 from .timeline_service import TimelineService
 __all__ += ["TimelineService"]
+
+from .batch_annotation_service import BatchAnnotationService, BatchAnnotationError, EditableEthogramService
+__all__ += ["BatchAnnotationService","BatchAnnotationError","EditableEthogramService"]

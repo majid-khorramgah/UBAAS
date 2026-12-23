@@ -21,7 +21,7 @@ class EthogramService:
         query = select(BehaviourCategory).where(BehaviourCategory.project_id == project_id)
         if active_only:
             query = query.where(BehaviourCategory.is_active.is_(True))
-        return list(self.session.scalars(query.order_by(BehaviourCategory.code)))
+        return list(self.session.scalars(query.order_by(BehaviourCategory.code).execution_options(populate_existing=True)))
 
     def _check(self, project_id, spec, exclude=None):
         for row in self.list(project_id):
