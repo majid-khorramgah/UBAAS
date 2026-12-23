@@ -1,0 +1,5 @@
+# Dataset leakage audit (16.5)
+
+`audit_split(manifest, split)` independently checks partition membership, manifest binding, duplicate/unknown/missing samples, empty partitions, shared research subject and track IDs, identical source video hashes and temporal conflicts. It does not call the splitter. Shared video hashes are errors in VIDEO mode and warnings otherwise. Temporal boundaries are conservative: touching intervals and gaps <= policy.gap are conflicts. The sweep reports one witness per source and partition pair; group findings contain one witness per partition. Findings are not exhaustive pair counts. Malformed inputs raise ValueError. Reports are immutable, canonical JSON and SHA256-addressable. A passing report is not training authorization.
+
+Only reference metadata is audited. Actual decoded frames, expanded clip windows, near-duplicate videos, subject aliases, annotation freshness, class balance and external pretraining contamination are not checked. IDs and hashes must be trustworthy. No database changes, new dependencies or automatic repairs.
