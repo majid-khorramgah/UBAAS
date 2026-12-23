@@ -1,0 +1,4 @@
+# Dataset acceptance (16.8)
+Run `python -m scripts.verify_dataset_acceptance --output data/exports/phase_16_8_acceptance` from the repository root. The output directory must not exist. The verifier runs eight explicit test modules, fails on missing modules, nonzero pytest status, missing/invalid XML, empty suites, errors, failures or skips. It preserves pytest.log, results.xml and report.json. It does not authorize training.
+
+Integration tests exercise synthetic approved-row extraction with real SHA256 hashes of temporary byte files (not playable videos), manifest round-trip, split, leakage, distribution, version registration/export, revision history, stale approval exclusion and source changes. Existing preparation tests use simulated clip outputs. No real PostgreSQL, actual pose inference, scientific validation or physical dataset archive is assessed here. The verifier itself has been exercised on the success path, not exhaustively fault-tested.
