@@ -821,3 +821,8 @@ Windows phase 15.8 regression confirmed: 4007 passed. Added immutable project-sc
 
 ### Phase 16.2 — Approved Annotation Extraction
 Read-only PostgreSQL snapshot adapter, current managed approval matching, conservative subject/track checks, video hashing and exclusion reports. No automatic training authorization. Local row-adapter and manifest tests: 40 passed; live PostgreSQL verification pending. See docs/DATASET_EXTRACTION.md.
+
+
+## Phase 16.3 — Clip and Pose Dataset Preparation
+
+Added manifest-bound RGB/Pose preparation using existing ClipPlan and extractor, explicit CFR event ranges, track/source checks, coverage and provenance. Positive labels only; no training authorization. 12 new tests; 52 dataset tests passed locally. Real decoder/pose integration and persistent dataset export remain pending. No new dependencies or migrations.
