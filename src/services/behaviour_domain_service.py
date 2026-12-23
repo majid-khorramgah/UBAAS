@@ -23,10 +23,14 @@ class BehaviourDomainService:
             start_time=draft.start_time, end_time=draft.end_time,
             subject_id=draft.subject_id, track_id=draft.track_id,
             segment_id=draft.segment_id, confidence=draft.confidence, notes=draft.notes)
-        return BehaviourEventSnapshot(event.id, BehaviourEventDraft(
-            project_id=event.project_id, video_id=event.video_id,
-            behaviour_category_id=event.behaviour_category_id,
-            start_time=event.start_time, end_time=event.end_time,
-            subject_id=event.subject_id, track_id=event.track_id,
-            segment_id=event.segment_id, confidence=event.confidence, notes=event.notes),
-            ValidationStatus(event.validation_status))
+        return snapshot_event(event)
+
+
+def snapshot_event(event) -> BehaviourEventSnapshot:
+    return BehaviourEventSnapshot(event.id, BehaviourEventDraft(
+        project_id=event.project_id, video_id=event.video_id,
+        behaviour_category_id=event.behaviour_category_id,
+        start_time=event.start_time, end_time=event.end_time,
+        subject_id=event.subject_id, track_id=event.track_id,
+        segment_id=event.segment_id, confidence=event.confidence, notes=event.notes),
+        ValidationStatus(event.validation_status))

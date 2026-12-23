@@ -186,6 +186,7 @@ class Subject(Base, TimestampMixin):
     __tablename__ = "subjects"
 
     __table_args__ = (
+        UniqueConstraint("id", "project_id", name="uq_subject_id_project"),
         UniqueConstraint(
             "project_id",
             "subject_code",
@@ -362,6 +363,11 @@ class BehaviouralEvent(Base, TimestampMixin):
     __tablename__ = "behavioural_events"
 
     __table_args__ = (
+        UniqueConstraint("id", "project_id", name="uq_event_id_project"),
+        CheckConstraint(
+            "NOT is_multi_subject OR (subject_id IS NULL AND track_id IS NULL)",
+            name="ck_event_multi_subject_no_primary",
+        ),
         CheckConstraint(
             "start_time >= 0 AND end_time >= start_time",
             name="ck_event_time_range",
@@ -397,6 +403,10 @@ class BehaviouralEvent(Base, TimestampMixin):
         ForeignKey("tracks.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
+    )
+
+    is_multi_subject: Mapped[bool] = mapped_column(
+        Boolean, server_default=text("false"), nullable=False,
     )
 
     # Null means the historical definition was not captured (legacy event).
@@ -555,3 +565,5 @@ from src.database.track_revision_models import TrackLifecycleRevision, TrackTopo
 from src.database.trajectory_models import Trajectory, TrajectoryPoint  # noqa: E402,F401
 
 from src.database.trajectory_models import TrajectoryPointRevision  # noqa: E402,F401
+
+from src.database.event_subject_models import EventSubject  # noqa: E402,F401

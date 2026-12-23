@@ -1,10 +1,10 @@
 
 import math
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, BehaviourCategory, Subject, Video
+from src.database.models import BehaviouralEvent, BehaviourCategory, EventSubject, Subject, Video
 from src.database.repositories.track_repository import TrackRepository
 
 
@@ -121,8 +121,12 @@ class BehaviouralEventRepository:
 
         statement = (
             select(BehaviouralEvent)
-            .where(BehaviouralEvent.subject_id == subject_id)
-            .order_by(BehaviouralEvent.start_time)
+            .where(or_(
+                BehaviouralEvent.subject_id == subject_id,
+                BehaviouralEvent.id.in_(select(EventSubject.event_id).where(
+                    EventSubject.subject_id == subject_id)),
+            ))
+            .order_by(BehaviouralEvent.start_time, BehaviouralEvent.id)
         )
 
         return list(self.session.scalars(statement).all())
@@ -192,6 +196,15 @@ class BehaviouralEventRepository:
         event = self._lock_event_for_change(event_id, target_track_id=fields.get("track_id"))
         if event is None:
             return None
+
+        # Membership, category and timing changes need a group-aware revision
+        # operation (future stage); legacy review and notes remain available.
+        if event.is_multi_subject and any(
+            field not in {"validation_status", "notes"}
+            and value != getattr(event, field)
+            for field, value in fields.items()
+        ):
+            raise ValueError("Shared event requires a group-aware edit operation.")
 
         if any(field in fields and fields[field] != getattr(event, field)
                for field in ("track_id", "subject_id", "start_time", "end_time")):

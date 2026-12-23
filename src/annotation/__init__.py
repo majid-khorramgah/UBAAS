@@ -11,3 +11,6 @@ __all__ += ['EthogramDefinition', 'overlap_conflict']
 from .domain import EventKind
 from .temporal import active_at, overlaps
 __all__ += ['EventKind', 'active_at', 'overlaps']
+
+from .multi_subject import MultiSubjectEventDraft, MultiSubjectEventSnapshot
+__all__ += ['MultiSubjectEventDraft', 'MultiSubjectEventSnapshot']

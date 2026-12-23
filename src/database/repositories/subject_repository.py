@@ -2,7 +2,7 @@
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from src.database.models import BehaviouralEvent, Subject, Track, TrackAssignmentDecision
+from src.database.models import BehaviouralEvent, EventSubject, Subject, Track, TrackAssignmentDecision
 
 
 class SubjectRepository:
@@ -97,6 +97,9 @@ class SubjectRepository:
             if self.session.scalar(select(model.id).where(
                     model.subject_id == subject_id).limit(1)) is not None:
                 raise ValueError("Cannot delete a referenced subject; archive instead.")
+        if self.session.scalar(select(EventSubject.event_id).where(
+                EventSubject.subject_id == subject_id).limit(1)) is not None:
+            raise ValueError("Cannot delete a participant with shared events; archive instead.")
         if self.session.scalar(select(TrackAssignmentDecision.id).where(or_(
                 TrackAssignmentDecision.previous_subject_id == subject_id,
                 TrackAssignmentDecision.new_subject_id == subject_id,

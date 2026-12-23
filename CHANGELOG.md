@@ -599,3 +599,13 @@ Added validated editable definitions, dimensions, optional exclusive groups, col
 ## Phase 12.3 - Instantaneous and Duration-based Events
 
 Added explicit temporal event constructors, derived event kind, half-open interval queries and scoped overlap predicates. Independent repeated and concurrent events retain subject/track links and pending review. No migration or dependency changes. Local: 56 unit tests passed (22 new); one PostgreSQL integration test pending because DATABASE_URL is unavailable. Windows baseline: 3142 passed; native Qt diagnostic remains open. Next: 12.4 Multi-subject Events.
+
+
+## Phase 12.4 - Multi-subject Events
+
+- Phase 12.3 Windows acceptance: 3165 passed, no skips; Alembic check clean at 1220a1e00001.
+- Added immutable shared-event contracts and transaction-safe creation of one behavioural event with two or more distinct active research Subjects. New project-scoped event_subjects links preserve each person's independent identity and allow overlapping/repeated individual and shared annotations.
+- PostgreSQL migration 1240a1e00001 adds a shared-event marker, project-scoped composite foreign keys, uniqueness, no scalar primary identity for shared events and deferred cardinality integrity. Legacy subject queries include shared events; archive retains history and physical subject deletion is guarded. Group-aware video/subject reads retain full membership and existing researcher approval applies to the whole event.
+- No dependency changes. No per-participant track/role inference, automatic behaviour classification, participant mutation history or category exclusivity policy in this phase. Researcher-confirmed evidence remains required.
+- Local verification: 61 dedicated, 208 combined and 3225 full tests passed; 1 opt-in trusted OSNet checkpoint skip and 1 upstream warning in full regression. Alembic check clean, empty downgrade/re-upgrade and populated downgrade refusal verified. Legacy record preservation and concurrent-delete integrity checked on real PostgreSQL. Windows acceptance pending (3226 expected with checkpoints enabled); prior native Qt diagnostic remains open.
+- Details: [Multi-subject events](docs/MULTI_SUBJECT_EVENTS.md), [Phase 12.4 verification](docs/verification/PHASE_12_4.md). Next: Phase 12.5 — Distinct SOCIAL and GROUP operational definitions.

@@ -175,3 +175,6 @@ __all__ += ['BehaviourDomainService']
 
 from src.services.ethogram_service import EthogramService
 __all__ += ['EthogramService']
+
+from src.services.multi_subject_event_service import MultiSubjectEventService
+__all__ += ['MultiSubjectEventService']

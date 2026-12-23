@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "phase": "12.4",
+  "migration": "1240a1e00001",
+  "baseline_windows": {
+    "phase": "12.3",
+    "passed": 3165,
+    "skipped": 0,
+    "commit": "5ed6368"
+  },
+  "local": {
+    "platform": "Linux",
+    "python": "3.12",
+    "database": "PostgreSQL",
+    "focused": {
+      "passed": 61,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 2.95
+    },
+    "combined": {
+      "passed": 208,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 3.55
+    },
+    "full": {
+      "passed": 3225,
+      "skipped": 1,
+      "warnings": 1,
+      "seconds": 125.39
+    },
+    "skip_reason": "Trusted pretrained OSNet checkpoint variables not set",
+    "warning": "anyio pytest plugin CallSpec2 deprecation",
+    "alembic_check": "clean before and after full regression",
+    "empty_downgrade_and_reupgrade": "passed",
+    "populated_downgrade_refusal": "passed",
+    "legacy_row_preservation": "passed",
+    "concurrent_membership_deletion": "one commit, one rejection, two members retained"
+  },
+  "windows_phase_12_4": {
+    "status": "pending",
+    "expected_collection": 3226
+  },
+  "research_validation": "not_assessed"
+}

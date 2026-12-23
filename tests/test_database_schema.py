@@ -12,6 +12,7 @@ EXPECTED_TABLES = {
     "tracks",
     "behaviour_categories",
     "behavioural_events",
+    "event_subjects",
     "alembic_version",
 }
 
