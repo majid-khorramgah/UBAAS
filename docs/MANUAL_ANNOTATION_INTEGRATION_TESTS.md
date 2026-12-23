@@ -1,0 +1,7 @@
+# Phase 13.8 — Manual annotation acceptance
+
+Run against a dedicated PostgreSQL test database migrated to head, with the project's Python/Qt dependencies installed. Never use a production database. The new cross-service tests reuse the phase 12 integration fixture and roll back their transaction. They cover batch creation, review, timeline movement, metadata, undo/redo, approval eligibility, stale review, exclusive overlap and rollback. Existing GUI tests are included in the acceptance manifest; the new tests do not exercise a unified GUI.
+
+Run `python -m scripts.verify_manual_annotation_acceptance --output data/exports/phase_13_8_acceptance` from the project root. Use a new directory each time. The verifier fails on missing modules, empty/invalid JUnit, failures, skips, nonzero exit or native crash diagnostics. It writes pytest.log, junit.xml (if pytest runs) and report.json. Scientific validation is not assessed.
+
+The package also includes the unchanged phase 13.6 review files to address the observed 13-test count discrepancy. Compare local modifications before extracting. No migration or dependency changes. Local verification: 10 verifier tests and 31 existing review/history contract tests passed. PostgreSQL integration and Qt/full regression are not verified locally (missing database configuration, psycopg and PySide6). Four new database scenarios require execution on the target environment.

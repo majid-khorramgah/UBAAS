@@ -940,3 +940,8 @@ Managed review queue, explicit researcher decisions, stale revision checks, stat
 ## Phase 13.7 — Undo/Redo and Revision History
 
 Explicit event history comparison and recovery, latest-correction undo and immediate recovery reversal. Recovery creates a new pending revision with actor, reason and source revision. See docs/MANUAL_HISTORY.md. Target-platform integration verification pending.
+
+
+## Phase 13.8 — Manual Annotation Integration Tests
+
+Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten verifier tests and 31 review/history contract tests passed locally. Full regression, PostgreSQL and Qt acceptance remain pending on the target environment. See docs/MANUAL_ANNOTATION_INTEGRATION_TESTS.md.
