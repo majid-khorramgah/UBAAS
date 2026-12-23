@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "phase": "14.2",
+  "date": "2026-12-23",
+  "baseline_windows": {
+    "phase": "14.1",
+    "passed": 3748,
+    "seconds": 394.9
+  },
+  "new_cases": 44,
+  "focused": {
+    "passed": 117,
+    "skipped": 0,
+    "warnings": 1,
+    "seconds": 1.83
+  },
+  "full": {
+    "passed": 3791,
+    "skipped": 1,
+    "warnings": 1,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 102.1
+  },
+  "skip_reason": "Trusted pretrained OSNet checkpoint variables not set",
+  "platform": "Linux / Python 3.12 / PostgreSQL / offscreen PySide6",
+  "genuine_yolo_checkpoint_enabled": true,
+  "synthetic_clip_to_recognition_smoke": "passed",
+  "synthetic_pose_only": true,
+  "real_pose_inference": "not_implemented",
+  "alembic_head": "1270a1e00001",
+  "alembic_check": "clean before and after",
+  "dependencies_changed": false,
+  "migration_changed": false,
+  "windows_expected_collection": 3792,
+  "windows_acceptance": "pending",
+  "software_acceptance": "passed",
+  "research_validation": "not_assessed"
+}

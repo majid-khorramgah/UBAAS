@@ -955,3 +955,13 @@ Added strict acceptance runner and four cross-service PostgreSQL scenarios. Ten 
 - Added synthetic interface demo and 73 contract tests. Local Linux isolated PostgreSQL/offscreen Qt full regression: 3747 passed, 1 existing trusted OSNet opt-in skip, 1 upstream warning, 112.44 s. Alembic clean before/after; Windows collection target 3748, acceptance pending. No new dependencies, migrations or actual trained behaviour models.
 - See [Behaviour recognition](docs/BEHAVIOUR_RECOGNITION.md) and [Phase 14.1 verification](docs/verification/PHASE_14_1.md). Scientific accuracy not assessed.
 - Next: 14.2 — Subject-centred clip and pose extraction.
+
+
+## Phase 14.2 — Subject-centred clip and pose extraction
+
+- Researcher-reported Windows Phase 14.1 regression: 3748 passed in 394.90 s.
+- Added revision-bound, project/video-scoped, read-only clip plans from active researcher-managed bounding boxes, including explicit gaps, visibility and identity-state recovery. Source video hash, nominal FPS and frame dimensions are checked during sequential decode; confirmed CFR input is required.
+- Added bounded frame sampling, aspect-preserving RGB crops, optional multi-track union context, pluggable pose extraction with schema/keypoint confidence validation and Phase 14.1 recognition-window integration. No synthetic observations replace missing targets. The included pose backend is a synthetic test double only; genuine YOLO-Pose/temporal model inference remains scheduled for Phase 14.4.
+- Added synthetic CLI example, 44 automated tests and independent synthetic clip-to-recognition smoke check. Local Linux isolated PostgreSQL/offscreen Qt: 117 focused passed; full regression 3791 passed, 1 existing trusted OSNet opt-in skip, 1 upstream warning, 102.10 s. Alembic clean before/after, no dependency or migration changes. Target Windows expected collection: 3792; acceptance pending. Scientific model accuracy not assessed.
+- Details: [Behaviour clip extraction](docs/BEHAVIOUR_CLIP_EXTRACTION.md) and [Phase 14.2 verification](docs/verification/PHASE_14_2.md).
+- Next: 14.3 — Scikit-learn baselines.

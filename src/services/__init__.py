@@ -199,3 +199,6 @@ __all__ += ["BatchAnnotationService","BatchAnnotationError","EditableEthogramSer
 
 from .event_metadata_service import EventMetadataService, metadata_snapshot
 __all__ += ["EventMetadataService","metadata_snapshot"]
+
+from .behaviour_clip_service import BehaviourClipService
+__all__ += ["BehaviourClipService"]
