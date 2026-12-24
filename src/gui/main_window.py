@@ -44,13 +44,18 @@ class MainWindow(QMainWindow):
         self.explorer = self.dock('Project Explorer', self.tree, Qt.DockWidgetArea.LeftDockWidgetArea)
         self.inspector = self.dock('Video Properties', self.properties, Qt.DockWidgetArea.RightDockWidgetArea)
         self.timeline = self.dock('Timeline', QLabel('Behaviour timeline integration: phase 18.4'), Qt.DockWidgetArea.BottomDockWidgetArea)
+        from src.gui.subject_track_panels import ResearchPanels
+        self.research_panels = ResearchPanels()
+        self.scope_dock = self.dock('Research Scope', self.research_panels, Qt.DockWidgetArea.LeftDockWidgetArea)
+        self.subject_dock = self.dock('Subjects', self.research_panels.subjects, Qt.DockWidgetArea.RightDockWidgetArea)
+        self.track_dock = self.dock('Tracks', self.research_panels.tracks, Qt.DockWidgetArea.BottomDockWidgetArea)
         file = self.menuBar().addMenu('&File'); view = self.menuBar().addMenu('&View')
         self.open_action = QAction('Open local video…', self); self.open_action.setShortcut(QKeySequence.StandardKey.Open); self.open_action.triggered.connect(self.choose_video); file.addAction(self.open_action)
         close = file.addAction('Close video'); close.triggered.connect(self.close_video)
         quit_action = file.addAction('Exit'); quit_action.triggered.connect(self.close)
         toolbar = QToolBar('Main tools', self); toolbar.setObjectName('mainTools'); self.addToolBar(toolbar); toolbar.addAction(self.open_action)
         self.workspace = QComboBox(); self.workspace.addItems(WORKSPACES); self.workspace.setCurrentText('Video Review'); self.workspace.currentTextChanged.connect(self.switch_workspace); toolbar.addWidget(self.workspace)
-        for dock in (self.explorer,self.inspector,self.timeline): view.addAction(dock.toggleViewAction())
+        for dock in (self.explorer,self.inspector,self.timeline,self.scope_dock,self.subject_dock,self.track_dock): view.addAction(dock.toggleViewAction())
         themes = view.addMenu('Theme'); group = QActionGroup(self); group.setExclusive(True)
         for theme in Theme:
             action = themes.addAction(theme.value.title()); action.setCheckable(True); group.addAction(action); action.setChecked(theme is self.theme); action.triggered.connect(lambda checked=False,t=theme: self.set_theme(t))
@@ -62,6 +67,7 @@ class MainWindow(QMainWindow):
 
     def switch_workspace(self, name):
         self.explorer.setVisible(True); self.inspector.setVisible(name != 'Projects'); self.timeline.setVisible(name in ('Tracking','Annotation','Research'))
+        for dock in (self.scope_dock,self.subject_dock,self.track_dock): dock.setVisible(name in ('Tracking','Annotation'))
         self.statusBar().showMessage(f'{name} workspace — specialist tools added in later phases')
 
     def set_theme(self, theme):
