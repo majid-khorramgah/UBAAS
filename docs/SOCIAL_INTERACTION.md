@@ -1,0 +1,5 @@
+# Social interaction analysis
+
+Phase 17.6 adds versioned SOCIAL/GROUP descriptive summaries from DatasetManifest. Explicit category/version mapping is required. SOCIAL edges represent shared event membership, not verified dyadic ties; GROUP has no pair projection. Density uses participating subjects only. Durations are summed and unioned per video for participants and edges; point events count but contribute no duration. Empty configured classes are retained. No observation rates, database approval refresh, spatial comparison, or scientific validation. Maximum one million membership/pair contributions. No new dependencies or migrations.
+
+API: `analyze_social(manifest, (SocialClass(category_id, definition_version, "SOCIAL"),))`. Reports include event IDs, group-size counts, participant and edge durations, components and density. GROUP degree is zero because no edges are constructed, not evidence of isolation. SHA256 binds the canonical report to the manifest. Excluded events are listed.
