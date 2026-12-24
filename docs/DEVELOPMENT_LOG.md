@@ -1156,3 +1156,10 @@ See [verification](verification/PHASE_18_1.md).
 An original Qt design system with light/dark/system palettes, keyboard focus, disabled controls and adjustable font size. Theme state is applied at application level; persistent shell preferences follow.
 
 See [verification](verification/PHASE_18_2.md).
+
+
+## Phase 18.3 — Main Window and Dockable Workspace
+
+One PySide6 main window, named movable dock panels, menus and toolbar, persistent layout, reset, theme choices and a single workspace controller. Launch python -m src.gui.desktop. Fixed Qt enum conversion discovered by the mode-switch test.
+
+See [verification](verification/PHASE_18_3.md).
