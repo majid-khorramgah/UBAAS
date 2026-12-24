@@ -1090,3 +1090,8 @@ Hash-linked reference bundles, explicit researcher confirmation, event changes, 
 ## Phase 16.8 — Dataset Validation Tests
 
 Added five cross-stage integration tests and an explicit chapter 16 acceptance verifier with log, JUnit XML and JSON evidence. Local chapter suite: 129 passed. Windows regression and scientific validation remain separate. No dependency or migration changes.
+
+
+## Phase 17.1 — Behaviour Frequency and Duration
+
+Added versioned-class event counts, positive-duration descriptive statistics, per-video and per-subject interval unions, concurrent video duration, explicit observation coverage and rates, canonical JSON and SHA256 provenance. See docs/BEHAVIOUR_FREQUENCY.md and docs/verification/PHASE_17_1.md. No new dependencies or migrations. Local verification: 42 passed; Windows full regression pending.
