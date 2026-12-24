@@ -3282,3 +3282,6 @@ Added versioned-class event counts, positive-duration descriptive statistics, pe
 ## Phase 17.2 — Subject-level Summaries
 
 Added subject-level event, duration, concurrent-class and participation statistics with explicit subject observation exposure and immutable JSON provenance. Group events counted once per participant; group track ownership not inferred. See docs/SUBJECT_SUMMARY.md. 18 new tests; 60 combined passed locally; full regression pending.
+
+
+## Phase 17.3 — Spatial Segment Comparisons: explicit sample-hash assignments, nonoverlapping observation windows, per-segment frequency/duration, zero counts, rates and unassigned events. Half-open point boundaries; no automatic assignment, geographic inference or database validation. 17 new tests; 77 combined passed locally. No dependencies or migration. Full Windows regression pending.
