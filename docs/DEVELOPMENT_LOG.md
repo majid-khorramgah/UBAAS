@@ -1191,3 +1191,10 @@ See [verification](verification/PHASE_18_6.md).
 Scoped, searchable read-only tree for subjects, versioned ethogram names, tracks, events and segments. Controls refresh explicitly and cap each group at 1,000 records. Scope or research changes clear obsolete entries.
 
 See [verification](verification/PHASE_18_7.md).
+
+
+## Phase 18.8 — Advanced Video Playback and Navigation
+
+Registered-video viewer uses existing OpenCV engine, verified content hash when available, metadata comparison and explicit CFR assumption. Playback, speed, frame seeking, stepping, loop and frame/time status all share the workspace controller. Native VFR timing and background decode are not implemented.
+
+See [verification](verification/PHASE_18_8.md).
