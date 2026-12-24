@@ -3299,3 +3299,8 @@ Verification: 22 new tests; 99 combined tests passed with FutureWarning treated 
 ### Phase 17.5 — Trajectory and Entry/Exit Analysis
 
 Added read-only trajectory summaries, conservative endpoint candidates, gap-aware pixel movement and optional independently checked metric movement from reviewed ground contacts. See docs/TRAJECTORY_SUMMARY.md and docs/verification/PHASE_17_5.md. No dependency or migration changes.
+
+
+## Phase 17.6 — Social Interaction Analysis
+
+Phase 17.6 adds versioned SOCIAL/GROUP descriptive summaries from DatasetManifest. Explicit category/version mapping is required. SOCIAL edges represent shared event membership, not verified dyadic ties; GROUP has no pair projection. Density uses participating subjects only. Durations are summed and unioned per video for participants and edges; point events count but contribute no duration. Empty configured classes are retained. No observation rates, database approval refresh, spatial comparison, or scientific validation. Maximum one million membership/pair contributions. No new dependencies or migrations.
