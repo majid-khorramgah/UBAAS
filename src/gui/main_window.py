@@ -10,6 +10,16 @@ from src.gui.design_system import Theme, apply_theme, WORKSPACES
 from src.gui.video_session import VideoSession
 from src.gui.project_catalog import ProjectCatalog, VideoCatalog
 
+def session_factory():
+    from src.database.connection import SessionLocal
+    return SessionLocal
+
+class LazySessionFactory:
+    def __call__(self):
+        return session_factory()()
+    def begin(self):
+        return session_factory().begin()
+
 def catalogue():
     from src.database.connection import SessionLocal
     from src.services.workspace_catalog import WorkspaceCatalog
@@ -63,13 +73,16 @@ class MainWindow(QMainWindow):
         self.scope_dock = self.dock('Research Scope', self.research_panels, Qt.DockWidgetArea.LeftDockWidgetArea)
         self.subject_dock = self.dock('Subjects', self.research_panels.subjects, Qt.DockWidgetArea.RightDockWidgetArea)
         self.track_dock = self.dock('Tracks', self.research_panels.tracks, Qt.DockWidgetArea.BottomDockWidgetArea)
+        from src.gui.annotation_workspace import AnnotationWorkspace
+        self.annotation_workspace=AnnotationWorkspace(self,LazySessionFactory())
+        self.annotation_dock=self.dock("Behaviour / Ethogram",self.annotation_workspace,Qt.DockWidgetArea.RightDockWidgetArea)
         file = self.menuBar().addMenu('&File'); view = self.menuBar().addMenu('&View')
         self.open_action = QAction('Open local video…', self); self.open_action.setShortcut(QKeySequence.StandardKey.Open); self.open_action.triggered.connect(self.choose_video); file.addAction(self.open_action)
         close = file.addAction('Close video'); close.triggered.connect(self.close_video)
         quit_action = file.addAction('Exit'); quit_action.triggered.connect(self.close)
         toolbar = QToolBar('Main tools', self); toolbar.setObjectName('mainTools'); self.addToolBar(toolbar); toolbar.addAction(self.open_action)
         self.workspace = QComboBox(); self.workspace.addItems(WORKSPACES); self.workspace.setCurrentText('Video Review'); self.workspace.currentTextChanged.connect(self.switch_workspace); toolbar.addWidget(self.workspace)
-        for dock in (self.explorer,self.inspector,self.timeline,self.scope_dock,self.subject_dock,self.track_dock): view.addAction(dock.toggleViewAction())
+        for dock in (self.explorer,self.inspector,self.timeline,self.scope_dock,self.subject_dock,self.track_dock,self.annotation_dock): view.addAction(dock.toggleViewAction())
         themes = view.addMenu('Theme'); group = QActionGroup(self); group.setExclusive(True)
         for theme in Theme:
             action = themes.addAction(theme.value.title()); action.setCheckable(True); group.addAction(action); action.setChecked(theme is self.theme); action.triggered.connect(lambda checked=False,t=theme: self.set_theme(t))
@@ -82,6 +95,7 @@ class MainWindow(QMainWindow):
     def switch_workspace(self, name):
         self.explorer.setVisible(True); self.inspector.setVisible(name != 'Projects'); self.timeline.setVisible(name in ('Tracking','Annotation','Research'))
         for dock in (self.scope_dock,self.subject_dock,self.track_dock): dock.setVisible(name in ('Tracking','Annotation'))
+        self.annotation_dock.setVisible(name == 'Annotation')
         self.statusBar().showMessage(f'{name} workspace')
 
     def set_theme(self, theme):
@@ -103,7 +117,22 @@ class MainWindow(QMainWindow):
         self.scope_changed()
         if hasattr(self,"position"): self.refresh()
 
+    def require_scope(self):
+        if self.active_scope is None or self.session.frame is None:
+            raise ValueError("Open an imported research video")
+        row=catalogue().scope(*self.active_scope)
+        if str(Path(row.file_path).resolve())!=str(Path(self.session.path).resolve()):
+            raise ValueError("Video path changed; reopen the research video")
+        return row
+
     def scope_changed(self):
+        if hasattr(self,"annotation_workspace"):self.annotation_workspace.set_scope(self.active_scope)
+
+    def seek_time(self,seconds):
+        if self.session.frame is not None:
+            self.seek(round(seconds*self.session.engine.fps))
+
+    def refresh_timeline(self):
         pass
 
     def open_research_video(self,row):
