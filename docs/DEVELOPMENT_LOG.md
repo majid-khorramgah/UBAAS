@@ -1142,3 +1142,10 @@ widgets, and integrate through explicit scope and feature presenters. Added
 src/gui/workspace, 39 focused tests, synthetic demo and architecture/roadmap
 documents. Local pure suite passed; full suite deferred to Phase 18.1 to avoid
 contaminating researcher DB/storage. No dependencies or schema changes.
+
+
+## Phase 18.1 — Database Isolation and Application Configuration
+
+Fail-closed test DB and storage isolation, dedicated Docker service, real server identity checks, and pre-collection protection. Fresh local PostgreSQL 16.2 migration through 1270a1e00001 succeeded.
+
+See [verification](verification/PHASE_18_1.md).

@@ -904,3 +904,10 @@ Added read-only reproducibility audits for all seven analysis report types, cano
 - Added 39 pure tests, synthetic demonstration, source audit and 40-stage roadmap.
 - No existing research logic, dependency, migration or launch behaviour changed.
   Full regression and native GUI acceptance pending test isolation/integration.
+
+
+## Phase 18.1 — Database Isolation and Application Configuration
+
+Fail-closed test DB and storage isolation, dedicated Docker service, real server identity checks, and pre-collection protection. Fresh local PostgreSQL 16.2 migration through 1270a1e00001 succeeded.
+
+See [verification](docs/verification/PHASE_18_1.md).

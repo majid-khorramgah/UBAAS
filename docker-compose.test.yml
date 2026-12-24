@@ -1,0 +1,18 @@
+services:
+  postgres-test:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ubaas_test_db
+      POSTGRES_USER: ubaas_test_user
+      POSTGRES_PASSWORD: ${UBAAS_TEST_PASSWORD:?set a test password}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - ubaas_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ubaas_test_user -d ubaas_test_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  ubaas_test_data:

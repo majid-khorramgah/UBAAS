@@ -3,10 +3,11 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from src.config.database_isolation import validate_test_environment
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-load_dotenv(PROJECT_ROOT / ".env", override=True)
+load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 APP_NAME = os.getenv("APP_NAME", "UBAAS")
 APP_ENV = os.getenv("APP_ENV", "development")
@@ -20,6 +21,13 @@ STORAGE_ROOT = Path(
 
 if not STORAGE_ROOT.is_absolute():
     STORAGE_ROOT = PROJECT_ROOT / STORAGE_ROOT
+
+TEST_MODE = os.getenv("UBAAS_TEST_MODE", "0") == "1"
+if TEST_MODE:
+    DATABASE_URL, STORAGE_ROOT = validate_test_environment(
+        DATABASE_URL, os.getenv("UBAAS_TEST_DATABASE_URL", ""),
+        STORAGE_ROOT, os.getenv("UBAAS_TEST_STORAGE_ROOT", ""),
+    )
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 

@@ -3334,3 +3334,10 @@ is introduced at this stage. Existing research modules are retained.
 Targeted tests: `python -m unittest discover -s tests -p test_phase18_workspace.py -v`
 (39 locally passed). Synthetic preview: `python -m scripts.demo_phase18_workspace`.
 Do not run the full database-backed suite until Phase 18.1 isolation is accepted.
+
+
+## Phase 18.1 — Database Isolation and Application Configuration
+
+Fail-closed test DB and storage isolation, dedicated Docker service, real server identity checks, and pre-collection protection. Fresh local PostgreSQL 16.2 migration through 1270a1e00001 succeeded.
+
+See [verification](docs/verification/PHASE_18_1.md).

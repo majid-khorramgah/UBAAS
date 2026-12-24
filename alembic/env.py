@@ -4,7 +4,8 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from src.config.settings import DATABASE_URL
+from src.config.settings import DATABASE_URL, TEST_MODE
+from src.config.database_isolation import verify_test_connection
 from src.database.base import Base
 from src.database import models  # noqa: F401
 
@@ -43,6 +44,9 @@ def run_migrations_online():
     )
 
     with connectable.connect() as connection:
+        if TEST_MODE:
+            verify_test_connection(connection, DATABASE_URL)
+            connection.rollback()
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
