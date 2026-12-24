@@ -83,3 +83,34 @@ class WorkspaceCatalog:
                 except OSError: flags.append(f"Unavailable file: {v.filename}")
             if flags: rows.append((p,tuple(flags)))
         return tuple(rows)
+
+    def import_video(self, project_id, source):
+        from src.video.import_service import VideoImportService
+        with self.factory.begin() as s:
+            project=s.get(Project,project_id,with_for_update=True)
+            if project is None or project.is_archived: raise ValueError("Select an active project")
+            row=VideoImportService(s).import_video(project_id,source)
+            return _video(row)
+
+    def rename_video(self, previous, name):
+        with self.factory.begin() as s:
+            row=s.get(Video,previous.id,with_for_update=True)
+            project=s.get(Project,previous.project_id,with_for_update=True)
+            if row is None or _video(row)!=previous or row.is_archived or project is None or project.is_archived:
+                raise ValueError("Video changed or archived; refresh")
+            row.filename=validated_text(name,255,True)
+
+    def archive_video(self, previous, archived):
+        with self.factory.begin() as s:
+            row=s.get(Video,previous.id,with_for_update=True)
+            project=s.get(Project,previous.project_id,with_for_update=True)
+            if row is None or _video(row)!=previous or project is None or project.is_archived:
+                raise ValueError("Video changed or project archived; refresh")
+            row.is_archived=bool(archived)
+
+    def scope(self, project_id, video_id):
+        with self.factory() as s:
+            p=s.get(Project,project_id);v=s.get(Video,video_id)
+            if p is None or p.is_archived or v is None or v.project_id!=project_id or v.is_archived:
+                raise ValueError("Select an active video belonging to the active project")
+            return _video(v)
