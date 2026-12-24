@@ -1170,3 +1170,10 @@ See [verification](verification/PHASE_18_3.md).
 Persistent project catalogue with revision-based edit conflicts, non-destructive archive/restore and a project dock for creation, filtering, opening and editing by name. Migration 1840a1e00001.
 
 See [verification](verification/PHASE_18_4.md).
+
+
+## Phase 18.5 — Video Import and Media Management
+
+Real OpenCV media import, scoped video catalogue, byte SHA256 identity, non-destructive archive/restore and managed-storage relink of identical content. Existing missing legacy videos without verifiable bytes cannot be relinked automatically. Migration 1850a1e00001.
+
+See [verification](verification/PHASE_18_5.md).

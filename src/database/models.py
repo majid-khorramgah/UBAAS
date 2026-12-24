@@ -125,6 +125,10 @@ class Video(Base, TimestampMixin):
         nullable=False,
     )
 
+    catalogue_revision: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=text("1"))
+    archived_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    content_sha256: Mapped[Optional[str]] = mapped_column(String(64))
+
     project: Mapped["Project"] = relationship(
         back_populates="videos"
     )
