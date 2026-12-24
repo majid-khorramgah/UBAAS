@@ -1,0 +1,144 @@
+"""Main desktop shell. Local video preview does not import into the database."""
+from pathlib import Path
+import cv2
+from PySide6.QtCore import Qt, QTimer, QSignalBlocker
+from PySide6.QtGui import QAction, QActionGroup, QImage, QPixmap, QKeySequence
+from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QVBoxLayout,
+    QHBoxLayout, QPushButton, QSlider, QComboBox, QDockWidget, QFileDialog,
+    QMessageBox, QToolBar, QTreeWidget, QTreeWidgetItem)
+from src.gui.design_system import Theme, apply_theme, WORKSPACES
+from src.gui.video_session import VideoSession
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle('UBAAS — Research Workspace')
+        self.resize(1280, 800)
+        self.session = VideoSession()
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.tick)
+        self.theme = Theme.SYSTEM
+        self.pixmap = QPixmap()
+        self.viewer = QLabel('Open a local video to begin')
+        self.viewer.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.viewer.setMinimumSize(320, 180)
+        from PySide6.QtWidgets import QSizePolicy
+        self.viewer.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+        self.viewer.setStyleSheet('background:#111827;color:#f1f5f9;')
+        central = QWidget(); layout = QVBoxLayout(central)
+        layout.addWidget(self.viewer, 1)
+        controls = QHBoxLayout(); layout.addLayout(controls)
+        self.play_button = QPushButton('Play'); self.play_button.clicked.connect(self.toggle_play)
+        self.prev = QPushButton('Previous frame'); self.prev.clicked.connect(lambda: self.step(-1))
+        self.next = QPushButton('Next frame'); self.next.clicked.connect(lambda: self.step(1))
+        for w in (self.prev, self.play_button, self.next): controls.addWidget(w)
+        self.speed = QComboBox(); self.speed.addItems(['0.25','0.5','1','1.5','2']); self.speed.setCurrentText('1')
+        self.speed.currentTextChanged.connect(self.update_interval); controls.addWidget(self.speed)
+        self.slider = QSlider(Qt.Orientation.Horizontal); self.slider.setRange(0,0)
+        self.slider.sliderPressed.connect(self.pause); self.slider.valueChanged.connect(self.seek)
+        layout.addWidget(self.slider)
+        self.position = QLabel('No video'); layout.addWidget(self.position)
+        self.setCentralWidget(central)
+        self.tree = QTreeWidget(); self.tree.setHeaderLabel('Local preview (not imported)')
+        self.properties = QLabel('No video'); self.properties.setWordWrap(True)
+        self.explorer = self.dock('Project Explorer', self.tree, Qt.DockWidgetArea.LeftDockWidgetArea)
+        self.inspector = self.dock('Video Properties', self.properties, Qt.DockWidgetArea.RightDockWidgetArea)
+        self.timeline = self.dock('Timeline', QLabel('Behaviour timeline integration: phase 18.4'), Qt.DockWidgetArea.BottomDockWidgetArea)
+        file = self.menuBar().addMenu('&File'); view = self.menuBar().addMenu('&View')
+        self.open_action = QAction('Open local video…', self); self.open_action.setShortcut(QKeySequence.StandardKey.Open); self.open_action.triggered.connect(self.choose_video); file.addAction(self.open_action)
+        close = file.addAction('Close video'); close.triggered.connect(self.close_video)
+        quit_action = file.addAction('Exit'); quit_action.triggered.connect(self.close)
+        toolbar = QToolBar('Main tools', self); toolbar.setObjectName('mainTools'); self.addToolBar(toolbar); toolbar.addAction(self.open_action)
+        self.workspace = QComboBox(); self.workspace.addItems(WORKSPACES); self.workspace.setCurrentText('Video Review'); self.workspace.currentTextChanged.connect(self.switch_workspace); toolbar.addWidget(self.workspace)
+        for dock in (self.explorer,self.inspector,self.timeline): view.addAction(dock.toggleViewAction())
+        themes = view.addMenu('Theme'); group = QActionGroup(self); group.setExclusive(True)
+        for theme in Theme:
+            action = themes.addAction(theme.value.title()); action.setCheckable(True); group.addAction(action); action.setChecked(theme is self.theme); action.triggered.connect(lambda checked=False,t=theme: self.set_theme(t))
+        QApplication.instance().styleHints().colorSchemeChanged.connect(self.refresh_theme)
+        self.refresh_theme(); self.refresh(); self.switch_workspace(self.workspace.currentText())
+
+    def dock(self, name, widget, area):
+        dock = QDockWidget(name,self); dock.setObjectName(name.replace(' ','_')); dock.setWidget(widget); self.addDockWidget(area,dock); return dock
+
+    def switch_workspace(self, name):
+        self.explorer.setVisible(True); self.inspector.setVisible(name != 'Projects'); self.timeline.setVisible(name in ('Tracking','Annotation','Research'))
+        self.statusBar().showMessage(f'{name} workspace — specialist tools added in later phases')
+
+    def set_theme(self, theme):
+        self.theme = theme; self.refresh_theme()
+
+    def refresh_theme(self, *_):
+        apply_theme(self,self.theme)
+
+    def choose_video(self):
+        path,_ = QFileDialog.getOpenFileName(self,'Open local video','','Videos (*.mp4 *.mov *.avi *.mkv);;All files (*)')
+        if path: self.open_video(path)
+
+    def open_video(self,path):
+        self.pause()
+        try: self.session.open(path)
+        except Exception as exc:
+            QMessageBox.warning(self,'Video open failed',str(exc)); return False
+        self.refresh(); return True
+
+    def close_video(self):
+        self.pause(); self.session.close(); self.refresh()
+
+    def pause(self):
+        self.timer.stop(); self.play_button.setText('Play')
+
+    def update_interval(self,*_):
+        if self.session.frame is not None:
+            self.timer.setInterval(max(1, min(2147483647, round(1000/self.session.engine.fps/float(self.speed.currentText())))))
+
+    def toggle_play(self):
+        if self.timer.isActive(): self.pause(); return
+        if self.session.frame is None: return
+        if self.session.engine.current_frame_index == self.session.engine.frame_count-1: self.seek(0)
+        if self.session.frame is None: return
+        self.update_interval(); self.timer.start(); self.play_button.setText('Pause')
+
+    def seek(self,index):
+        if self.session.frame is None: return
+        self.pause()
+        try: self.session.seek(index)
+        except Exception as exc: self.statusBar().showMessage(str(exc))
+        self.refresh()
+
+    def step(self,delta):
+        if self.session.frame is not None: self.seek(self.session.engine.current_frame_index+delta)
+
+    def tick(self):
+        try:
+            if not self.session.advance(): self.pause()
+        except Exception as exc:
+            self.pause(); self.statusBar().showMessage(str(exc))
+        self.refresh()
+
+    def refresh(self):
+        e=self.session.engine; active=self.session.frame is not None
+        for w in (self.slider,self.play_button,self.prev,self.next,self.speed): w.setEnabled(active)
+        with QSignalBlocker(self.slider):
+            self.slider.setRange(0,e.frame_count-1 if active else 0); self.slider.setValue(e.current_frame_index)
+        self.tree.clear()
+        if not active:
+            self.pixmap=QPixmap(); self.viewer.clear(); self.viewer.setText('Open a local video to begin'); self.position.setText('No video'); self.properties.setText('No video'); return
+        self.tree.addTopLevelItem(QTreeWidgetItem([Path(self.session.path).name]))
+        self.properties.setText(f'{e.width} × {e.height} px\n{e.fps:.3f} nominal fps\n{e.frame_count} frames\n{e.duration:.3f} s nominal duration')
+        self.position.setText(f'Frame {e.current_frame_index} / {e.frame_count-1}  |  {e.current_time:.3f} s (nominal)')
+        rgb=cv2.cvtColor(self.session.frame,cv2.COLOR_BGR2RGB); h,w=rgb.shape[:2]
+        self.pixmap=QPixmap.fromImage(QImage(rgb.data,w,h,rgb.strides[0],QImage.Format.Format_RGB888).copy()); self.fit_frame()
+
+    def fit_frame(self):
+        if not self.pixmap.isNull(): self.viewer.setPixmap(self.pixmap.scaled(self.viewer.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'viewer'): self.fit_frame()
+
+    def closeEvent(self,event):
+        self.pause(); self.session.close(); super().closeEvent(event)
+
+def run():
+    app=QApplication.instance() or QApplication([])
+    window=MainWindow(); window.show(); return app.exec()
