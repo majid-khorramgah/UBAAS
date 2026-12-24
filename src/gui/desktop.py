@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 from src.gui.design_system import MODES, configure_application
 from src.gui.workspace import WorkspaceController, WorkingMode
 
-FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope")
+FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser")
 
 
 class MainWindow(QMainWindow):

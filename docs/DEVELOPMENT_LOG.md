@@ -1184,3 +1184,10 @@ See [verification](verification/PHASE_18_5.md).
 Named project/video display and a persisted researcher identifier validated before research commands. Identity label is not authentication; video frame authority still comes from decoder in 18.8.
 
 See [verification](verification/PHASE_18_6.md).
+
+
+## Phase 18.7 — Project Explorer and Research Data Browser
+
+Scoped, searchable read-only tree for subjects, versioned ethogram names, tracks, events and segments. Controls refresh explicitly and cap each group at 1,000 records. Scope or research changes clear obsolete entries.
+
+See [verification](verification/PHASE_18_7.md).
