@@ -3319,3 +3319,8 @@ Added read-only reproducibility audits for all seven analysis report types, cano
 ## Phase 18.0 - GUI Design System
 
 Added shared light/dark/system visual tokens, scoped Qt styling, workspace names and standalone design preview. Professional approachable Maya/Photoshop/Excel-inspired workflow is a design requirement: dockable panels, contextual tools, editable tables, accessible shortcuts, reversible edits and configurable layouts. Full integration remains in 18.1-18.9. See docs/GUI_DESIGN_SYSTEM.md. 16 pure Python tests passed; native Qt preview and full regression pending. No new dependencies or migrations.
+
+
+## Phase 18.1 — Main Window and Video Viewer
+
+Read-only local video workspace using the existing playback engine, dock panels, workspace visibility presets, theme selection and frame navigation. Launch with `python -m scripts.launch_workspace`. Nine new session tests; native Qt smoke pending. Database import, annotation, overlays and background decoding remain future integration. See `docs/GUI_MAIN_WINDOW.md`.
