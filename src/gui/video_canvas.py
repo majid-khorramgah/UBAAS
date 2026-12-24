@@ -1,15 +1,24 @@
 """Image-space QGraphicsView; zoom and pan never mutate research geometry."""
 import cv2
-from PySide6.QtCore import Qt,QPointF,QRectF
-from PySide6.QtGui import QImage,QPixmap,QPainter
-from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem
+from PySide6.QtCore import Qt,QPointF,QRectF,Signal
+from PySide6.QtGui import QImage,QPixmap,QPainter,QPen,QColor
+from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem,QGraphicsRectItem
+from src.gui.box_draft import BoxDraft,normalized_box
 
 class VideoCanvas(QGraphicsView):
-    def __init__(self):
+    draft_changed=Signal(object)
+
+    def __init__(self,workspace=None):
         super().__init__()
         self.setScene(QGraphicsScene(self))
         self.image=QGraphicsPixmapItem();self.scene().addItem(self.image)
         self.original=None
+        self.workspace=workspace;self.draw_enabled=False;self.draft=None;self._start=None
+        self._edit_mode=None;self._initial=None;self._context=None
+        self.draft_item=QGraphicsRectItem()
+        pen=QPen(QColor("#42d9c8"),2);pen.setCosmetic(True)
+        self.draft_item.setPen(pen);self.draft_item.setZValue(100)
+        self.scene().addItem(self.draft_item);self.draft_item.hide()
         self.setMinimumSize(320,220)
         self.setBackgroundBrush(Qt.black)
         self.setRenderHint(QPainter.SmoothPixmapTransform)
@@ -20,6 +29,7 @@ class VideoCanvas(QGraphicsView):
         self.setAccessibleName("Video canvas; wheel zoom and drag to pan")
 
     def display(self,frame):
+        self.clear_draft()
         rgb=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB);h,w=rgb.shape[:2]
         pix=QPixmap.fromImage(QImage(rgb.data,w,h,rgb.strides[0],QImage.Format_RGB888).copy())
         new_size=self.original is None or self.original.size()!=pix.size()
@@ -47,8 +57,82 @@ class VideoCanvas(QGraphicsView):
         if self._fit:self.fit_image()
 
     def reset(self):
+        self.clear_draft()
         self.original=None;self.image.setPixmap(QPixmap());self.resetTransform();self._fit=True
 
     def image_point(self,viewport_point):
         """Return floating-point original-pixel coordinates."""
         return self.mapToScene(viewport_point)
+
+    def set_draw_mode(self,enabled):
+        self.draw_enabled=bool(enabled)
+        self.setDragMode(QGraphicsView.NoDrag if enabled else QGraphicsView.ScrollHandDrag)
+
+    def set_draft(self,a,b):
+        if self.workspace is None or self.original is None:raise ValueError("No current decoded frame")
+        context=self.workspace.capture_context()
+        coords=normalized_box(a,b,self.original.width(),self.original.height())
+        self.draft=BoxDraft(context,coords);self._show_box(coords);self.draft_changed.emit(self.draft)
+        return self.draft
+
+    def _show_box(self,coords):
+        x1,y1,x2,y2=coords;self.draft_item.setRect(QRectF(x1,y1,x2-x1,y2-y1));self.draft_item.show()
+
+    def clear_draft(self):
+        self.draft=None;self._start=None;self._initial=None;self._context=None
+        self.draft_item.hide();self.draft_changed.emit(None)
+
+    def mousePressEvent(self,event):
+        if not self.draw_enabled or self.original is None or event.button()!=Qt.LeftButton:
+            return super().mousePressEvent(event)
+        try:self._context=self.workspace.capture_context()
+        except ValueError:return
+        point=self.mapToScene(event.position().toPoint())
+        if not self.sceneRect().contains(point):return
+        self._start=point;self._initial=self.draft.xyxy if self.draft else None
+        self._edit_mode="draw"
+        if self._initial is not None:
+            x1,y1,x2,y2=self._initial
+            threshold=8/max(self.transform().m11(),.001)
+            for name,x,y in (("tl",x1,y1),("tr",x2,y1),("bl",x1,y2),("br",x2,y2)):
+                if abs(point.x()-x)<=threshold and abs(point.y()-y)<=threshold:
+                    self._edit_mode=name;break
+            else:
+                if x1<=point.x()<=x2 and y1<=point.y()<=y2:self._edit_mode="move"
+        event.accept()
+
+    def _candidate(self,point):
+        if self._edit_mode=="draw":
+            return normalized_box((self._start.x(),self._start.y()),(point.x(),point.y()),self.original.width(),self.original.height())
+        x1,y1,x2,y2=self._initial
+        if self._edit_mode=="move":
+            dx=max(-x1,min(self.original.width()-x2,point.x()-self._start.x()))
+            dy=max(-y1,min(self.original.height()-y2,point.y()-self._start.y()))
+            return x1+dx,y1+dy,x2+dx,y2+dy
+        if self._edit_mode[0]=="t":y1=min(point.y(),y2-1)
+        else:y2=max(point.y(),y1+1)
+        if self._edit_mode[1]=="l":x1=min(point.x(),x2-1)
+        else:x2=max(point.x(),x1+1)
+        return normalized_box((x1,y1),(x2,y2),self.original.width(),self.original.height())
+
+    def mouseMoveEvent(self,event):
+        if self._start is None:return super().mouseMoveEvent(event)
+        try:self._show_box(self._candidate(self.mapToScene(event.position().toPoint())))
+        except ValueError:pass
+        event.accept()
+
+    def mouseReleaseEvent(self,event):
+        if self._start is None:return super().mouseReleaseEvent(event)
+        try:
+            self.workspace.require_current(self._context)
+            coords=self._candidate(self.mapToScene(event.position().toPoint()))
+            self.draft=BoxDraft(self._context,coords);self._show_box(coords);self.draft_changed.emit(self.draft)
+        except ValueError:
+            self.clear_draft()
+        finally:self._start=None
+        event.accept()
+
+    def keyPressEvent(self,event):
+        if event.key() in (Qt.Key_Delete,Qt.Key_Escape):
+            self.clear_draft();event.accept()
+        else:super().keyPressEvent(event)

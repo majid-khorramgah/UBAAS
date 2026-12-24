@@ -3397,3 +3397,10 @@ See [verification](docs/verification/PHASE_18_8.md).
 QGraphicsView original-pixel canvas with cursor-anchored zoom, drag pan, fit/reset and fullscreen. Transforms persist across same-sized decoded frames and remain separate from research coordinates.
 
 See [verification](docs/verification/PHASE_18_9.md).
+
+
+## Phase 18.10 — Interactive Selection and Bounding Box Editor
+
+Frame-bound rectangle drafts in original image coordinates; mouse drawing, drag/move, corner resize, preview and Delete/Escape, with clipped bounds and stale-context rejection. Drafts are deliberately not persisted until the track lifecycle stage.
+
+See [verification](docs/verification/PHASE_18_10.md).

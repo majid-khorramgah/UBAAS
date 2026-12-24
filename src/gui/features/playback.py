@@ -16,7 +16,7 @@ class VideoViewer(QWidget):
         super().__init__();self.window=window;self.engine=VideoPlaybackEngine()
         self.timer=QTimer(self);self.timer.timeout.connect(self.tick)
         self.loop=False
-        layout=QVBoxLayout(self);self.surface=VideoCanvas();layout.addWidget(self.surface,1)
+        layout=QVBoxLayout(self);self.surface=VideoCanvas(window.workspace);layout.addWidget(self.surface,1)
         self.time_label=QLabel("No video");layout.addWidget(self.time_label)
         self.slider=QSlider(Qt.Horizontal);self.slider.setRange(0,0);layout.addWidget(self.slider)
         self.slider.sliderPressed.connect(self.pause);self.slider.valueChanged.connect(self.slider_changed)
@@ -103,6 +103,9 @@ class VideoViewer(QWidget):
 
 def install(window):
     viewer=VideoViewer(window);window.viewer=viewer;window.setCentralWidget(viewer)
+    window.add_action(window.research_menu,"Draw / edit box",lambda:(viewer.pause(),viewer.surface.set_draw_mode(True)),"B",toolbar=True)
+    window.add_action(window.research_menu,"Pan canvas",lambda:viewer.surface.set_draw_mode(False),"H",toolbar=True)
+    window.add_action(window.research_menu,"Clear box draft",viewer.surface.clear_draft)
     window.add_action(window.view_menu,"Fit video",viewer.surface.fit_image,"Ctrl+0")
     window.add_action(window.view_menu,"Zoom in",lambda:viewer.surface.zoom(1.2),"Ctrl++")
     window.add_action(window.view_menu,"Zoom out",lambda:viewer.surface.zoom(1/1.2),"Ctrl+-")
