@@ -893,3 +893,14 @@ Added bounded image-coordinate point-count heatmaps, versioned class filtering, 
 ## Phase 17.8 - Statistical and Coordinate Validity Checks
 
 Added read-only reproducibility audits for all seven analysis report types, canonical byte comparison, optional expected SHA256 and explicit scientific-validation limitations. 22 new tests; reconstructed subset 209 passed. Full Windows regression pending. No new dependencies or migrations. See docs/ANALYSIS_VALIDITY.md and docs/verification/PHASE_17_8.md.
+
+
+## Phase 18.0 — Video-first Research Workflow and GUI Architecture
+
+- Added immutable workspace/decoded-frame scope and latest-request protection.
+- Reused existing single/multi-subject annotation selection contracts.
+- Added explicit manual, assisted and automatic workflow modes without inference
+  or automatic research approval.
+- Added 39 pure tests, synthetic demonstration, source audit and 40-stage roadmap.
+- No existing research logic, dependency, migration or launch behaviour changed.
+  Full regression and native GUI acceptance pending test isolation/integration.

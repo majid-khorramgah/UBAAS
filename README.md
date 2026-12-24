@@ -3314,3 +3314,23 @@ Added bounded image-coordinate point-count heatmaps, versioned class filtering, 
 ## Phase 17.8 - Statistical and Coordinate Validity Checks
 
 Added read-only reproducibility audits for all seven analysis report types, canonical byte comparison, optional expected SHA256 and explicit scientific-validation limitations. 22 new tests; reconstructed subset 209 passed. Full Windows regression pending. No new dependencies or migrations. See docs/ANALYSIS_VALIDITY.md and docs/verification/PHASE_17_8.md.
+
+
+## Phase 18.0 — Video-first Research Workflow and GUI Architecture
+
+Phase 18 redesign starts from the accepted Phase 17.8 archive on
+`feature/phase18-redesign`. The new framework-independent workspace controller
+manages explicit project/video scope, decoded frame identity, stale responses,
+manual/semi-automatic/automatic mode selection, and existing annotation
+SelectionToken integration. No inference, persistence, new GUI window or migration
+is introduced at this stage. Existing research modules are retained.
+
+- [Architecture](docs/PHASE_18_ARCHITECTURE.md)
+- [Source audit](docs/PHASE_18_SOURCE_AUDIT.md)
+- [40-stage roadmap](docs/PHASE_18_ROADMAP.md)
+- [Persian workflow guide](docs/PHASE_18_WORKFLOW_FA.md)
+- [Verification](docs/verification/PHASE_18_0.md)
+
+Targeted tests: `python -m unittest discover -s tests -p test_phase18_workspace.py -v`
+(39 locally passed). Synthetic preview: `python -m scripts.demo_phase18_workspace`.
+Do not run the full database-backed suite until Phase 18.1 isolation is accepted.
