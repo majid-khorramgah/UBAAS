@@ -43,6 +43,8 @@ class TimestampMixin:
 class Project(Base, TimestampMixin):
     __tablename__ = "projects"
 
+    is_archived: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+
     id: Mapped[int] = mapped_column(primary_key=True)
 
     name: Mapped[str] = mapped_column(
@@ -72,6 +74,8 @@ class Project(Base, TimestampMixin):
 
 class Video(Base, TimestampMixin):
     __tablename__ = "videos"
+
+    is_archived: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
 
     __table_args__ = (
         CheckConstraint(
