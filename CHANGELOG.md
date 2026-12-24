@@ -883,3 +883,8 @@ Added read-only trajectory summaries, conservative endpoint candidates, gap-awar
 ## Phase 17.6 — Social Interaction Analysis
 
 Phase 17.6 adds versioned SOCIAL/GROUP descriptive summaries from DatasetManifest. Explicit category/version mapping is required. SOCIAL edges represent shared event membership, not verified dyadic ties; GROUP has no pair projection. Density uses participating subjects only. Durations are summed and unioned per video for participants and edges; point events count but contribute no duration. Empty configured classes are retained. No observation rates, database approval refresh, spatial comparison, or scientific validation. Maximum one million membership/pair contributions. No new dependencies or migrations.
+
+
+## Phase 17.7 — Heatmaps and Research Plots
+
+Added bounded image-coordinate point-count heatmaps, versioned class filtering, headless PNG/SVG frequency, duration and temporal plots, source hashes and exclusive export. No inferred occupancy or metric density. See docs/RESEARCH_PLOTS.md and docs/verification/PHASE_17_7.md. No dependency or migration changes.
