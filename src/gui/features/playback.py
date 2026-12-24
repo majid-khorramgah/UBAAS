@@ -9,32 +9,14 @@ from src.video.playback import VideoPlaybackEngine
 from src.gui.workspace import VideoScope
 from src.services.video_catalogue_service import hash_file
 
-class FrameSurface(QLabel):
-    def __init__(self):
-        super().__init__("Open a registered video")
-        self.setAlignment(Qt.AlignCenter)
-        self.setMinimumSize(320,220)
-        self.setStyleSheet("background: #10151b; color: #b6c4d2;")
-        self.original=None
-    def display(self,frame):
-        rgb=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)
-        h,w=rgb.shape[:2]
-        self.original=QPixmap.fromImage(QImage(rgb.data,w,h,rgb.strides[0],QImage.Format_RGB888).copy())
-        self.refresh()
-    def refresh(self):
-        if self.original is not None:
-            self.setPixmap(self.original.scaled(self.size(),Qt.KeepAspectRatio,Qt.SmoothTransformation))
-    def resizeEvent(self,event):
-        super().resizeEvent(event);self.refresh()
-    def reset(self):
-        self.original=None;self.clear();self.setText("Open a registered video")
+from src.gui.video_canvas import VideoCanvas
 
 class VideoViewer(QWidget):
     def __init__(self,window):
         super().__init__();self.window=window;self.engine=VideoPlaybackEngine()
         self.timer=QTimer(self);self.timer.timeout.connect(self.tick)
         self.loop=False
-        layout=QVBoxLayout(self);self.surface=FrameSurface();layout.addWidget(self.surface,1)
+        layout=QVBoxLayout(self);self.surface=VideoCanvas();layout.addWidget(self.surface,1)
         self.time_label=QLabel("No video");layout.addWidget(self.time_label)
         self.slider=QSlider(Qt.Horizontal);self.slider.setRange(0,0);layout.addWidget(self.slider)
         self.slider.sliderPressed.connect(self.pause);self.slider.valueChanged.connect(self.slider_changed)
@@ -121,6 +103,10 @@ class VideoViewer(QWidget):
 
 def install(window):
     viewer=VideoViewer(window);window.viewer=viewer;window.setCentralWidget(viewer)
+    window.add_action(window.view_menu,"Fit video",viewer.surface.fit_image,"Ctrl+0")
+    window.add_action(window.view_menu,"Zoom in",lambda:viewer.surface.zoom(1.2),"Ctrl++")
+    window.add_action(window.view_menu,"Zoom out",lambda:viewer.surface.zoom(1/1.2),"Ctrl+-")
+    window.add_action(window.view_menu,"Fullscreen",lambda:window.showNormal() if window.isFullScreen() else window.showFullScreen(),"F11")
     window.add_action(window.view_menu,"Play video",viewer.play)
     window.add_action(window.view_menu,"Pause video",viewer.pause,"Space")
     window.add_action(window.view_menu,"Next frame",lambda:viewer.step(1),"Right")

@@ -960,3 +960,10 @@ See [verification](docs/verification/PHASE_18_7.md).
 Registered-video viewer uses existing OpenCV engine, verified content hash when available, metadata comparison and explicit CFR assumption. Playback, speed, frame seeking, stepping, loop and frame/time status all share the workspace controller. Native VFR timing and background decode are not implemented.
 
 See [verification](docs/verification/PHASE_18_8.md).
+
+
+## Phase 18.9 — Interactive Video Canvas Pan and Zoom
+
+QGraphicsView original-pixel canvas with cursor-anchored zoom, drag pan, fit/reset and fullscreen. Transforms persist across same-sized decoded frames and remain separate from research coordinates.
+
+See [verification](docs/verification/PHASE_18_9.md).
