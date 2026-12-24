@@ -8,6 +8,12 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QVBox
     QMessageBox, QToolBar, QTreeWidget, QTreeWidgetItem)
 from src.gui.design_system import Theme, apply_theme, WORKSPACES
 from src.gui.video_session import VideoSession
+from src.gui.project_catalog import ProjectCatalog, VideoCatalog
+
+def catalogue():
+    from src.database.connection import SessionLocal
+    from src.services.workspace_catalog import WorkspaceCatalog
+    return WorkspaceCatalog(SessionLocal)
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -15,6 +21,8 @@ class MainWindow(QMainWindow):
         self.setWindowTitle('UBAAS — Research Workspace')
         self.resize(1280, 800)
         self.session = VideoSession()
+        self.active_scope = None
+        self.active_video = None
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.theme = Theme.SYSTEM
@@ -39,9 +47,15 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.slider)
         self.position = QLabel('No video'); layout.addWidget(self.position)
         self.setCentralWidget(central)
-        self.tree = QTreeWidget(); self.tree.setHeaderLabel('Local preview (not imported)')
+        self.project_catalog = ProjectCatalog(catalogue)
+        self.video_catalog = VideoCatalog(catalogue)
+        self.project_catalog.project_changed.connect(self.video_catalog.set_project)
+        self.video_catalog.invalidated.connect(self.clear_research_scope)
+        self.video_catalog.open_requested.connect(self.open_research_video)
+        explorer_widget=QWidget(); explorer_layout=QVBoxLayout(explorer_widget)
+        explorer_layout.addWidget(self.project_catalog); explorer_layout.addWidget(self.video_catalog); explorer_layout.addStretch()
         self.properties = QLabel('No video'); self.properties.setWordWrap(True)
-        self.explorer = self.dock('Project Explorer', self.tree, Qt.DockWidgetArea.LeftDockWidgetArea)
+        self.explorer = self.dock('Project Explorer', explorer_widget, Qt.DockWidgetArea.LeftDockWidgetArea)
         self.inspector = self.dock('Video Properties', self.properties, Qt.DockWidgetArea.RightDockWidgetArea)
         self.timeline = self.dock('Timeline', QLabel('Behaviour timeline integration: phase 18.4'), Qt.DockWidgetArea.BottomDockWidgetArea)
         from src.gui.subject_track_panels import ResearchPanels
@@ -68,7 +82,7 @@ class MainWindow(QMainWindow):
     def switch_workspace(self, name):
         self.explorer.setVisible(True); self.inspector.setVisible(name != 'Projects'); self.timeline.setVisible(name in ('Tracking','Annotation','Research'))
         for dock in (self.scope_dock,self.subject_dock,self.track_dock): dock.setVisible(name in ('Tracking','Annotation'))
-        self.statusBar().showMessage(f'{name} workspace — specialist tools added in later phases')
+        self.statusBar().showMessage(f'{name} workspace')
 
     def set_theme(self, theme):
         self.theme = theme; self.refresh_theme()
@@ -80,7 +94,32 @@ class MainWindow(QMainWindow):
         path,_ = QFileDialog.getOpenFileName(self,'Open local video','','Videos (*.mp4 *.mov *.avi *.mkv);;All files (*)')
         if path: self.open_video(path)
 
+    def clear_research_scope(self,*_):
+        if self.active_scope is not None:
+            self.pause(); self.session.close()
+        self.active_scope = None; self.active_video = None
+        if hasattr(self,"research_panels"):
+            self.research_panels.set_scope(None)
+        self.scope_changed()
+        if hasattr(self,"position"): self.refresh()
+
+    def scope_changed(self):
+        pass
+
+    def open_research_video(self,row):
+        try:
+            row=catalogue().scope(row.project_id,row.id)
+        except Exception as exc:
+            self.clear_research_scope()
+            QMessageBox.warning(self,"Invalid research scope",str(exc));return False
+        self.clear_research_scope()
+        if not self.open_video(row.file_path):return False
+        self.active_scope=(row.project_id,row.id);self.active_video=row
+        self.research_panels.set_scope(self.active_scope)
+        self.scope_changed();self.refresh();return True
+
     def open_video(self,path):
+        self.clear_research_scope()
         self.pause()
         try: self.session.open(path)
         except Exception as exc:
@@ -88,7 +127,7 @@ class MainWindow(QMainWindow):
         self.refresh(); return True
 
     def close_video(self):
-        self.pause(); self.session.close(); self.refresh()
+        self.clear_research_scope(); self.pause(); self.session.close(); self.refresh()
 
     def pause(self):
         self.timer.stop(); self.play_button.setText('Play')
@@ -126,12 +165,10 @@ class MainWindow(QMainWindow):
         for w in (self.slider,self.play_button,self.prev,self.next,self.speed): w.setEnabled(active)
         with QSignalBlocker(self.slider):
             self.slider.setRange(0,e.frame_count-1 if active else 0); self.slider.setValue(e.current_frame_index)
-        self.tree.clear()
         if not active:
             self.pixmap=QPixmap(); self.viewer.clear(); self.viewer.setText('Open a local video to begin'); self.position.setText('No video'); self.properties.setText('No video'); return
-        self.tree.addTopLevelItem(QTreeWidgetItem([Path(self.session.path).name]))
         self.properties.setText(f'{e.width} × {e.height} px\n{e.fps:.3f} nominal fps\n{e.frame_count} frames\n{e.duration:.3f} s nominal duration')
-        self.position.setText(f'Frame {e.current_frame_index} / {e.frame_count-1}  |  {e.current_time:.3f} s (nominal)')
+        self.position.setText(('Research video  |  ' if self.active_scope else 'Local preview — read only  |  ') + f'Frame {e.current_frame_index} / {e.frame_count-1}  |  {e.current_time:.3f} s (nominal)')
         rgb=cv2.cvtColor(self.session.frame,cv2.COLOR_BGR2RGB); h,w=rgb.shape[:2]
         self.pixmap=QPixmap.fromImage(QImage(rgb.data,w,h,rgb.strides[0],QImage.Format.Format_RGB888).copy()); self.fit_frame()
 

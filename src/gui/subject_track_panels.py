@@ -35,25 +35,29 @@ class EntityTable(QWidget):
 class ResearchPanels(QWidget):
     def __init__(self):
         super().__init__(); self.controller=None
-        layout=QVBoxLayout(self); layout.addWidget(QLabel('Database scope — independent of local video preview'))
-        self.project=QLineEdit(); self.project.setPlaceholderText('Project ID'); layout.addWidget(self.project)
-        self.video=QLineEdit(); self.video.setPlaceholderText('Video ID'); layout.addWidget(self.video)
+        self.scope=None
+        layout=QVBoxLayout(self); layout.addWidget(QLabel('Choose a project and open an imported video in Project Explorer.'))
         self.status=QLabel('Not loaded'); self.status.setWordWrap(True); layout.addWidget(self.status)
-        b=QPushButton('Load / Refresh database scope'); b.clicked.connect(self.load); layout.addWidget(b)
+        b=QPushButton('Refresh subjects / tracks'); b.clicked.connect(self.load); layout.addWidget(b)
         self.subjects=EntityTable('subject',self); self.tracks=EntityTable('track',self)
-        self.project.textChanged.connect(self.clear); self.video.textChanged.connect(self.clear)
+    def set_scope(self,scope):
+        self.scope=scope;self.clear()
+        if scope is not None:self.load()
     def clear(self,*_):
         self.controller=None; self.subjects.populate(()); self.tracks.populate(()); self.status.setText('Scope not loaded')
     def load(self):
         self.clear()
+        if self.scope is None:return
         try:
             from src.database.connection import SessionLocal
+            from src.services.workspace_catalog import WorkspaceCatalog
             from src.services.subject_service import SubjectService
             from src.services.track_service import TrackService
-            c=SubjectTrackController(SubjectService(SessionLocal),TrackService(SessionLocal)); c.load(int(self.project.text()),int(self.video.text()))
+            WorkspaceCatalog(SessionLocal).scope(*self.scope)
+            c=SubjectTrackController(SubjectService(SessionLocal),TrackService(SessionLocal)); c.load(*self.scope)
             self.controller=c; self.subjects.populate(c.subject_rows); self.tracks.populate(c.track_rows)
             self.status.setText(f'Project {c.scope[0]} / Video {c.scope[1]} — first 1000 rows per table; filter applies locally')
-        except Exception as exc: QMessageBox.warning(self,'Load failed',str(exc))
+        except Exception as exc:self.status.setText(f'Load failed: {type(exc).__name__}')
     def text(self,label,default=''):
         value,ok=QInputDialog.getText(self,label,label,text=str(default))
         if not ok: raise InterruptedError
@@ -71,9 +75,17 @@ class ResearchPanels(QWidget):
             elif op=='Archive': kw['reason']=self.text('Archive reason')
             elif op in ('Assign','Detach'):
                 method='detach_subject' if op=='Detach' else 'assign_subject' if row.subject_id is None else 'reassign_subject'
-                if op=='Assign': kw['subject_id']=int(self.text('Target research Subject ID'))
+                if op=='Assign':
+                    choices={f"{r.subject_code} (#{r.subject_id})":r.subject_id for r in self.controller.subject_rows if r.is_active}
+                    if not choices:raise ValueError("Create an active subject first")
+                    label,ok=QInputDialog.getItem(self,"Assign subject","Research subject",list(choices),0,False)
+                    if not ok:return
+                    kw["subject_id"]=choices[label]
                 kw['reviewer_id']=self.text('Reviewer pseudonym'); kw['reason']=self.text('Reason'); kw['confirmed']=True
             if QMessageBox.question(self,'Confirm research edit',f'{op} {kind} in project/video {self.controller.scope}?') != QMessageBox.StandardButton.Yes: return
+            from src.database.connection import SessionLocal
+            from src.services.workspace_catalog import WorkspaceCatalog
+            WorkspaceCatalog(SessionLocal).scope(*self.scope)
             self.controller.change(kind,method,row,**kw)
         except InterruptedError: return
         except Exception as exc: QMessageBox.warning(self,'Edit failed',str(exc)); return
