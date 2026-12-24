@@ -873,3 +873,8 @@ Implemented `src/analysis/temporal_distribution.py` with explicit video-relative
 Rates use observed video-seconds, not person-time. Missing exposure yields null rates. Events must be fully covered; terminal point events are rejected. Multiple videos are pooled by elapsed time, not synchronized clock time. Zero counts refer only to manifest contents. Duration sums may overlap. Observation and approval freshness are not independently verified. No wall-clock mapping, inference, GUI, database changes or dependencies. Work and report size are bounded at one million bin contributions/cells respectively; large datasets require further benchmarking.
 
 Verification: 22 new tests; 99 combined tests passed with FutureWarning treated as error. Full Windows regression expected 4215, not executed here.
+
+
+### Phase 17.5 — Trajectory and Entry/Exit Analysis
+
+Added read-only trajectory summaries, conservative endpoint candidates, gap-aware pixel movement and optional independently checked metric movement from reviewed ground contacts. See docs/TRAJECTORY_SUMMARY.md and docs/verification/PHASE_17_5.md. No dependency or migration changes.
