@@ -54,6 +54,9 @@ class Project(Base, TimestampMixin):
     city: Mapped[Optional[str]] = mapped_column(String(100))
     country: Mapped[Optional[str]] = mapped_column(String(100))
 
+    catalogue_revision: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=text("1"))
+    archived_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
     videos: Mapped[list["Video"]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",

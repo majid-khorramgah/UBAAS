@@ -1163,3 +1163,10 @@ See [verification](verification/PHASE_18_2.md).
 One PySide6 main window, named movable dock panels, menus and toolbar, persistent layout, reset, theme choices and a single workspace controller. Launch python -m src.gui.desktop. Fixed Qt enum conversion discovered by the mode-switch test.
 
 See [verification](verification/PHASE_18_3.md).
+
+
+## Phase 18.4 — Project Management
+
+Persistent project catalogue with revision-based edit conflicts, non-destructive archive/restore and a project dock for creation, filtering, opening and editing by name. Migration 1840a1e00001.
+
+See [verification](verification/PHASE_18_4.md).
