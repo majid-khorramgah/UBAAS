@@ -864,3 +864,12 @@ Added subject-level event, duration, concurrent-class and participation statisti
 
 
 ## Phase 17.3 — Spatial Segment Comparisons: explicit sample-hash assignments, nonoverlapping observation windows, per-segment frequency/duration, zero counts, rates and unassigned events. Half-open point boundaries; no automatic assignment, geographic inference or database validation. 17 new tests; 77 combined passed locally. No dependencies or migration. Full Windows regression pending.
+
+
+### Phase 17.4 — Temporal Distributions
+
+Implemented `src/analysis/temporal_distribution.py` with explicit video-relative bin edges, half-open observation windows, union exposure, onset and active-event counts, clipped event durations, distinct subjects, versioned classes, concurrent video duration and tied peak onset bins. Reports are immutable, canonical JSON with SHA256; never training authorization.
+
+Rates use observed video-seconds, not person-time. Missing exposure yields null rates. Events must be fully covered; terminal point events are rejected. Multiple videos are pooled by elapsed time, not synchronized clock time. Zero counts refer only to manifest contents. Duration sums may overlap. Observation and approval freshness are not independently verified. No wall-clock mapping, inference, GUI, database changes or dependencies. Work and report size are bounded at one million bin contributions/cells respectively; large datasets require further benchmarking.
+
+Verification: 22 new tests; 99 combined tests passed with FutureWarning treated as error. Full Windows regression expected 4215, not executed here.
