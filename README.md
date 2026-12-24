@@ -3369,3 +3369,10 @@ See [verification](docs/verification/PHASE_18_4.md).
 Real OpenCV media import, scoped video catalogue, byte SHA256 identity, non-destructive archive/restore and managed-storage relink of identical content. Existing missing legacy videos without verifiable bytes cannot be relinked automatically. Migration 1850a1e00001.
 
 See [verification](docs/verification/PHASE_18_5.md).
+
+
+## Phase 18.6 — Research Scope and Study Configuration
+
+Named project/video display and a persisted researcher identifier validated before research commands. Identity label is not authentication; video frame authority still comes from decoder in 18.8.
+
+See [verification](docs/verification/PHASE_18_6.md).
