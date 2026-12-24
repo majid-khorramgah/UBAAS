@@ -1149,3 +1149,10 @@ contaminating researcher DB/storage. No dependencies or schema changes.
 Fail-closed test DB and storage isolation, dedicated Docker service, real server identity checks, and pre-collection protection. Fresh local PostgreSQL 16.2 migration through 1270a1e00001 succeeded.
 
 See [verification](verification/PHASE_18_1.md).
+
+
+## Phase 18.2 — Professional GUI Design System
+
+An original Qt design system with light/dark/system palettes, keyboard focus, disabled controls and adjustable font size. Theme state is applied at application level; persistent shell preferences follow.
+
+See [verification](verification/PHASE_18_2.md).
