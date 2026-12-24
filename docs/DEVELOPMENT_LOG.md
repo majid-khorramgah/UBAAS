@@ -1132,3 +1132,8 @@ Added bounded image-coordinate point-count heatmaps, versioned class filtering, 
 ## Phase 17.8 - Statistical and Coordinate Validity Checks
 
 Added read-only reproducibility audits for all seven analysis report types, canonical byte comparison, optional expected SHA256 and explicit scientific-validation limitations. 22 new tests; reconstructed subset 209 passed. Full Windows regression pending. No new dependencies or migrations. See docs/ANALYSIS_VALIDITY.md and docs/verification/PHASE_17_8.md.
+
+
+## Phase 18.0 - GUI Design System
+
+Added shared light/dark/system visual tokens, scoped Qt styling, workspace names and standalone design preview. Professional approachable Maya/Photoshop/Excel-inspired workflow is a design requirement: dockable panels, contextual tools, editable tables, accessible shortcuts, reversible edits and configurable layouts. Full integration remains in 18.1-18.9. See docs/GUI_DESIGN_SYSTEM.md. 16 pure Python tests passed; native Qt preview and full regression pending. No new dependencies or migrations.
