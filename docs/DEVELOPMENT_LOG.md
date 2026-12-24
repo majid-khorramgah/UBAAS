@@ -1127,3 +1127,8 @@ Phase 17.6 adds versioned SOCIAL/GROUP descriptive summaries from DatasetManifes
 ## Phase 17.7 — Heatmaps and Research Plots
 
 Added bounded image-coordinate point-count heatmaps, versioned class filtering, headless PNG/SVG frequency, duration and temporal plots, source hashes and exclusive export. No inferred occupancy or metric density. See docs/RESEARCH_PLOTS.md and docs/verification/PHASE_17_7.md. No dependency or migration changes.
+
+
+## Phase 17.8 - Statistical and Coordinate Validity Checks
+
+Added read-only reproducibility audits for all seven analysis report types, canonical byte comparison, optional expected SHA256 and explicit scientific-validation limitations. 22 new tests; reconstructed subset 209 passed. Full Windows regression pending. No new dependencies or migrations. See docs/ANALYSIS_VALIDITY.md and docs/verification/PHASE_17_8.md.
