@@ -1240,3 +1240,10 @@ See [verification](verification/PHASE_18_13.md).
 Atomic Start Track creates the research Track, first observed box and optional approved Subject assignment in one outer transaction using existing services. Persistent capture journal separates open/closed state, observed final box, lost and video-end reasons. Save keyframe advances interval; final exit requires visible geometry. Split/merge and advanced topology UI remain unconnected. Migration 18140a1e0001.
 
 See [verification](verification/PHASE_18_14.md).
+
+
+## Phase 18.15 — Manual Tracking and Keyframe Interpolation
+
+Persistent reviewed box correction/delete/restore and undo/redo via existing services, with capture boundaries protected. Linear interpolation is a dashed non-authoritative preview only, limited to bracketed short gaps without visibility uncertainty; no inferred observation is saved as observed.
+
+See [verification](verification/PHASE_18_15.md).
