@@ -995,3 +995,10 @@ See [verification](docs/verification/PHASE_18_12.md).
 Subject dock reuses SubjectService and AnnotationSelectionService for create, edit, archive, restore, explicit current-frame selection and clearing identity. Researcher-controlled identity remains distinct from algorithm detections.
 
 See [verification](docs/verification/PHASE_18_13.md).
+
+
+## Phase 18.14 — Dynamic Track Lifecycle
+
+Atomic Start Track creates the research Track, first observed box and optional approved Subject assignment in one outer transaction using existing services. Persistent capture journal separates open/closed state, observed final box, lost and video-end reasons. Save keyframe advances interval; final exit requires visible geometry. Split/merge and advanced topology UI remain unconnected. Migration 18140a1e0001.
+
+See [verification](docs/verification/PHASE_18_14.md).

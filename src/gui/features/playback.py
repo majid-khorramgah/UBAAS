@@ -43,7 +43,7 @@ class VideoViewer(QWidget):
             self.engine.open(record.path)
             if (self.engine.width,self.engine.height)!=(record.width,record.height) or not record.fps or not isclose(self.engine.fps,record.fps,rel_tol=1e-4):
                 raise ValueError("Video metadata differs from decoder")
-            scope=VideoScope(record.project_id,record.id,self.engine.width,self.engine.height,self.engine.fps,self.engine.frame_count)
+            scope=VideoScope(record.project_id,record.id,self.engine.width,self.engine.height,record.fps,self.engine.frame_count)
             if record.duration is None or not isclose(scope.duration,record.duration,abs_tol=1/scope.fps):
                 raise ValueError("Video duration differs")
             self.window.workspace.complete_video(ticket,scope)

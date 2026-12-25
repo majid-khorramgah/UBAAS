@@ -617,3 +617,6 @@ from src.database.trajectory_models import TrajectoryPointRevision  # noqa: E402
 from src.database.event_subject_models import EventSubject  # noqa: E402,F401
 
 from src.database.behaviour_revision_models import BehaviourEventRevision
+
+# Explicit desktop capture metadata registered in Base.metadata.
+from src.database.desktop_capture_models import DesktopTrackCapture
