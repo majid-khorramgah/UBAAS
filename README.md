@@ -3404,3 +3404,10 @@ See [verification](docs/verification/PHASE_18_9.md).
 Frame-bound rectangle drafts in original image coordinates; mouse drawing, drag/move, corner resize, preview and Delete/Escape, with clipped bounds and stale-context rejection. Drafts are deliberately not persisted until the track lifecycle stage.
 
 See [verification](docs/verification/PHASE_18_10.md).
+
+
+## Phase 18.11 — Overlay and Visualization
+
+Togglable observed research boxes, stable track colours/labels and recent observed centre paths. Missing frames break paths rather than creating implied positions. Overlays read scoped active PostgreSQL geometry and remain independent of rectangle drafts.
+
+See [verification](docs/verification/PHASE_18_11.md).
