@@ -3411,3 +3411,10 @@ See [verification](docs/verification/PHASE_18_10.md).
 Togglable observed research boxes, stable track colours/labels and recent observed centre paths. Missing frames break paths rather than creating implied positions. Overlays read scoped active PostgreSQL geometry and remain independent of rectangle drafts.
 
 See [verification](docs/verification/PHASE_18_11.md).
+
+
+## Phase 18.12 — Advanced Canvas Tools and Linked Crop View
+
+Linked magnified crop and pixel width/height/diagonal readout. The auxiliary view follows the same decoded frame and clears on draft change. Independent multi-camera synchronization and calibrated rulers are not supplied.
+
+See [verification](docs/verification/PHASE_18_12.md).
