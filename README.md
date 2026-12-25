@@ -3418,3 +3418,10 @@ See [verification](docs/verification/PHASE_18_11.md).
 Linked magnified crop and pixel width/height/diagonal readout. The auxiliary view follows the same decoded frame and clears on draft change. Independent multi-camera synchronization and calibrated rulers are not supplied.
 
 See [verification](docs/verification/PHASE_18_12.md).
+
+
+## Phase 18.13 — Interactive Subject Management
+
+Subject dock reuses SubjectService and AnnotationSelectionService for create, edit, archive, restore, explicit current-frame selection and clearing identity. Researcher-controlled identity remains distinct from algorithm detections.
+
+See [verification](docs/verification/PHASE_18_13.md).
