@@ -3460,3 +3460,10 @@ See [verification](docs/verification/PHASE_18_17.md).
 Integrates versioned project-scoped behaviour creation, editing, archival/reactivation, definition, dimensions, colour and shortcut metadata. SOCIAL and GROUP defaults can be explicitly installed. Actual shortcut dispatch is not implemented here.
 
 See [verification](docs/verification/PHASE_18_18.md).
+
+
+## Phase 18.19 — Dynamic manual behaviour annotation
+
+Existing selection and event-editing panels connected to scoped transactional save. Independent unsaved duration drafts survive frame navigation, require fresh explicit identity at the end, and support overlapping behaviour dimensions. Point, duration, participant, notes, confidence and operational evidence are handled by existing contracts. Drafts are process-local; persistent draft recovery and automatic shortcut dispatch remain pending.
+
+See [verification](docs/verification/PHASE_18_19.md).
