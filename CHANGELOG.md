@@ -1023,3 +1023,10 @@ See [verification](docs/verification/PHASE_18_16.md).
 Scoped creation and stale-safe editing of unreferenced logical segments, frame-time capture, and validation of a local independently checked planar calibration specification. Referenced segments cannot be altered by this panel. Polygon editing and persistent calibration history are not implemented.
 
 See [verification](docs/verification/PHASE_18_17.md).
+
+
+## Phase 18.18 — Editable desktop ethogram
+
+Integrates versioned project-scoped behaviour creation, editing, archival/reactivation, definition, dimensions, colour and shortcut metadata. SOCIAL and GROUP defaults can be explicitly installed. Actual shortcut dispatch is not implemented here.
+
+See [verification](docs/verification/PHASE_18_18.md).
