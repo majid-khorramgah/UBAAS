@@ -1247,3 +1247,10 @@ See [verification](verification/PHASE_18_14.md).
 Persistent reviewed box correction/delete/restore and undo/redo via existing services, with capture boundaries protected. Linear interpolation is a dashed non-authoritative preview only, limited to bracketed short gaps without visibility uncertainty; no inferred observation is saved as observed.
 
 See [verification](verification/PHASE_18_15.md).
+
+
+## Phase 18.16 — Trajectory and endpoint inspection
+
+The desktop can inspect observed centre points and gap-aware endpoint evidence, explicitly store a centre at the displayed frame, move it, delete or restore it using the existing revision-aware trajectory service. Multi-track plot editing and calibrated metric analysis remain outside this increment.
+
+See [verification](verification/PHASE_18_16.md).
