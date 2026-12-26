@@ -1016,3 +1016,10 @@ See [verification](docs/verification/PHASE_18_15.md).
 The desktop can inspect observed centre points and gap-aware endpoint evidence, explicitly store a centre at the displayed frame, move it, delete or restore it using the existing revision-aware trajectory service. Multi-track plot editing and calibrated metric analysis remain outside this increment.
 
 See [verification](docs/verification/PHASE_18_16.md).
+
+
+## Phase 18.17 — Logical spatial segments and calibration preview
+
+Scoped creation and stale-safe editing of unreferenced logical segments, frame-time capture, and validation of a local independently checked planar calibration specification. Referenced segments cannot be altered by this panel. Polygon editing and persistent calibration history are not implemented.
+
+See [verification](docs/verification/PHASE_18_17.md).
