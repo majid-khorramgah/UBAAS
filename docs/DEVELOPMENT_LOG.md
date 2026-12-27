@@ -1275,3 +1275,10 @@ See [verification](verification/PHASE_18_18.md).
 Existing selection and event-editing panels connected to scoped transactional save. Independent unsaved duration drafts survive frame navigation, require fresh explicit identity at the end, and support overlapping behaviour dimensions. Point, duration, participant, notes, confidence and operational evidence are handled by existing contracts. Drafts are process-local; persistent draft recovery and automatic shortcut dispatch remain pending.
 
 See [verification](verification/PHASE_18_19.md).
+
+
+## Phase 18.20 — Integrated multi-lane timeline
+
+The existing lane-based timeline now displays scoped managed annotations and playhead, seeks the video, and saves reviewed time-only move/resize corrections as new pending revisions. The desktop uses tabified side docks and a bottom timeline. Splitting one event into two remains pending.
+
+See [verification](verification/PHASE_18_20.md).
