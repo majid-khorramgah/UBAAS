@@ -1282,3 +1282,10 @@ See [verification](verification/PHASE_18_19.md).
 The existing lane-based timeline now displays scoped managed annotations and playhead, seeks the video, and saves reviewed time-only move/resize corrections as new pending revisions. The desktop uses tabified side docks and a bottom timeline. Splitting one event into two remains pending.
 
 See [verification](verification/PHASE_18_20.md).
+
+
+## Phase 18.21 — Review and history integration
+
+Connects annotation review, validation findings, reject/approve/reopen and revision history to the selected video through existing services. Historical restore and undo/redo append pending revisions. Unsaved duration drafts require confirmation at application close. Batch review and complete acceptance remain pending.
+
+See [verification](verification/PHASE_18_21.md).

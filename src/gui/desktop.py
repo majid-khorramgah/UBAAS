@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 from src.gui.design_system import MODES, configure_application
 from src.gui.workspace import WorkspaceController, WorkingMode
 
-FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser", "src.gui.features.playback", "src.gui.features.overlays", "src.gui.features.inspector", "src.gui.features.subjects", "src.gui.features.tracks", "src.gui.features.keyframes", "src.gui.features.trajectories", "src.gui.features.regions", "src.gui.features.ethogram", "src.gui.features.annotations", "src.gui.features.timeline")
+FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser", "src.gui.features.playback", "src.gui.features.overlays", "src.gui.features.inspector", "src.gui.features.subjects", "src.gui.features.tracks", "src.gui.features.keyframes", "src.gui.features.trajectories", "src.gui.features.regions", "src.gui.features.ethogram", "src.gui.features.annotations", "src.gui.features.timeline", "src.gui.features.review")
 
 
 class MainWindow(QMainWindow):
@@ -137,6 +137,9 @@ class MainWindow(QMainWindow):
         self.resize(1320,850)
 
     def closeEvent(self,event):
+        if hasattr(self,"annotations") and self.annotations.drafts:
+            if QMessageBox.question(self,"Unsaved duration drafts","Close and discard unsaved duration drafts?") != QMessageBox.Yes:
+                event.ignore();return
         if hasattr(self,"viewer"): self.viewer.close_media()
         self.settings.setValue("geometry",self.saveGeometry())
         self.settings.setValue("layout",self.saveState(18))
