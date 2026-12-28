@@ -1,3 +1,4 @@
+from src.gui.compact_controls import CompactControls
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,
     QLineEdit,QPushButton,QCheckBox,QDialog,QFormLayout,QDialogButtonBox,QMessageBox,QComboBox,QLabel)
@@ -33,7 +34,7 @@ class ProjectPanel(QWidget):
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
         for commands in ((("Refresh",self.reload),("New",self.create),("Open",self.open_project)),
                          (("Edit",self.edit),("Archive / Restore",self.toggle_archive),("Delete empty archived",self.delete_empty))):
-            row=QHBoxLayout(); layout.addLayout(row)
+            row=CompactControls(); layout.addLayout(row)
             for label,handler in commands:
                 button=QPushButton(label); row.addWidget(button)
                 button.clicked.connect(lambda _,f=handler:window.guarded(f))

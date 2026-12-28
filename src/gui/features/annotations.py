@@ -1,4 +1,5 @@
 """Frame-bound manual event editor plus recoverable, unreviewed duration drafts."""
+from src.gui.compact_controls import CompactControls
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPushButton,QComboBox,QLabel,QScrollArea,QInputDialog,QMessageBox
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
@@ -22,7 +23,7 @@ class AnnotationPanel(QWidget):
         self.quick_kind=QComboBox();self.quick_kind.addItem("Duration toggle",EventKind.DURATION);self.quick_kind.addItem("Point event",EventKind.INSTANTANEOUS)
         layout.addWidget(self.quick_kind)
         self.quick_info=QLabel("Select identity to use quick behaviour buttons");self.quick_info.setWordWrap(True);layout.addWidget(self.quick_info)
-        self.quick_box=QWidget();self.quick_layout=QVBoxLayout(self.quick_box);layout.addWidget(self.quick_box)
+        self.quick_box=QWidget();self.quick_layout=CompactControls(self.quick_box);layout.addWidget(self.quick_box)
         b=QPushButton("Open Ethogram editor");layout.addWidget(b);b.clicked.connect(lambda:window.guarded(self.open_ethogram))
         b=QPushButton("Reload quick behaviours");layout.addWidget(b);b.clicked.connect(lambda:window.guarded(self.load_palette))
         b=QPushButton("Stop all prepared durations");layout.addWidget(b);b.clicked.connect(lambda:window.guarded(self.stop_all))
@@ -30,7 +31,7 @@ class AnnotationPanel(QWidget):
         for entries in ((("Load current frame",self.reload),("Use playhead start",lambda:self.mark(self.editor.start)),("Use playhead end",lambda:self.mark(self.editor.end))),
                         (("Start duration",self.start),("Stop / prepare",self.stop),("Discard draft",self.discard)),
                         (("Edit selected event",self.edit),("Stage interval in timeline",self.stage_interval))):
-            row=QHBoxLayout();layout.addLayout(row)
+            row=CompactControls();layout.addLayout(row)
             for label,fn in entries:
                 b=QPushButton(label);row.addWidget(b);b.clicked.connect(lambda _,f=fn:window.guarded(f))
         self.selection.selection_changed.connect(self.select)

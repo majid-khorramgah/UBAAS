@@ -1134,3 +1134,13 @@ remain pending. Not all backlog requirements are complete; see traceability.
 - Remove repetitive reason prompts from explicit geometry proposal
   acceptance; preserve reviewer and factual reason in the audit journal.
 - No migration or model changes.
+
+### Phase 18.21.6 Hotfix 2 — Adaptive docked workspace
+
+- Decouple dock viewport minimums from content size and use native splitters.
+- Wrap control rows and scroll oversize forms; retain existing widgets.
+- Auto-fit video on resize, retain manual zoom, and preserve source coordinates.
+- Keep saved dock state, profile compatibility and explicit reset behavior.
+- Add a numeric resize action and native acceptance tests.
+- 105 portable tests and Qt5 compatibility smoke passed; PySide6/full-suite
+  verification remains pending. No schema or model changes.

@@ -396,4 +396,4 @@ def install(window):
         docks=[dock for dock in window.docks.values() if window.dockWidgetArea(dock)==area]
         for dock in docks[1:]:window.tabifyDockWidget(docks[0],dock)
         if docks:docks[0].raise_()
-    window.resizeDocks([window.docks["Timeline"]],[240],Qt.Vertical)
+    # MainWindow applies initial sizes once after showing; subsequent resizing is user-owned.

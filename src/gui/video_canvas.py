@@ -4,9 +4,9 @@ from PySide6.QtCore import Qt,QPointF,QRectF,Signal
 from PySide6.QtGui import QImage,QPixmap,QPainter,QPen,QColor
 from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem,QGraphicsRectItem
 from src.gui.box_draft import BoxDraft,normalized_box,box_edit_mode,edit_box
+from src.gui.image_viewport import ImageViewport
 
-class VideoCanvas(QGraphicsView):
-    view_changed=Signal()
+class VideoCanvas(ImageViewport):
     draft_changed=Signal(object)
     track_picked=Signal(int)
     observed_box_picked=Signal(int)
@@ -26,12 +26,10 @@ class VideoCanvas(QGraphicsView):
         pen=QPen(QColor("#42d9c8"),2,Qt.DashLine);pen.setCosmetic(True)
         self.draft_item.setPen(pen);self.draft_item.setZValue(100)
         self.scene().addItem(self.draft_item);self.draft_item.hide()
-        self.setMinimumSize(320,220)
+        self.setMinimumSize(200,120)
         self.setMouseTracking(True);self.viewport().setMouseTracking(True)
         self.setBackgroundBrush(Qt.black)
         self.setRenderHint(QPainter.SmoothPixmapTransform)
-        self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
-        self.setResizeAnchor(QGraphicsView.AnchorViewCenter)
         self.setDragMode(QGraphicsView.ScrollHandDrag)
         self._fit=True
         self.setAccessibleName("Video canvas; wheel zoom and drag to pan")
@@ -45,30 +43,13 @@ class VideoCanvas(QGraphicsView):
         self.setSceneRect(QRectF(0,0,w,h))
         if new_size:self.fit_image()
 
-    def fit_image(self):
-        if self.original is not None:
-            self.resetTransform()
-            self.fitInView(self.image,Qt.KeepAspectRatio)
-            self._fit=True
-            self.view_changed.emit()
-
-    def zoom(self,factor):
-        if self.original is None:return
-        if not 0.1<=self.transform().m11()*factor<=32:return
-        self.scale(factor,factor);self._fit=False;self.view_changed.emit()
-
     def wheelEvent(self,event):
         if self.original is None:return super().wheelEvent(event)
         self.zoom(1.2 if event.angleDelta().y()>0 else 1/1.2);event.accept()
 
-    def resizeEvent(self,event):
-        super().resizeEvent(event)
-        if self._fit:self.fit_image()
-        self.view_changed.emit()
-
     def reset(self):
         self.clear_draft()
-        self.original=None;self.active_track=None;self.image.setPixmap(QPixmap());self.resetTransform();self._fit=True
+        self.original=None;self.active_track=None;self.image.setPixmap(QPixmap());self.reset_view()
 
     def image_point(self,viewport_point):
         """Return floating-point original-pixel coordinates."""

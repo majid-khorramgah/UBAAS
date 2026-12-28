@@ -1,4 +1,5 @@
 """Scoped registered media catalogue; metadata never inferred from file names."""
+from src.gui.compact_controls import CompactControls
 from pathlib import Path
 from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,
@@ -12,7 +13,7 @@ class MediaPanel(QWidget):
         super().__init__();self.window=window;self.records={}
         layout=QVBoxLayout(self)
         self.search=QLineEdit(placeholderText="Find video by name or description");layout.addWidget(self.search)
-        filters=QHBoxLayout();layout.addLayout(filters)
+        filters=CompactControls();layout.addLayout(filters)
         self.archived=QCheckBox("Include archived videos");filters.addWidget(self.archived)
         self.order=QComboBox()
         for label in ("Name A–Z","Name Z–A","Newest ID","Duration"):self.order.addItem(label)
@@ -27,7 +28,7 @@ class MediaPanel(QWidget):
         for commands in ((("Refresh",self.reload),("Import",self.import_video),("Open",self.open_video)),
                          (("Edit details",self.rename),("Metadata",self.metadata),("Relink",self.relink)),
                          (("Archive / Restore",self.toggle_archive),("Delete empty archived",self.delete_empty))):
-            row=QHBoxLayout();layout.addLayout(row)
+            row=CompactControls();layout.addLayout(row)
             for title,handler in commands:
                 button=QPushButton(title);row.addWidget(button)
                 button.clicked.connect(lambda _,f=handler:window.guarded(f))

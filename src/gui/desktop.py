@@ -1,13 +1,15 @@
 """Unified UBAAS desktop entry point. Features register on one workspace."""
 import importlib
 import sys
-from PySide6.QtCore import Qt, QSettings, Signal
+from PySide6.QtCore import Qt, QSettings, Signal, QTimer
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QDockWidget, QLabel, QWidget, QVBoxLayout,
-    QToolBar, QMessageBox, QComboBox,
+    QToolBar, QMessageBox, QComboBox, QInputDialog,
 )
 from src.gui.design_system import MODES, configure_application
+from src.gui.dock_workspace import dock_host, SEPARATOR_STYLE
+from src.gui.dock_sizing import recommended_dock_sizes
 from src.gui.workspace import WorkspaceController, WorkingMode
 
 FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser", "src.gui.features.playback", "src.gui.features.overlays", "src.gui.features.inspector", "src.gui.features.subjects", "src.gui.features.tracks", "src.gui.features.keyframes", "src.gui.features.trajectories", "src.gui.features.regions", "src.gui.features.ethogram", "src.gui.features.annotations", "src.gui.features.timeline", "src.gui.features.review", "src.gui.features.recovery", "src.gui.features.continuity_review", "src.gui.features.workspace_profiles", "src.gui.features.shortcuts")
@@ -26,9 +28,17 @@ class MainWindow(QMainWindow):
         self.settings = settings if settings is not None else QSettings("UBAAS", "ResearchWorkspace")
         self.workspace = WorkspaceController()
         self.session_factory = session_factory
-        self.docks = {};self.command_actions=[]
+        self.docks = {};self.dock_contents={};self.command_actions=[]
+        self.setStyleSheet(SEPARATOR_STYLE)
+        self._needs_default_sizes=True
         self.setDockNestingEnabled(True)
         self.setDockOptions(QMainWindow.AnimatedDocks | QMainWindow.AllowNestedDocks | QMainWindow.AllowTabbedDocks)
+        # Top/bottom panels can span the full workspace; native Qt handles
+        # the draggable separators in both orientations.
+        self.setCorner(Qt.TopLeftCorner,Qt.TopDockWidgetArea)
+        self.setCorner(Qt.TopRightCorner,Qt.TopDockWidgetArea)
+        self.setCorner(Qt.BottomLeftCorner,Qt.BottomDockWidgetArea)
+        self.setCorner(Qt.BottomRightCorner,Qt.BottomDockWidgetArea)
         self.file_menu = self.menuBar().addMenu("&File")
         self.edit_menu = self.menuBar().addMenu("&Edit")
         self.view_menu = self.menuBar().addMenu("&View")
@@ -55,6 +65,7 @@ class MainWindow(QMainWindow):
         self.add_action(self.file_menu, "Exit", self.close, "Ctrl+Q")
         self.add_action(self.help_menu, "About UBAAS", self._about)
         self.add_action(self.view_menu, "Reset workspace layout", self.reset_layout)
+        self.add_action(self.view_menu, "Resize dock panel…", self.resize_panel)
         for module in FEATURES:
             importlib.import_module(module).install(self)
         self.default_state = self.saveState(18)
@@ -96,11 +107,13 @@ class MainWindow(QMainWindow):
             raise ValueError(f"Duplicate dock: {name}")
         dock=QDockWidget(title,self)
         dock.setObjectName(name)
-        dock.setWidget(widget)
+        dock.setWidget(dock_host(widget,area))
+        dock.setFeatures(QDockWidget.DockWidgetClosable | QDockWidget.DockWidgetMovable | QDockWidget.DockWidgetFloatable)
         dock.setAllowedAreas(Qt.AllDockWidgetAreas)
         self.addDockWidget(area,dock)
         self.view_menu.addAction(dock.toggleViewAction())
         self.docks[name]=dock
+        self.dock_contents[name]=widget
         return dock
 
     def select_project(self, project_id):
@@ -134,13 +147,60 @@ class MainWindow(QMainWindow):
 
     def _restore_layout(self):
         if self.settings.contains("geometry"):
-            self.restoreGeometry(self.settings.value("geometry"))
+            try:self.restoreGeometry(self.settings.value("geometry"))
+            except (TypeError,ValueError):pass
         if self.settings.contains("layout"):
-            self.restoreState(self.settings.value("layout"),18)
+            try:self._needs_default_sizes=not self.restoreState(self.settings.value("layout"),18)
+            except (TypeError,ValueError):self._needs_default_sizes=True
+        if self._needs_default_sizes:
+            self.restoreState(self.default_state,18)
+
+    def showEvent(self,event):
+        super().showEvent(event)
+        if self._needs_default_sizes:
+            self._needs_default_sizes=False
+            QTimer.singleShot(0,self._default_dock_sizes)
+
+    def _default_dock_sizes(self):
+        """One-time initial/reset sizing; never fight user or restored sizes."""
+        if not self.isVisible():
+            self._needs_default_sizes=True
+            return
+        sides=[self.docks[n] for n in ("Projects","Scope") if n in self.docks]
+        width,height=recommended_dock_sizes(self.width(),self.height())
+        if sides:
+            self.resizeDocks(sides,[width]*len(sides),Qt.Horizontal)
+        bottom=self.docks.get("Timeline")
+        if bottom is not None:
+            self.resizeDocks([bottom],[height],Qt.Vertical)
 
     def reset_layout(self):
         self.restoreState(self.default_state,18)
-        self.resize(1320,850)
+        if self.isVisible():
+            self._needs_default_sizes=False
+            self._default_dock_sizes()
+        else:self._needs_default_sizes=True
+
+    def resize_panel(self):
+        """Keyboard/menu alternative to dragging the native dock separator."""
+        choices=[d for d in self.docks.values() if not d.isHidden() and not d.isFloating()]
+        if not choices:raise ValueError("Show and dock a panel first")
+        titles=[d.windowTitle() for d in choices]
+        title,ok=QInputDialog.getItem(self,"Resize docked panel","Panel",titles,0,False)
+        if not ok:return
+        dock=choices[titles.index(title)]
+        area=self.dockWidgetArea(dock)
+        axes=["Width","Height"]
+        axis,ok=QInputDialog.getItem(self,"Resize docked panel","Dimension",axes,
+            int(area in (Qt.TopDockWidgetArea,Qt.BottomDockWidgetArea)),False)
+        if not ok:return
+        horizontal=axis==axes[0]
+        size,ok=QInputDialog.getInt(self,"Resize docked panel","Requested size (logical pixels)",
+            max(1,dock.width() if horizontal else dock.height()),74 if not horizontal else 126,
+            max(126,self.width() if horizontal else self.height()),1)
+        if ok:
+            self.resizeDocks([dock],[size],Qt.Horizontal if horizontal else Qt.Vertical)
+            self.statusBar().showMessage("Dock size adjusted within available workspace",3000)
 
     def closeEvent(self,event):
         if hasattr(self,"timeline") and self.timeline.panel.has_unsaved():

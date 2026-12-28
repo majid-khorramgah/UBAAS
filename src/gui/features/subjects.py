@@ -1,3 +1,4 @@
+from src.gui.compact_controls import CompactControls
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QScrollArea,QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,QPushButton,QCheckBox,QInputDialog,QMessageBox
 from src.services.subject_service import SubjectService
@@ -15,7 +16,7 @@ class SubjectPanel(QWidget):
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
         for commands in ((("Refresh",self.reload),("New subject",self.create),("Select",self.select)),
                          (("Edit",self.edit),("Archive/Restore",self.archive),("Clear selection",self.clear_selection)), (("Link existing to video",self.link),("Show tracks",self.show_tracks),("New identity from canvas",self.from_canvas)),(("Attributes",self.attributes),("Split identity",lambda:self.reorganize(False)),("Merge into…",lambda:self.reorganize(True))), (("Identity history",self.identity_history),("Bulk attributes",self.bulk_attributes))):
-            row=QHBoxLayout();layout.addLayout(row)
+            row=CompactControls();layout.addLayout(row)
             for title,handler in commands:
                 button=QPushButton(title);row.addWidget(button)
                 button.clicked.connect(lambda _,f=handler:window.guarded(f))

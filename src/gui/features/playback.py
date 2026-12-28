@@ -10,6 +10,7 @@ from src.gui.workspace import VideoScope
 from src.services.video_catalogue_service import hash_file
 
 from src.gui.video_canvas import VideoCanvas
+from src.gui.compact_controls import CompactControls
 
 class VideoViewer(QWidget):
     def __init__(self,window):
@@ -20,18 +21,18 @@ class VideoViewer(QWidget):
         except (ValueError,TypeError):self.precision=3
         if not 0<=self.precision<=6:self.precision=3
         self.clock_format=str(window.settings.value("time_format","seconds"))=="clock"
-        layout=QVBoxLayout(self);self.surface=VideoCanvas(window.workspace);layout.addWidget(self.surface,1)
-        self.time_label=QLabel("No video");layout.addWidget(self.time_label)
+        layout=QVBoxLayout(self);layout.setContentsMargins(4,4,4,4);layout.setSpacing(4);self.surface=VideoCanvas(window.workspace);layout.addWidget(self.surface,1)
+        self.time_label=QLabel("No video");self.time_label.setWordWrap(True);layout.addWidget(self.time_label)
         self.slider=QSlider(Qt.Horizontal);self.slider.setRange(0,0);layout.addWidget(self.slider)
         self.slider.sliderPressed.connect(self.pause);self.slider.valueChanged.connect(self.slider_changed)
-        row=QHBoxLayout();layout.addLayout(row)
+        row=CompactControls();layout.addLayout(row)
         for label,handler in (("|◀",lambda:self.seek(0)),("◀",lambda:self.step(-1)),("Play",self.play),("Pause",self.pause),("Stop",self.stop),("▶",lambda:self.step(1)),("▶|",self.last),("Loop on/off",self.toggle_loop)):
             button=QPushButton(label);row.addWidget(button);button.clicked.connect(lambda _,f=handler:window.guarded(f))
         self.speed=QComboBox()
         for v in (.25,.5,1,1.5,2):self.speed.addItem(f"{v:g}×",v)
         custom=QPushButton("Custom speed");row.addWidget(custom);custom.clicked.connect(lambda:window.guarded(self.custom_speed))
         self.speed.setCurrentIndex(2);self.speed.currentIndexChanged.connect(self.update_timer);row.addWidget(self.speed)
-        self.jump=QSpinBox();self.jump.setRange(0,0);self.jump.setPrefix("Frame ")
+        self.jump=QSpinBox();self.jump.setRange(0,0);self.jump.setPrefix("Frame ");self.jump.setMinimumWidth(90)
         row.addWidget(self.jump)
         jump=QPushButton("Go");row.addWidget(jump);jump.clicked.connect(lambda:window.guarded(lambda:self.seek(self.jump.value())))
         window.scope_changed.connect(self.reset_if_closed)

@@ -3572,3 +3572,13 @@ be independently dragged out of the way. Accept records factual audit
 metadata without a repetitive free-text prompt. Destructive and explicit
 revision safeguards remain intact. No schema or model changes.
 See [native acceptance](docs/verification/PHASE_18_21_6_HOTFIX_1.md).
+
+### Phase 18.21.6 Hotfix 2 — Adaptive docked workspace
+
+Native dock separators resize the left, right and timeline areas. Shared
+scroll hosts keep dense panels usable, responsive control rows wrap, and
+the main/linked video views refit proportionally while preserving manual
+zoom and pan where possible. View includes a numeric dock resize command;
+existing layout persistence is retained. No schema or model changes.
+[Verification and GUI checklist](docs/verification/PHASE_18_21_6_HOTFIX_2.md).
+Native Windows acceptance is pending.

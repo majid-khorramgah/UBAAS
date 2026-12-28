@@ -1363,3 +1363,14 @@ hotfix implements those changes with the previous data safeguards.
 Portable suite: 102 passed. New Qt/PostgreSQL tests and native acceptance
 remain to be run on the Windows workstation. See
 docs/verification/PHASE_18_21_6_HOTFIX_1.md.
+
+## Phase 18.21.6 Hotfix 2 — Adaptive docked workspace
+
+Based on user Git archive b08c4b250a30d3a0295a05b77f31a163c748a9a0.
+The researcher requested genuinely resizable left/right/bottom docks and
+a proportional video viewer. Shared scrolling dock hosts remove excessive
+content-imposed minimums; native Qt separators, adaptive default sizes,
+responsive controls and fit/manual video viewports address the request
+without altering research state. The portable cumulative suite (105 cases)
+and Qt5 compatibility smoke passed. PySide6 native and full regression are
+pending on the workstation. See verification/PHASE_18_21_6_HOTFIX_2.md.

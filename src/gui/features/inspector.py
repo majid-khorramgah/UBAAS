@@ -2,13 +2,15 @@
 from math import floor,ceil,hypot
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QPushButton
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QPushButton,QSizePolicy
+from src.gui.image_viewport import ImageViewport
+from src.gui.compact_controls import CompactControls
 
 class CropInspector(QWidget):
     def __init__(self,window):
         super().__init__();self.window=window;self.crop=None
         layout=QVBoxLayout(self)
-        self.preview=QLabel("Draw a box to inspect");self.preview.setMinimumSize(140,120);self.preview.setAlignment(Qt.AlignCenter)
+        self.preview=QLabel("Draw a box to inspect");self.preview.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Ignored);self.preview.setMinimumSize(100,80);self.preview.setAlignment(Qt.AlignCenter)
         self.metrics=QLabel("Pixel measurements only");self.metrics.setWordWrap(True)
         reset=QPushButton("Fit main view");reset.clicked.connect(window.viewer.surface.fit_image)
         layout.addWidget(self.preview,1);layout.addWidget(self.metrics);layout.addWidget(reset)
@@ -38,11 +40,11 @@ class LinkedFrameView(QWidget):
     def __init__(self,window):
         super().__init__();self.window=window;self.frozen=False;self.frame=None
         from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem,QHBoxLayout,QCheckBox
-        layout=QVBoxLayout(self);self.view=QGraphicsView();self.scene=QGraphicsScene(self.view)
-        self.view.setScene(self.scene);self.image=QGraphicsPixmapItem();self.scene.addItem(self.image)
+        layout=QVBoxLayout(self);self.view=ImageViewport();self.scene=QGraphicsScene(self.view)
+        self.view.setScene(self.scene);self.image=QGraphicsPixmapItem();self.scene.addItem(self.image);self.view.image=self.image
         self.view.setDragMode(QGraphicsView.ScrollHandDrag);layout.addWidget(self.view,1)
         self.info=QLabel("Open a registered video");layout.addWidget(self.info)
-        row=QHBoxLayout();layout.addLayout(row)
+        row=CompactControls();layout.addLayout(row)
         self.freeze=QCheckBox("Freeze reference frame");row.addWidget(self.freeze);self.freeze.toggled.connect(self.toggle)
         for label,fn in (("Fit",self.fit),("Zoom +",lambda:self.zoom(1.25)),("Zoom −",lambda:self.zoom(.8))):
             b=QPushButton(label);row.addWidget(b);b.clicked.connect(fn)
@@ -53,7 +55,7 @@ class LinkedFrameView(QWidget):
         elif self.frame is not None:self.info.setText(f"Frozen reference: frame {self.frame}")
     def clear(self):
         self.freeze.blockSignals(True);self.freeze.setChecked(False);self.freeze.blockSignals(False)
-        self.frozen=False;self.frame=None;self.image.setPixmap(QPixmap());self.info.setText("Open registered video")
+        self.frozen=False;self.frame=None;self.image.setPixmap(QPixmap());self.view.reset_view();self.info.setText("Open registered video")
     def refresh(self):
         if self.frozen:return
         state=self.window.workspace.state;pix=self.window.viewer.surface.original
@@ -63,6 +65,6 @@ class LinkedFrameView(QWidget):
         self.info.setText(f"Linked source frame {self.frame} · independent viewport")
         if first:self.fit()
     def fit(self):
-        if not self.image.pixmap().isNull():self.view.fitInView(self.image,Qt.KeepAspectRatio)
+        self.view.fit_image()
     def zoom(self,factor):
-        if not self.image.pixmap().isNull() and .02<=self.view.transform().m11()*factor<=32:self.view.scale(factor,factor)
+        self.view.zoom(factor)

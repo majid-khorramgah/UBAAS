@@ -1,5 +1,6 @@
 """Project ethogram management — create/edit/archive/reactivate and shortcut assignment."""
 import json
+from src.gui.compact_controls import CompactControls
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QFormLayout,QComboBox,QLineEdit,
     QPlainTextEdit,QLabel,QPushButton,QCheckBox)
@@ -13,8 +14,8 @@ class EthogramEditorPanel(QWidget):
     def __init__(self,parent=None):
         super().__init__(parent)
         self.project_id=None;self.rows=();self.busy=False
-        layout=QVBoxLayout(self);row=QHBoxLayout();layout.addLayout(row)
-        self.picker=QComboBox();row.addWidget(self.picker,1)
+        layout=QVBoxLayout(self);row=CompactControls();layout.addLayout(row)
+        self.picker=QComboBox();row.add_control(self.picker,1)
         self.reload=QPushButton("Reload");row.addWidget(self.reload)
         form=QFormLayout();layout.addLayout(form)
         self.code=QLineEdit();self.name=QLineEdit();self.definition=QPlainTextEdit()

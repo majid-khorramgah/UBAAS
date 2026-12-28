@@ -1,4 +1,5 @@
 """Reusable manual event editor; host owns all database transactions."""
+from src.gui.compact_controls import CompactControls
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QFormLayout,QLabel,QLineEdit,QComboBox,
                                QPushButton,QListWidget,QAbstractItemView,QHBoxLayout,QPlainTextEdit)
@@ -35,7 +36,7 @@ class EventEditorPanel(QWidget):
         self.observation=QPlainTextEdit();self.observation.setMaximumHeight(70);form.addRow("Observation",self.observation)
         self.actor=QLineEdit();self.reason=QLineEdit()
         form.addRow("Researcher",self.actor);form.addRow("Reason",self.reason)
-        row=QHBoxLayout();layout.addLayout(row)
+        row=CompactControls();layout.addLayout(row)
         self.new_button=QPushButton("New event");row.addWidget(self.new_button)
         self.save_button=QPushButton("Save pending event");row.addWidget(self.save_button)
         self.status=QLabel();self.status.setWordWrap(True);layout.addWidget(self.status);layout.addStretch(1)

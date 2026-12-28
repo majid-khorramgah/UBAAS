@@ -59,6 +59,9 @@ class CompactControls(QLayout):
     def heightForWidth(self, width):
         return self._arrange(QRect(0, 0, max(1, width), 0), False)
 
+    def minimumHeightForWidth(self, width):
+        return self.heightForWidth(width)
+
     def minimumSize(self):
         sizes = [item.minimumSize() for item in self._items if not item.isEmpty()]
         m = self.contentsMargins()

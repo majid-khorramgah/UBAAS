@@ -1,3 +1,4 @@
+from src.gui.compact_controls import CompactControls
 from PySide6.QtCore import Qt,QSignalBlocker,Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QScrollArea,QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,QPushButton,QInputDialog,QMessageBox,QColorDialog,QCheckBox
@@ -37,7 +38,7 @@ class TrackPanel(QWidget):
                          (("Previous box",lambda:self.neighbor(-1)),("Next box",lambda:self.neighbor(1))),
                          (("Colour",self.color),("Reset colour",self.reset_color),("Rename",self.rename),("Track details",self.details)),
                          (("Assign identity",self.assign),("Archive/Restore",self.archive)),(("Reopen ended track",self.reopen),("Split track",self.split),("Merge tracks",self.merge)),(("Extend with observed box",self.extend),("Correct end classification",self.correct_end))):
-            row=QHBoxLayout();layout.addLayout(row)
+            row=CompactControls();layout.addLayout(row)
             for title,handler in commands:
                 button=QPushButton(title);row.addWidget(button)
                 button.clicked.connect(lambda _,f=handler:window.guarded(f))
