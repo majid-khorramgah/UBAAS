@@ -14,7 +14,7 @@ class SubjectPanel(QWidget):
         self.items=QListWidget();layout.addWidget(self.items)
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
         for commands in ((("Refresh",self.reload),("New subject",self.create),("Select",self.select)),
-                         (("Edit",self.edit),("Archive/Restore",self.archive),("Clear selection",self.clear_selection)), (("Link existing to video",self.link),("Show tracks",self.show_tracks)),(("Attributes",self.attributes),("Split identity",lambda:self.reorganize(False)),("Merge into…",lambda:self.reorganize(True))), (("Identity history",self.identity_history),("Bulk attributes",self.bulk_attributes))):
+                         (("Edit",self.edit),("Archive/Restore",self.archive),("Clear selection",self.clear_selection)), (("Link existing to video",self.link),("Show tracks",self.show_tracks),("New identity from canvas",self.from_canvas)),(("Attributes",self.attributes),("Split identity",lambda:self.reorganize(False)),("Merge into…",lambda:self.reorganize(True))), (("Identity history",self.identity_history),("Bulk attributes",self.bulk_attributes))):
             row=QHBoxLayout();layout.addLayout(row)
             for title,handler in commands:
                 button=QPushButton(title);row.addWidget(button)
@@ -49,6 +49,18 @@ class SubjectPanel(QWidget):
             if scope:SubjectVideoService(self.window.db()).create(self.pid(),scope.video_id,code,self.window.scope_panel.actor())
             else:self.service().create(self.pid(),code)
             self.reload();self.changed()
+    def from_canvas(self):
+        self.window.viewer.pause()
+        draft=self.window.tracks.draft()
+        if self.window.keyframes.proposal is not None:raise ValueError("Accept or reject the proposed box first")
+        code,ok=QInputDialog.getText(self,"New identity from canvas","Subject code (identity only; box is not saved until Start Track)")
+        if not ok:return
+        self.window.workspace.require_current(draft.context)
+        scope=draft.context.scope
+        subject=SubjectVideoService(self.window.db()).create(scope.project_id,scope.video_id,code,self.window.scope_panel.actor())
+        self.reload();self.changed()
+        for i in range(self.items.count()):
+            if self.items.item(i).data(Qt.UserRole)==subject.subject_id:self.items.setCurrentRow(i);break
     def link(self):
         scope=self.window.workspace.state.scope
         if scope is None:raise ValueError("Open video")

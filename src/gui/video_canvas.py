@@ -9,6 +9,7 @@ class VideoCanvas(QGraphicsView):
     view_changed=Signal()
     draft_changed=Signal(object)
     track_picked=Signal(int)
+    observed_box_picked=Signal(int)
     trajectory_picked=Signal(int,int)
     draft_moving=Signal(object)
     trajectory_moved=Signal(int,int,object)
@@ -20,7 +21,7 @@ class VideoCanvas(QGraphicsView):
         self.original=None;self.active_track=None
         self.workspace=workspace;self.draw_enabled=False;self.draft=None;self._start=None
         self._edit_mode=None;self._initial=None;self._context=None
-        self.point_edit_enabled=False;self._point_drag=None;self._point_preview=None
+        self.point_edit_enabled=False;self.edit_observed_enabled=False;self._point_drag=None;self._point_preview=None
         self.draft_item=QGraphicsRectItem()
         pen=QPen(QColor("#42d9c8"),2,Qt.DashLine);pen.setCosmetic(True)
         self.draft_item.setPen(pen);self.draft_item.setZValue(100)
@@ -118,6 +119,10 @@ class VideoCanvas(QGraphicsView):
         self.draft_item.hide();self.draft_changed.emit(None)
 
     def mousePressEvent(self,event):
+        if self.edit_observed_enabled and self.draft is None and self.original is not None and event.button()==Qt.LeftButton:
+            for item in self.items(event.position().toPoint()):
+                if item.data(2)=="observed_box":
+                    self.observed_box_picked.emit(item.data(0));event.accept();return
         if self.point_edit_enabled and self.original is not None and event.button()==Qt.LeftButton:
             ctx=self.workspace.capture_context()
             for item in self.items(event.position().toPoint()):

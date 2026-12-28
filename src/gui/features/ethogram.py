@@ -22,7 +22,7 @@ class EthogramBinding:
         for title,fn in (("Choose colour",self.color),("Reset behaviour shortcuts",self.reset_shortcuts),("Import definitions (CSV / Excel / JSON)",self.load_file),
                          ("Export all definitions",self.export),("Export selected definition",lambda:self.export(True)),("Browse / export checked definitions",self.browse),
                          ("Blank import template",lambda:self.template(False)),("Example import template",lambda:self.template(True)),
-                         ("Save versioned Ethogram template",self.versioned_template),("Definition history",self.history),("Bulk archive/reactivate",self.bulk_active),("Bulk edit definition metadata",self.bulk_metadata),("Delete archived unreferenced definition",self.delete_definition)):
+                         ("Save versioned Ethogram template",self.versioned_template),("Definition history",self.history),("Bulk archive/reactivate",self.bulk_active),("Bulk edit definition metadata",self.bulk_metadata),("Delete archived unreferenced definition",self.delete_definition),("Bulk delete unused archived definitions",self.bulk_delete)):
             b=QPushButton(title);layout.addWidget(b);b.clicked.connect(lambda _,f=fn:window.guarded(f))
         window.scope_changed.connect(self.clear)
         window.projects.project_selected.connect(lambda _:window.guarded(self.reload))
@@ -314,6 +314,29 @@ class EthogramBinding:
         if not ok:return
         if self.project()!=pid:raise ValueError("Scope changed")
         with self.window.db().begin() as s:EthogramExchangeService(s).delete_unreferenced(pid,preview,actor=self.window.scope_panel.actor(),reason=reason,confirmation=text)
+        self.reload();self.window.research_changed.emit();self.window.annotations.load_palette()
+    def bulk_delete(self):
+        from PySide6.QtWidgets import QListWidget,QListWidgetItem
+        pid=self.project()
+        with self.window.db()() as s:
+            svc=EthogramExchangeService(s)
+            previews=tuple(svc.deletion_preview(pid,cid) for cid,version in svc.versions(pid).values())
+        eligible=[p for p in previews if not p[3] and not any(n for _,n in p[4])]
+        if not eligible:raise ValueError("No unused, archived definitions")
+        d=QDialog(self.panel);d.setWindowTitle("Select archived unused definitions");layout=QVBoxLayout(d)
+        items=QListWidget();layout.addWidget(items)
+        for p in eligible:
+            item=QListWidgetItem(f"{p[2]} · #{p[0]} · revision {p[1]} · zero dependencies");item.setFlags(item.flags()|Qt.ItemIsUserCheckable);item.setCheckState(Qt.Unchecked);items.addItem(item)
+        buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);layout.addWidget(buttons);buttons.accepted.connect(d.accept);buttons.rejected.connect(d.reject)
+        if not d.exec():return
+        selected=[p for i,p in enumerate(eligible) if items.item(i).checkState()==Qt.Checked]
+        if not selected:return
+        text,ok=QInputDialog.getText(self.panel,"Confirm permanent deletion",f"Type DELETE {len(selected)} DEFINITIONS. Data and history dependency checks run again before commit.")
+        if not ok:return
+        reason,ok=QInputDialog.getText(self.panel,"Deletion receipt","Scientific reason")
+        if not ok:return
+        if self.project()!=pid:raise ValueError("Project changed")
+        with self.window.db().begin() as s:EthogramExchangeService(s).delete_many_unreferenced(pid,selected,actor=self.window.scope_panel.actor(),reason=reason,confirmation=text)
         self.reload();self.window.research_changed.emit();self.window.annotations.load_palette()
     def history(self):
         row=self.panel.picker.currentData()

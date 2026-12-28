@@ -1113,3 +1113,16 @@ remain pending. Not all backlog requirements are complete; see traceability.
 - Improve observed-frame navigation, coverage shading and point placement.
 - 85 portable tests passed; native PostgreSQL/Qt, real models and full regression
   pending. No new migration. Unfinished items tracked separately.
+
+### Phase 18.21.6 — Consolidated correction candidate
+
+- Stage cumulative time-only corrections per event and revision; retain drafts
+  across video selection and same-scope refresh, with selected/all atomic Apply
+  and separate draft recovery.
+- Add media metadata and description migration, multi-import and duplicate
+  detection, catalogue details and metadata deletion receipts.
+- Extend observed-box selection/comparison, independent point verification,
+  linked/frozen reference view, calibrated read-only reports, Ethogram bulk
+  deletion, quality finding navigation and local OSNet evidence review.
+- 95 cumulative portable tests passed. Native and isolated database acceptance
+  pending; remaining limits recorded in the 20-group and FIX matrices.

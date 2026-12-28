@@ -143,6 +143,9 @@ class MainWindow(QMainWindow):
         self.resize(1320,850)
 
     def closeEvent(self,event):
+        if hasattr(self,"timeline") and self.timeline.panel.has_unsaved():
+            if QMessageBox.question(self,"Unsaved timeline changes","Close and discard session-local interval drafts? Apply them before closing to retain the changes.")!=QMessageBox.Yes:
+                event.ignore();return
         if hasattr(self,"annotations") and self.annotations.drafts:
             if QMessageBox.question(self,"Unsaved duration drafts","Close workspace? Open duration drafts remain stored separately and can be recovered.") != QMessageBox.Yes:
                 event.ignore();return

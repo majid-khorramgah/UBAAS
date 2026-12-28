@@ -50,6 +50,12 @@ class CatalogueDeletionService:
         with self.factory.begin() as s:
             row,current=self._inspect(s,preview.kind,preview.project_id,preview.entity_id,lock=True)
             if current!=preview or not current.allowed:raise ValueError("Record changed, is not archived, or still has dependencies")
+            # Keep a durable metadata receipt. No media bytes or cascade are deleted.
+            fields=("name","description","city","country") if preview.kind=="project" else (
+                "filename","description","file_path","duration","width","height","fps","codec","file_size","content_sha256")
+            metadata={k:getattr(row,k) for k in fields}
+            metadata["catalogue_revision"]=preview.revision
+            metadata["archived_at"]=row.archived_at.isoformat()
             s.add(CatalogueDeletion(entity_kind=preview.kind,entity_id=preview.entity_id,
-                project_id=preview.project_id,reviewer_id=actor,reason=reason))
+                project_id=preview.project_id,reviewer_id=actor,reason=reason,snapshot=metadata))
             s.delete(row)

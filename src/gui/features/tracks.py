@@ -35,7 +35,7 @@ class TrackPanel(QWidget):
                          (("Save keyframe",self.keyframe),("End Track",self.finish)),
                          (("Start ◀",lambda:self.jump("start")),("End ▶",lambda:self.jump("end")),("Loop range",self.loop)),
                          (("Previous box",lambda:self.neighbor(-1)),("Next box",lambda:self.neighbor(1))),
-                         (("Colour",self.color),("Reset colour",self.reset_color),("Rename",self.rename)),
+                         (("Colour",self.color),("Reset colour",self.reset_color),("Rename",self.rename),("Track details",self.details)),
                          (("Assign identity",self.assign),("Archive/Restore",self.archive)),(("Reopen ended track",self.reopen),("Split track",self.split),("Merge tracks",self.merge)),(("Extend with observed box",self.extend),("Correct end classification",self.correct_end))):
             row=QHBoxLayout();layout.addLayout(row)
             for title,handler in commands:
@@ -111,6 +111,9 @@ class TrackPanel(QWidget):
         q=q.where(ResearchBoundingBox.frame_number<ctx.frame_index).order_by(ResearchBoundingBox.frame_number.desc()) if direction<0 else q.where(ResearchBoundingBox.frame_number>ctx.frame_index).order_by(ResearchBoundingBox.frame_number)
         with self.window.db()() as s:frame=s.scalar(q.limit(1))
         if frame is not None:self.window.viewer.pause();self.window.viewer.seek(frame)
+    def details(self):
+        r=self.selected();t=r.track
+        QMessageBox.information(self,"Track details",f"Track #{t.track_id} · {t.track_code}\nSubject: {t.subject_id if t.subject_id is not None else 'unassigned'}\nVideo #{t.video_id} · {t.start_time:g}–{t.end_time:g}s\nSource: {t.tracker_name or 'manual / unspecified'}\nRevision: {t.revision}\nFirst observed frame: {r.first_frame}\nLast observed frame: {r.last_observed_frame}\nEnd frame: {r.end_frame}\nEnd evidence: {r.end_reason or 'not recorded'}\nArchive reason: {t.archive_reason or '—'}")
     def rename(self):
         r=self.selected().track
         name,ok=QInputDialog.getText(self,"Rename track","Track code",text=r.track_code)

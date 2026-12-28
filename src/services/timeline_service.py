@@ -3,6 +3,7 @@ from sqlalchemy import select
 from src.annotation import (TimelineEvent, TimelineSnapshot, TimelineEdit, TimelineSegmentPolicy,
     edited_interval, EventEditTarget, SelectionContext, ValidationStatus, ManualEventRequest,
     OperationalEvidence)
+from src.annotation.timeline_drafts import FinalIntervalEdit, validate_final
 from src.database.models import BehaviourCategory,Track
 from src.services.manual_event_service import ManualEventService, _choice, StaleEventCategory
 from src.services.behaviour_revision_service import StaleBehaviourRevision
@@ -44,7 +45,10 @@ class TimelineService:
             state=entry.after
             event=_projection(entry)
             video=self.manual.selection._video(SelectionContext(t.project_id,t.video_id,0))
-            a,b=edited_interval(event,request.operation,request.timestamp,video.duration)
+            if isinstance(request,FinalIntervalEdit):
+                a,b=validate_final(event,request.final_start,request.final_end,video.duration)
+            else:
+                a,b=edited_interval(event,request.operation,request.timestamp,video.duration)
             if event.track_id is not None:
                 track=self.session.scalar(select(Track).where(Track.id==event.track_id,Track.video_id==t.video_id,Track.is_active.is_(True)))
                 if track is None:raise InvalidAnnotationError("Track unavailable; reload")

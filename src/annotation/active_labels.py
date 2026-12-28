@@ -8,7 +8,7 @@ def labels_for_boxes(boxes,events):
     """
     by_track=defaultdict(list);by_subject=defaultdict(list)
     for eid,tid,sid,members,code,status in events:
-        if status not in ("pending","approved"):continue
+        if status not in ("pending","approved","draft"):continue
         label=(eid,f"{code} [{status}]")
         if tid is not None:by_track[tid].append(label)
         elif sid is not None:by_subject[sid].append(label)

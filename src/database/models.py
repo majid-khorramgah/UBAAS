@@ -117,6 +117,8 @@ class Video(Base, TimestampMixin):
     height: Mapped[Optional[int]] = mapped_column(Integer)
     fps: Mapped[Optional[float]] = mapped_column(Float)
 
+    description: Mapped[Optional[str]] = mapped_column(Text)
+
     codec: Mapped[Optional[str]] = mapped_column(String(100))
     file_size: Mapped[Optional[int]] = mapped_column(Integer)
 

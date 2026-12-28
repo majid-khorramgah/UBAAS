@@ -26,14 +26,17 @@ class KeyframePanel(QWidget):
         self.method.addItem("Smoothstep (ease in/out, assumption only)", "smoothstep")
         layout.addWidget(self.method)
         self.live=QCheckBox("Live preview on frame change");layout.addWidget(self.live)
+        self.direct=QCheckBox("Click observed box to load for editing");layout.addWidget(self.direct)
+        self.direct.toggled.connect(lambda checked:setattr(window.viewer.surface,"edit_observed_enabled",checked))
+        window.viewer.surface.observed_box_picked.connect(lambda tid:window.guarded(lambda:self.pick_observed(tid)))
         self.pair=QCheckBox("Accept derived centre together with box");self.pair.setChecked(True);layout.addWidget(self.pair)
         for label,handler in (("Load observed box",self.load),("Correct observed box",lambda:self.change("correct")),
                 ("Delete interior box",lambda:self.change("delete")),("Restore interior box",lambda:self.change("restore")),
                 ("Undo box revision",lambda:self.change("undo")),("Redo box revision",lambda:self.change("redo")),
                 ("Preview interpolation (not data)",self.preview),
                 ("Edit proposed box",self.edit_proposal),("Accept proposal",self.accept),
-                ("Reject proposal",self.reject),("Accept & next frame",lambda:self.accept(True)),
-                ("Batch preview and review",self.batch_review),("Box history",self.history)):
+                ("Reject proposal",self.reject),("Accept point only (verified)",self.accept_point),("Accept & next frame",lambda:self.accept(True)),
+                ("Batch preview and review",self.batch_review),("Box history",self.history),("Compare box revisions",self.compare_history)):
             b=QPushButton(label);layout.addWidget(b);b.clicked.connect(lambda _,f=handler:window.guarded(f))
         window.frame_changed.connect(self.on_frame);window.scope_changed.connect(self.clear);window.research_changed.connect(self.clear)
         window.viewer.surface.draft_changed.connect(self.update_point)
@@ -77,6 +80,9 @@ class KeyframePanel(QWidget):
         boxes=BoundingBoxService(self.window.db()).list_boxes(ctx.scope.project_id,ctx.scope.video_id,record.track.track_id,include_deleted=True,after_frame=ctx.frame_index-1,limit=1)
         if not boxes or boxes[0].frame_number!=ctx.frame_index:raise ValueError("No persistent geometry here")
         return ctx,record,boxes[0]
+    def pick_observed(self,tid):
+        if self.proposal is not None:raise ValueError("Accept or reject existing proposal first")
+        self.window.viewer.pause();self.window.tracks.pick(tid);self.load()
     def load(self):
         self.window.viewer.pause()
         _,_,box=self.target()
@@ -142,6 +148,23 @@ class KeyframePanel(QWidget):
         self.window.tracks.changed(proposal.track_id)
         self.info.setText("Geometry accepted and recorded.")
         if next_frame and proposal.frame+1<ctx.scope.frame_count:self.window.viewer.seek(proposal.frame+1)
+    def accept_point(self):
+        from src.services.geometry_review_service import accept_point_only
+        if self.proposal is None:raise ValueError("Preview the geometry first")
+        self.window.viewer.pause();draft=self.window.tracks.draft()
+        proposal=self.proposal
+        if (draft.context.scope,draft.context.frame_index,self.window.tracks.selected().track.track_id)!=(proposal.scope,proposal.frame,proposal.track_id):
+            raise ValueError("Selection changed")
+        x1,y1,x2,y2=draft.xyxy
+        text,ok=QInputDialog.getText(self,"Verify point only","Confirm actual observed point x,y in source pixels (box will not be stored)",text=f"{(x1+x2)/2},{(y1+y2)/2}")
+        if not ok:return
+        x,y=(float(v.strip()) for v in text.split(","))
+        reason,ok=QInputDialog.getText(self,"Point review","Observed evidence/reason; do not approve an unobserved estimated point")
+        if not ok:return
+        self.window.workspace.require_current(draft.context)
+        accept_point_only(self.window.db(),proposal,(x,y),actor=self.window.scope_panel.actor(),reason=reason,confirmed=True)
+        self.window.tracks.changed(proposal.track_id)
+        self.info.setText("Verified point stored as manual evidence; proposed box not stored.")
     def batch_review(self):
         from PySide6.QtWidgets import QDialog,QTableWidget,QTableWidgetItem,QDialogButtonBox,QMessageBox
         self.window.viewer.pause();ctx=self.window.workspace.capture_context();record=self.window.tracks.selected()
@@ -176,6 +199,29 @@ class KeyframePanel(QWidget):
         if self.window.workspace.state.scope!=batch.scope or self.window.tracks.selected().track.track_id!=batch.track_id:raise ValueError("Scope changed")
         accept_batch(self.window.db(),batch,frames,with_point=self.pair.isChecked(),confirmed=True,actor=self.window.scope_panel.actor(),reason=reason)
         self.window.tracks.changed(batch.track_id);self.info.setText(f"Accepted {len(frames)} proposals atomically.")
+    def compare_history(self):
+        from PySide6.QtWidgets import QDialog,QGraphicsScene,QGraphicsView,QDialogButtonBox
+        self.window.viewer.pause();ctx,r,b=self.target()
+        rows=BoundingBoxService(self.window.db()).history(ctx.scope.project_id,ctx.scope.video_id,r.track.track_id,b.box_id)
+        if len(rows)<2:raise ValueError("At least two box revisions required")
+        names=[f"r{x['revision']} · {x['operation']} · {x['reviewer_id']}" for x in rows]
+        choices=[]
+        for title in ("Before","After"):
+            label,ok=QInputDialog.getItem(self,"Compare box revisions",title,names,editable=False)
+            if not ok:return
+            choices.append(rows[names.index(label)])
+        self.window.workspace.require_current(ctx)
+        pix=self.window.viewer.surface.original
+        if pix is None:raise ValueError("Current frame unavailable")
+        d=QDialog(self);d.setWindowTitle(f"Box #{b.box_id} · Source frame {b.frame_number}");d.resize(780,600)
+        layout=QVBoxLayout(d);scene=QGraphicsScene(d);scene.addPixmap(pix);view=QGraphicsView(scene);layout.addWidget(view,1)
+        for row,color,title in zip(choices,(QColor("#f5b041"),QColor("#38b9bc")),("Before (amber)","After (teal)")):
+            coords=row["coordinates"]
+            if row["is_active"] and all(v is not None for v in coords):
+                x1,y1,x2,y2=coords;pen=QPen(color,3);pen.setCosmetic(True);scene.addRect(QRectF(x1,y1,x2-x1,y2-y1),pen)
+            info=QLabel(f"{title} · r{row['revision']} · {row['operation']} · {row['reviewer_id']} · {row['created_at']} · {row['reason']}");info.setWordWrap(True);layout.addWidget(info)
+        view.fitInView(scene.sceneRect(),Qt.KeepAspectRatio)
+        buttons=QDialogButtonBox(QDialogButtonBox.Close);buttons.rejected.connect(d.reject);layout.addWidget(buttons);d.exec()
     def history(self):
         ctx,r,b=self.target()
         rows=BoundingBoxService(self.window.db()).history(ctx.scope.project_id,ctx.scope.video_id,r.track.track_id,b.box_id)

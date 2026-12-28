@@ -20,9 +20,12 @@ class VideoRecord:
     revision:int
     archived:bool
     content_sha256:str|None
+    description:str|None=None
+    codec:str|None=None
+    file_size:int|None=None
 
 def snapshot(v):
-    return VideoRecord(v.id,v.project_id,v.filename,v.file_path,v.duration,v.fps,v.width,v.height,v.catalogue_revision,v.archived_at is not None,v.content_sha256)
+    return VideoRecord(v.id,v.project_id,v.filename,v.file_path,v.duration,v.fps,v.width,v.height,v.catalogue_revision,v.archived_at is not None,v.content_sha256,v.description,v.codec,v.file_size)
 
 def hash_file(path):
     digest=sha256()
@@ -59,6 +62,8 @@ class VideoCatalogue:
                 row=VideoImportService(s).import_video(pid,path)
                 copied=Path(row.file_path)
                 row.content_sha256=hash_file(copied)
+                duplicate=s.scalar(select(Video.id).where(Video.project_id==pid,Video.id!=row.id,Video.content_sha256==row.content_sha256).limit(1))
+                if duplicate is not None:raise ValueError(f"Identical media already registered as video #{duplicate}; restore if archived")
                 s.flush()
                 result=snapshot(row)
             except Exception:
@@ -67,7 +72,7 @@ class VideoCatalogue:
                 raise
             s.commit()
             return result
-    def update(self,record,*,filename=None,archive=None,relink=None):
+    def update(self,record,*,filename=None,archive=None,relink=None,description=None):
         with self.factory.begin() as s:
             self._project(s,record.project_id,True)
             row=s.scalar(select(Video).where(Video.id==record.id,Video.project_id==record.project_id).with_for_update())
@@ -78,6 +83,7 @@ class VideoCatalogue:
             else:
                 if row.archived_at is not None:raise ValueError("Restore first")
                 if filename is not None:row.filename=clean(filename,255,True)
+                if description is not None:row.description=clean(description,10000)
                 if relink is not None:
                     # Only allow verified identical bytes already copied into managed storage.
                     from src.video.storage import VideoStorageManager

@@ -85,3 +85,19 @@ class EthogramExchangeService:
         self.s.add(CatalogueDeletion(entity_kind="category",entity_id=cid,project_id=pid,reviewer_id=actor,reason=reason,
                     snapshot={"definition":category_snapshot(row),"history":history}))
         self.s.delete(row);self.s.flush()
+
+
+    def delete_many_unreferenced(self,pid,previews,*,actor,reason,confirmation):
+        """One savepoint for explicitly checked, archived, unused definitions."""
+        previews=tuple(previews)
+        ids=[p[0] for p in previews]
+        if not 1<=len(ids)<=100 or len(set(ids))!=len(ids) or confirmation!=f"DELETE {len(ids)} DEFINITIONS":
+            raise ValueError("Confirm 1–100 distinct definitions")
+        with self.s.begin_nested():
+            self._active(pid)
+            for p in sorted(previews,key=lambda item:item[0]):
+                if self.deletion_preview(pid,p[0])!=p or p[3] or any(n for _,n in p[4]):
+                    raise ValueError("Definition changed, is active, or is referenced")
+            for p in sorted(previews,key=lambda item:item[0]):
+                self.delete_unreferenced(pid,p,actor=actor,reason=reason,confirmation=f"DELETE {p[2]}")
+        return len(ids)

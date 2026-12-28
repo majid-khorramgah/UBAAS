@@ -29,7 +29,7 @@ class AnnotationPanel(QWidget):
         b=QPushButton("Close track drafts at confirmed end");layout.addWidget(b);b.clicked.connect(lambda:window.guarded(self.close_track_drafts))
         for entries in ((("Load current frame",self.reload),("Use playhead start",lambda:self.mark(self.editor.start)),("Use playhead end",lambda:self.mark(self.editor.end))),
                         (("Start duration",self.start),("Stop / prepare",self.stop),("Discard draft",self.discard)),
-                        (("Edit selected event",self.edit),)):
+                        (("Edit selected event",self.edit),("Stage interval in timeline",self.stage_interval))):
             row=QHBoxLayout();layout.addLayout(row)
             for label,fn in entries:
                 b=QPushButton(label);row.addWidget(b);b.clicked.connect(lambda _,f=fn:window.guarded(f))
@@ -248,9 +248,28 @@ class AnnotationPanel(QWidget):
         self.window.workspace.require_current(self.context);entry=self.events.currentData()
         if entry is None:raise ValueError("Choose event")
         self.editor.load_event(entry);self.selection.clear_selection()
+    def stage_interval(self):
+        """Explicit two-way handoff for an existing event, time-only."""
+        target=self.editor.target
+        if target is None:raise ValueError("Load a saved event first")
+        timeline=self.window.timeline
+        if timeline.panel.snapshot is None:timeline.reload()
+        e=timeline.panel.snapshot.event(target.event_id)
+        if e.target!=target:raise ValueError("Event changed; reload")
+        start=float(self.editor.start.text())
+        end=start if e.kind is EventKind.INSTANTANEOUS else float(self.editor.end.text())
+        timeline.panel.stage_interval(target,start,end)
+        self.window.docks["Timeline"].show()
+        self.editor.status.setText("Interval staged without a database write. Apply from timeline. Other form fields are not staged.")
+
     def save(self,request):
         try:
             self.window.workspace.require_current(self.context)
+            if request.target is not None and hasattr(self.window,"timeline"):
+                timeline_panel=self.window.timeline.panel
+                timeline_panel._stage_field();ledger=timeline_panel.drafts
+                if request.target.event_id in ledger.items:
+                    raise ValueError("Apply or discard this event's timeline draft before saving the full form.")
             if request.actor.strip()!=self.window.scope_panel.actor() or request.selection!=self.editor.selection:raise ValueError("Researcher or selection changed")
             key=(request.selection.context.project_id,request.selection.context.video_id,identity(request.selection),request.category.category_id)
             draft=self.drafts.get(key) if request.target is None and request.kind==EventKind.DURATION else None
@@ -264,7 +283,7 @@ class AnnotationPanel(QWidget):
             self.editor.status.setText(f"Saved pending event {entry.event_id} (revision {entry.revision})")
         except Exception as exc:
             from src.services.exceptions import InvalidAnnotationError
-            detail=str(exc) if isinstance(exc,InvalidAnnotationError) else type(exc).__name__
+            detail=str(exc) if isinstance(exc,(InvalidAnnotationError,ValueError)) else type(exc).__name__
             scope=self.window.workspace.state.scope
             if scope is not None and isinstance(exc,InvalidAnnotationError):
                 detail+=f" · Attempted frames ≈ {round(request.start_time*scope.fps)}–{round(request.end_time*scope.fps)}"

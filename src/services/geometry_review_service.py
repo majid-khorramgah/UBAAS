@@ -181,3 +181,26 @@ def accept_batch(factory,batch,frames,*,with_point,confirmed,actor,reason):
             if with_point:add_centre(s,scope,p.track_id,b,actor,audit)
             results.append(b)
         return tuple(results)
+
+
+def accept_point_only(factory, proposal, coordinates, *, actor, reason, confirmed):
+    """Independently verify and store a manual point, not a fictional box.
+    A reserved point is never overwritten, even if inactive.
+    """
+    from src.trajectory import TrajectoryPointData
+    if not isinstance(proposal,GeometryProposal):raise ValueError("Expected reviewed proposal")
+    actor,reason=_approval(confirmed,actor,reason)
+    scope=proposal.scope;tid=proposal.track_id
+    with factory.begin() as s:
+        TrackCaptureService(factory)._scope(s,scope)
+        if _proposal(s,scope,tid,proposal.frame,proposal.max_gap,proposal.method)!=proposal:
+            raise ValueError("Proposal stale; preview again")
+        trajectory=s.scalar(select(Trajectory).where(Trajectory.track_id==tid).with_for_update())
+        if trajectory is not None and s.scalar(select(TrajectoryPoint.id).where(
+            TrajectoryPoint.trajectory_id==trajectory.id,TrajectoryPoint.frame_number==proposal.frame)) is not None:
+            raise ValueError("Point frame reserved; use explicit point correction or restore")
+        point=TrajectoryPointData(proposal.frame,scope.timestamp(proposal.frame),*coordinates,"manual")
+        audit=f"Manually verified point from {proposal.method} preview [{proposal.left},{proposal.right}]; box not stored; {reason}"
+        return TrajectoryPointEditService(lambda:BorrowedSession(s)).add_point(scope.project_id,scope.video_id,tid,
+            point=point,expected_track_revision=proposal.track_revision,expected_trajectory_revision=trajectory.revision if trajectory else 0,
+            confirmed=True,reviewer_id=actor,reason=audit)

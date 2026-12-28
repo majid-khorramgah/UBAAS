@@ -126,6 +126,28 @@ class ReviewBinding:
         for w in (severity,domain):w.currentIndexChanged.connect(refresh)
         search.textChanged.connect(refresh)
         b=QPushButton("Export filtered findings");layout.addWidget(b);b.clicked.connect(lambda:self.window.guarded(export))
+        def reload_report():
+            nonlocal report
+            if self.window.workspace.state.scope!=scope:raise ValueError("Scope changed")
+            report=quality_report(self.window.db(),scope.project_id,scope.video_id);summary.setText(report.summary)
+            for box,index in ((severity,0),(domain,1)):
+                prior=box.currentData();box.blockSignals(True);box.clear();box.addItem("All",None)
+                for k in sorted({f[index] for f in report.findings}):box.addItem(k,k)
+                box.setCurrentIndex(max(0,box.findData(prior)));box.blockSignals(False)
+            refresh()
+        def locate(row,column):
+            if row>=len(visible) or self.window.workspace.state.scope!=scope:return
+            _,kind,ident,_=visible[row]
+            if kind=="track":
+                self.window.tracks.pick(ident);self.window.tracks.jump("start")
+            elif kind=="event":
+                self.reload();self.panel.status.setCurrentText("all")
+                index=next((i for i in range(1,self.panel.picker.count()) if self.panel.picker.itemData(i).target.event_id==ident),-1)
+                if index<0:raise ValueError("Event unavailable")
+                self.panel.picker.setCurrentIndex(index);self.seek();self.window.docks["Review"].show()
+            else:raise ValueError("Inspect this finding with the relevant geometry/identity editor")
+        button=QPushButton("Refresh findings");layout.addWidget(button);button.clicked.connect(lambda:self.window.guarded(reload_report))
+        table.cellDoubleClicked.connect(lambda r,c:self.window.guarded(lambda:locate(r,c)))
         refresh();d.exec()
     def inspect(self,target):
         try:

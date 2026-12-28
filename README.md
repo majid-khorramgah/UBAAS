@@ -3542,3 +3542,24 @@ partial, three are baseline-only and two are reference items.
 [Verification](docs/verification/PHASE_18_21_5.md) ·
 [FIX-001–148 matrix](docs/verification/PHASE_18_21_5_FIX_MATRIX.csv) ·
 [Remaining register](docs/verification/PHASE_18_21_5_REMAINING.csv)
+
+## Phase 18.21.6 — Consolidated workspace correction candidate
+
+The actual 18.21.5 Hotfix 1 Git base is preserved. Multi-step timeline
+corrections now accumulate against the latest draft, across multiple events;
+Apply selected or Apply all commits final intervals with optimistic revision
+checks. Adds video metadata/description and multi-import, independent
+linked/frozen frame view, direct observed geometry editing, independent
+point acceptance, local OSNet comparison, and additional catalogue, review
+and quality tools. Alembic head: `18216a1e0001` (nullable video description).
+No bundled weights or media.
+
+Portable cumulative tests: 95 passed; isolated PostgreSQL/Qt and Windows
+native regression remain **pending**. This package addresses all twenty
+groups in the assessment, but remaining partial requirements are explicitly
+recorded.
+
+[Workflow](docs/PHASE_18_21_6_RESEARCH_WORKSPACE.md) ·
+[Verification](docs/verification/PHASE_18_21_6.md) ·
+[20-group assessment](docs/verification/PHASE_18_21_6_GROUP_ASSESSMENT.md) ·
+[148-item matrix](docs/verification/PHASE_18_21_6_FIX_MATRIX.csv)

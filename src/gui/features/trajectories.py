@@ -11,7 +11,7 @@ class TrajectoryPanel(QWidget):
         layout.addWidget(QLabel("Image-plane centres (pixels), not ground-plane distances"))
         self.info=QPlainTextEdit();self.info.setReadOnly(True);layout.addWidget(self.info)
         for label,fn in (("Preview observed centres",lambda:self.preview(False)),
-                         ("Inspect stored path",lambda:self.preview(True)),
+                         ("Inspect stored path",lambda:self.preview(True)),("Calibrated movement report",self.calibrated),
                          ("Store observed centre at frame",self.store),("Choose manual / bottom-centre point",self.store_manual),("Drag point on current frame",self.drag_mode),("Generate centres in range",self.batch),
                          ("Move stored point",lambda:self.change("move")),
                          ("Delete stored point",lambda:self.change("delete")),
@@ -91,6 +91,32 @@ class TrajectoryPanel(QWidget):
         def describe(e):
             return "None" if e is None else f"{e.point.frame_number}: ({e.point.x:g}, {e.point.y:g}) — {e.classification}"
         self.info.setPlainText(f"Source: {report.source}\nPoints: {len(report.points)}\nFirst: {describe(a.first_observation)}\nLast: {describe(a.last_observation)}\nObservation gaps: {len(a.gaps)}\nEndpoint classification is evidence, not proof of crossing.")
+    def calibrated(self):
+        """Read-only metric report only from independently reviewed contacts."""
+        import json
+        from pathlib import Path
+        from PySide6.QtWidgets import QFileDialog
+        from src.gui.features.regions import calibration_preview
+        from src.services.calibrated_movement_service import CalibratedMovementService,GroundContact,GroundContactReview
+        self.window.viewer.pause();ctx,key=self.target()
+        calibration_path,_=QFileDialog.getOpenFileName(self,"Validated calibration specification","","JSON (*.json)")
+        if not calibration_path:return
+        spec,_=calibration_preview(calibration_path,ctx.scope)
+        path,_=QFileDialog.getOpenFileName(self,"Researcher-reviewed ground contacts (not automatic box centres)","","JSON (*.json)")
+        if not path:return
+        p=Path(path)
+        if p.stat().st_size>5_000_000:raise ValueError("Ground-contact review too large")
+        payload=json.loads(p.read_text(encoding="utf-8-sig"))
+        if set(payload)!={"project_id","video_id","track_id","track_revision","contacts","confirmed","reviewer_id","reason"}:raise ValueError("Invalid reviewed contact structure")
+        payload["contacts"]=tuple(GroundContact(**row) for row in payload["contacts"])
+        review=GroundContactReview(**payload)
+        if QMessageBox.question(self,"Ground-contact analysis","Use the supplied independently reviewed contacts? No coordinate or trajectory records will be changed.")!=QMessageBox.Yes:return
+        self.window.workspace.require_current(ctx)
+        report=CalibratedMovementService(self.window.db()).analyze_stored(*key,calibration=spec,ground_review=review)
+        measured=report.observed_distance_m
+        distance="Unavailable" if measured is None else f"{measured:.6g} m"
+        speed="Unavailable" if report.mean_measured_speed_m_per_second is None else f"{report.mean_measured_speed_m_per_second:.6g} m/s"
+        self.info.setPlainText(f"Calibration: {report.calibration_sha256}\nReviewed by: {review.reviewer_id}\nMeasured segments: {report.measured_segments} / {len(report.segments)}\nMeasured distance: {distance}\nMean measured speed: {speed}\nGaps and unavailable contacts excluded. No scientific approval or persistence implied.")
     def store(self):
         self.window.viewer.pause();ctx,key=self.target()
         svc=TrajectoryPointEditService(self.window.db())

@@ -32,6 +32,7 @@ class TimelineBinding:
         self._layout_scope=None;self.panel.layout_changed.connect(self.save_layout)
         self.sync_time_display()
         self.panel.creation_lanes_changed.connect(self.save_creation_lanes)
+        self.panel.drafts_changed.connect(window.overlays.refresh)
         window.scope_changed.connect(self.scope_reload)
         window.research_changed.connect(self.refresh_if_open)
         window.frame_changed.connect(self.playhead)
@@ -132,7 +133,7 @@ class TimelineBinding:
         from src.annotation.time_display import frame_time
         scope=self.window.workspace.state.scope
         if scope is None or self.panel.selected is None:raise ValueError("Choose timeline event")
-        e=self.panel.selected
+        e=self.panel.drafts.effective(self.panel.selected)
         default=round((e.end if self.panel.operation.currentData()==TimelineOperation.RESIZE_END.value else e.start)*scope.fps)
         frame,ok=QInputDialog.getInt(self.panel,"Target frame","Frame index (zero based)",max(0,min(default,scope.frame_count-1)),0,scope.frame_count-1)
         if ok:
@@ -152,11 +153,17 @@ class TimelineBinding:
         self.window.viewer.loop=True;self.seek(e.start);self.window.viewer.play()
     def open_editor(self,e):
         if e.target.event_id in self.panel.canvas.locked_ids:raise ValueError("Lane locked")
+        self.panel._stage_field()
+        source=self.panel.snapshot.event(e.target.event_id)
+        e=self.panel.drafts.effective(source)
         self.seek(e.start)
         panel=self.window.annotations;panel.reload()
         idx=next((i for i in range(panel.events.count()) if panel.events.itemData(i).event_id==e.target.event_id),-1)
         if idx<0:raise ValueError("Event changed; reload")
         panel.events.setCurrentIndex(idx);panel.edit()
+        if e.target.event_id in self.panel.drafts.items:
+            panel.editor.start.setText(str(e.start));panel.editor.end.setText(str(e.end))
+            panel.editor.status.setText("Unsaved timeline interval loaded. Use Stage interval in timeline to keep editing without saving; reselect identity before saving the full form.")
         self.window.docks["Annotation"].show();self.window.docks["Annotation"].raise_()
     def event_menu(self,e,pos):
         menu=QMenu(self.panel)
@@ -173,6 +180,8 @@ class TimelineBinding:
             action=menu.addAction(title);action.triggered.connect(lambda _,f=fn:self.window.guarded(f))
         menu.exec(pos)
     def split_event(self,e=None):
+        self.panel._stage_field()
+        if self.panel.drafts.items:raise ValueError("Apply or discard timeline drafts before this persisted operation")
         e=e or self.panel.selected
         if e is None or e.target.event_id in self.panel.canvas.locked_ids:raise ValueError("Choose an unlocked duration event")
         ctx=self.window.workspace.capture_context()
@@ -189,6 +198,8 @@ class TimelineBinding:
         self.window.workspace.invalidate_research_snapshot();self.window.research_changed.emit();self.reload()
 
     def merge_events(self,e=None):
+        self.panel._stage_field()
+        if self.panel.drafts.items:raise ValueError("Apply or discard timeline drafts before this persisted operation")
         from src.annotation.event_partition import merge_interval
         e=e or self.panel.selected
         if e is None or e.target.event_id in self.panel.canvas.locked_ids:raise ValueError("Choose an unlocked pending duration")
@@ -229,6 +240,8 @@ class TimelineBinding:
         if len(rows)<2:raise ValueError("At least two revisions required")
         RevisionComparison(rows,self.panel.snapshot.duration,self.seek,self.panel).exec()
     def batch_edit(self):
+        self.panel._stage_field()
+        if self.panel.drafts.items:raise ValueError("Apply or discard timeline drafts before this persisted operation")
         from PySide6.QtWidgets import QDialog,QVBoxLayout,QListWidget,QListWidgetItem,QDialogButtonBox,QComboBox,QLabel,QLineEdit,QPushButton,QPlainTextEdit
         scope=self.window.workspace.state.scope;snap=self.panel.snapshot
         if scope is None or snap is None:raise ValueError("Open timeline")
@@ -339,23 +352,35 @@ class TimelineBinding:
             self.panel.save_failed(f"Not saved: {detail}; attempted {a:g}–{b:g}s; lane span {lane.bounds[0]:g}–{lane.bounds[1]:g}s. Reload lane if identity changed.")
     def save(self,request):
         try:
-            scope=self.window.workspace.state.scope;t=request.target
-            if scope is None or (t.project_id,t.video_id)!=(scope.project_id,scope.video_id) or request.actor.strip()!=self.window.scope_panel.actor():raise ValueError("Scope or actor changed")
+            scope=self.window.workspace.state.scope
+            requests=tuple(request) if isinstance(request,tuple) else (request,)
+            if not requests:raise ValueError("No timeline edits")
+            t=requests[0].target
+            if scope is None or any((r.target.project_id,r.target.video_id)!=(scope.project_id,scope.video_id)
+                or r.actor.strip()!=self.window.scope_panel.actor() for r in requests):raise ValueError("Scope or actor changed")
             self.window.viewer.pause()
             with self.window.db().begin() as s:
-                service=TimelineService(s);service.apply(request);snap=service.snapshot(t.project_id,t.video_id)
+                service=TimelineService(s)
+                if len(requests)==1:service.apply(requests[0])
+                else:service.apply_many(requests)
+                snap=service.snapshot(t.project_id,t.video_id)
+            self.panel.saved(snap,preserve_view=True)
             self.window.workspace.invalidate_research_snapshot();self.window.research_changed.emit()
-            self.panel.saved(snap,preserve_view=True);self.playhead()
+            self.playhead();self.panel.preview.setText(f"Saved {len(requests)} pending correction(s).")
         except Exception as exc:
             from src.services.exceptions import InvalidAnnotationError
             from src.annotation.domain import BehaviourDomainError
-            detail=str(exc) if isinstance(exc,(InvalidAnnotationError,BehaviourDomainError)) else type(exc).__name__
+            detail=str(exc) if isinstance(exc,(InvalidAnnotationError,BehaviourDomainError,ValueError)) else type(exc).__name__
             self.panel.save_failed(f"Not saved: {detail}")
 
 def install(window):
     binding=TimelineBinding(window);window.timeline=binding
     window.add_panel("Timeline","Behaviour timeline",binding.panel,Qt.BottomDockWidgetArea)
     window.add_action(window.research_menu,"Reload timeline",binding.reload)
+    window.add_action(window.edit_menu,"Apply all timeline drafts",binding.panel._save_all)
+    window.add_action(window.edit_menu,"Undo timeline draft",lambda:binding.panel._undo_redo(False))
+    window.add_action(window.edit_menu,"Redo timeline draft",lambda:binding.panel._undo_redo(True))
+    window.add_action(window.edit_menu,"Discard all timeline drafts",binding.panel._discard_all)
     window.add_action(window.research_menu,"Fit selected track in timeline",binding.fit_track)
     window.add_action(window.research_menu,"Fit entire video in timeline",binding.fit_video)
     window.add_action(window.research_menu,"Set timeline target by frame",binding.target_frame)

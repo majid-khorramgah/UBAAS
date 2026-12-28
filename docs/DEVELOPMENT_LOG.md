@@ -1338,3 +1338,17 @@ acceptance remains pending.
 - [Verification](verification/PHASE_18_21_5.md)
 - [148-item traceability](verification/PHASE_18_21_5_FIX_MATRIX.csv)
 - [Remaining register](verification/PHASE_18_21_5_REMAINING.csv)
+
+## Phase 18.21.6 — Consolidated workspace correction candidate
+
+Based on user archive af4c608bcfdbf87276913f06598a996e1ae6eb4b.
+Addresses repeated timeline operations with revision-bound absolute
+interval drafts, atomic persistence and per-video session retention. Additional
+workspace functions are documented in the assessment. Alembic head
+18216a1e0001 adds optional video descriptions. 95 portable tests passed;
+native PostgreSQL/Qt, real model and Windows regression remain outstanding.
+
+- [Workflow](PHASE_18_21_6_RESEARCH_WORKSPACE.md)
+- [Verification](verification/PHASE_18_21_6.md)
+- [Twenty groups](verification/PHASE_18_21_6_GROUP_ASSESSMENT.md)
+- [FIX-001–148 matrix](verification/PHASE_18_21_6_FIX_MATRIX.csv)

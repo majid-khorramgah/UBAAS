@@ -5,7 +5,7 @@ from src.annotation.overlay_preferences import FLAGS,BOUNDS,validate_overlay
 from PySide6.QtCore import Qt,QRectF,QPointF
 from PySide6.QtGui import QPen,QColor,QPainterPath,QFont,QBrush
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QCheckBox,QGraphicsRectItem,QGraphicsSimpleTextItem,QGraphicsPathItem,QSpinBox,QComboBox,QColorDialog,QPushButton
-from sqlalchemy import select
+from sqlalchemy import select,or_,and_
 from src.database.models import Track,Video,ResearchBoundingBox,Trajectory,TrajectoryPoint,BehaviouralEvent,BehaviourCategory,EventSubject
 from src.gui.features.track_colors import track_color
 
@@ -101,11 +101,17 @@ class OverlayPanel(QWidget):
         if self.behaviours.isChecked():
             try:
                 timestamp=state.scope.timestamp(state.frame_index)
+                timeline=getattr(self.window,"timeline",None)
+                drafts={}
+                if timeline is not None and timeline.panel.snapshot is not None and (timeline.panel.snapshot.project_id,timeline.panel.snapshot.video_id)==(state.scope.project_id,state.scope.video_id):
+                    drafts=dict(timeline.panel.canvas.pending)
+                    if timeline.panel.canvas.live and timeline.panel.canvas.live[1].valid:
+                        eid,draft=timeline.panel.canvas.live;drafts[eid]=draft
                 with self.window.db()() as s:
                     rows=tuple(s.execute(select(BehaviouralEvent,BehaviourCategory.code).join(BehaviourCategory).where(
                         BehaviouralEvent.project_id==state.scope.project_id,BehaviouralEvent.video_id==state.scope.video_id,
-                        BehaviouralEvent.validation_status.in_(("pending","approved")),
-                        BehaviouralEvent.start_time<=timestamp,BehaviouralEvent.end_time>=timestamp)))
+                        or_(and_(BehaviouralEvent.validation_status.in_(("pending","approved")),
+                        BehaviouralEvent.start_time<=timestamp,BehaviouralEvent.end_time>=timestamp),BehaviouralEvent.id.in_(tuple(drafts))))))
                     shared=[e.id for e,_ in rows if e.is_multi_subject]
                     members={}
                     if shared:
@@ -113,7 +119,9 @@ class OverlayPanel(QWidget):
                             members.setdefault(eid,[]).append(sid)
                     from src.annotation.active_labels import labels_for_boxes
                     labels=labels_for_boxes(((b.track_id,b.subject_id) for b in boxes if b.frame==state.frame_index),
-                        ((e.id,e.track_id,e.subject_id,members.get(e.id,()),(e.ethogram_snapshot or {}).get("code",code),e.validation_status) for e,code in rows))
+                        ((e.id,e.track_id,e.subject_id,members.get(e.id,()),(e.ethogram_snapshot or {}).get("code",code),
+                          "draft" if e.id in drafts else e.validation_status) for e,code in rows
+                         if e.id not in drafts or drafts[e.id].start<=timestamp<=drafts[e.id].end))
             except Exception:self.window.statusBar().showMessage("Behaviour labels unavailable")
         paths={}
         for b in boxes:
@@ -122,7 +130,7 @@ class OverlayPanel(QWidget):
             paths.setdefault(b.track_id,[]).append((b.frame,(x1+x2)/2,(y1+y2)/2))
             if b.frame!=state.frame_index:continue
             if self.boxes.isChecked():
-                item=QGraphicsRectItem(QRectF(x1,y1,x2-x1,y2-y1));item.setPen(pen);item.setData(0,b.track_id);self.add(item)
+                item=QGraphicsRectItem(QRectF(x1,y1,x2-x1,y2-y1));item.setPen(pen);item.setData(0,b.track_id);item.setData(2,"observed_box");self.add(item)
             if self.ids.isChecked() or b.track_id in labels:
                 label=(b.label if self.ids.isChecked() else "")+(" | "+", ".join(labels[b.track_id]) if b.track_id in labels else "")
                 text=QGraphicsSimpleTextItem(label);text.setBrush(pen.color());text.setFont(QFont("Sans Serif",self.font.value()));text.setPos(x1,y1);text.setData(0,b.track_id);self.add(text)

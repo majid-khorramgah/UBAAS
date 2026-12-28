@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QListWidget,QListWidgetItem,
-    QLineEdit,QPushButton,QCheckBox,QDialog,QFormLayout,QDialogButtonBox,QMessageBox)
+    QLineEdit,QPushButton,QCheckBox,QDialog,QFormLayout,QDialogButtonBox,QMessageBox,QComboBox,QLabel)
 from src.services.project_catalogue_service import ProjectCatalogue
 
 class ProjectDialog(QDialog):
@@ -23,7 +23,11 @@ class ProjectPanel(QWidget):
         layout=QVBoxLayout(self)
         self.search=QLineEdit(placeholderText="Find project…"); layout.addWidget(self.search)
         self.archived=QCheckBox("Include archived"); layout.addWidget(self.archived)
+        self.order=QComboBox();self.order.addItems(["Name A–Z","Name Z–A","Newest ID"]);layout.addWidget(self.order)
+        self.order.currentIndexChanged.connect(self.render)
         self.projects=QListWidget(); layout.addWidget(self.projects)
+        self.detail=QLabel("Select a project");self.detail.setTextFormat(Qt.PlainText);self.detail.setWordWrap(True);layout.addWidget(self.detail)
+        self.projects.currentItemChanged.connect(self.describe)
         self.search.textChanged.connect(self.render)
         self.projects.itemDoubleClicked.connect(lambda _:window.guarded(self.open_project))
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
@@ -37,15 +41,20 @@ class ProjectPanel(QWidget):
     def reload(self):
         self.records={r.id:r for r in self.service().list(include_archived=self.archived.isChecked())}
         self.render()
-    def render(self):
+    def render(self,*_):
         current=self.projects.currentItem()
         chosen=current.data(Qt.UserRole) if current else None
         self.projects.clear()
-        for r in self.records.values():
-            if self.search.text().casefold() not in r.name.casefold(): continue
+        values=sorted(self.records.values(),key=(lambda r:-r.id) if self.order.currentIndex()==2 else (lambda r:(r.name.casefold(),r.id)),reverse=self.order.currentIndex()==1)
+        for r in values:
+            if self.search.text().casefold() not in " ".join((r.name,r.description or "",r.city or "",r.country or "")).casefold(): continue
             item=QListWidgetItem(r.name+(" [Archived]" if r.archived else ""))
             item.setData(Qt.UserRole,r.id); self.projects.addItem(item)
             if chosen==r.id:self.projects.setCurrentItem(item)
+    def describe(self,*_):
+        try:r=self.selected()
+        except ValueError:self.detail.setText("Select a project");return
+        self.detail.setText(f"#{r.id} · {r.city or '—'}, {r.country or '—'}\n{r.description or 'No description'}")
     def selected(self):
         item=self.projects.currentItem()
         if not item:raise ValueError("Choose a project")
@@ -80,3 +89,5 @@ def install(window):
     window.add_panel("Projects","Projects",panel,Qt.LeftDockWidgetArea)
     window.add_action(window.file_menu,"New project",panel.create,"Ctrl+N")
     window.add_action(window.file_menu,"Refresh projects",panel.reload,"Ctrl+R")
+    from src.gui.features.catalogue_deletion import receipts
+    window.add_action(window.file_menu,"Catalogue deletion receipts",lambda:receipts(window))

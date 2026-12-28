@@ -74,6 +74,62 @@ class ContinuityReview:
             b=QPushButton(action.value.replace("_"," ").title());row.addWidget(b);b.clicked.connect(lambda _,a=action:self.w.guarded(lambda:decide(a)))
         runs.currentIndexChanged.connect(lambda _:self.w.guarded(refresh_batches));batch.currentIndexChanged.connect(lambda _:self.w.guarded(load));items.currentItemChanged.connect(lambda *_:self.w.guarded(inspect))
         refresh_batches();d.exec()
+    def appearance(self):
+        import json
+        from threading import Event
+        from pathlib import Path
+        from PySide6.QtCore import QThread
+        from PySide6.QtWidgets import QFileDialog
+        from src.reid.osnet import OSNetConfig
+        from src.services.appearance_review_service import compare_observed_boxes
+        scope=self.w.workspace.state.scope
+        if scope is None:raise ValueError("Open registered video")
+        self.w.viewer.pause()
+        tracks=self.w.tracks.service().list(scope)
+        if len(tracks)<2:raise ValueError("Choose two research tracks with verified boxes")
+        names=[f"#{r.track.track_id} · {r.track.track_code}" for r in tracks]
+        targets=[]
+        for label in ("First research track","Second research track"):
+            name,ok=QInputDialog.getItem(self.w,"Appearance review",label,names,editable=False)
+            if not ok:return
+            r=tracks[names.index(name)]
+            f,ok=QInputDialog.getInt(self.w,"Observed frame","Exact frame with a stored reviewed box",r.first_frame or 0,0,scope.frame_count-1)
+            if not ok:return
+            targets.append((r.track.track_id,f))
+        path,_=QFileDialog.getOpenFileName(self.w,"Select trusted OSNet ExportedProgram","","Exported program (*.pt2)")
+        if not path:return
+        digest,ok=QInputDialog.getText(self.w,"Trusted model digest","Expected SHA-256 from independently trusted export manifest")
+        if not ok:return
+        device,ok=QInputDialog.getItem(self.w,"Model device","Export device",["cpu","cuda:0"],editable=False)
+        if not ok:return
+        if QMessageBox.question(self.w,"Trust model","Only load an export you trust. Compare two crops locally, without automatic identity assignment?")!=QMessageBox.Yes:return
+        config=OSNetConfig(Path(path),digest.strip(),Path(path).stem,device)
+        factory=self.w.db();cancel=Event()
+        class Worker(QThread):
+            result=None;error=None
+            def run(self):
+                try:self.result=compare_observed_boxes(factory,scope,*targets,config,cancelled=cancel.is_set)
+                except Exception as exc:self.error=type(exc).__name__
+        class Progress(QDialog):
+            def reject(self):
+                cancel.set();label.setText("Cancelling when current decode or inference returns…")
+        dialog=Progress(self.w);dialog.setWindowTitle("Local appearance inference");layout=QVBoxLayout(dialog)
+        label=QLabel("Comparing two observed boxes with the selected model…");layout.addWidget(label)
+        button=QPushButton("Cancel after current operation");layout.addWidget(button);button.clicked.connect(dialog.reject)
+        worker=Worker();worker.finished.connect(dialog.accept);worker.start();dialog.exec();worker.wait()
+        if cancel.is_set():return
+        if worker.result is None:raise ValueError(f"Appearance review unavailable ({worker.error})")
+        result=worker.result
+        if self.w.workspace.state.scope!=scope:raise ValueError("Video changed")
+        text=f"Cosine: {result.cosine:.4f} (not a probability or identity decision)\nModel: {result.model_fingerprint}\nBoxes: {result.first[:5]} / {result.second[:5]}"
+        decision,ok=QInputDialog.getItem(self.w,"Review appearance evidence",text,["Uncertain","Accept as supporting evidence","Reject evidence","Skip"],editable=False)
+        if not ok or decision=="Skip":return
+        reason,ok=QInputDialog.getText(self.w,"Review evidence","Researcher observations / reason. No subject assignment is made.")
+        if not ok or not reason.strip():return
+        file,_=QFileDialog.getSaveFileName(self.w,"Save evidence report","appearance-review.json","JSON (*.json)")
+        if file:
+            Path(file).write_text(json.dumps({**result.to_dict(),"decision":decision,"reviewer":self.w.scope_panel.actor(),"reason":reason.strip(),"time":datetime.now(timezone.utc).isoformat()},indent=2),encoding="utf-8")
 def install(window):
     window.continuity_review=ContinuityReview(window)
     window.add_action(window.research_menu,"Review tracking continuity candidates",window.continuity_review.open)
+    window.add_action(window.ai_menu,"Compare observed boxes using local OSNet",window.continuity_review.appearance)

@@ -30,3 +30,39 @@ class CropInspector(QWidget):
 def install(window):
     window.inspector=CropInspector(window)
     window.add_panel("CropInspector","Crop inspector",window.inspector,Qt.RightDockWidgetArea)
+    window.reference_view=LinkedFrameView(window)
+    window.add_panel("ReferenceView","Linked / frozen frame",window.reference_view,Qt.RightDockWidgetArea)
+
+class LinkedFrameView(QWidget):
+    """Independent pan/zoom and freeze of the same video; no annotation writes."""
+    def __init__(self,window):
+        super().__init__();self.window=window;self.frozen=False;self.frame=None
+        from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem,QHBoxLayout,QCheckBox
+        layout=QVBoxLayout(self);self.view=QGraphicsView();self.scene=QGraphicsScene(self.view)
+        self.view.setScene(self.scene);self.image=QGraphicsPixmapItem();self.scene.addItem(self.image)
+        self.view.setDragMode(QGraphicsView.ScrollHandDrag);layout.addWidget(self.view,1)
+        self.info=QLabel("Open a registered video");layout.addWidget(self.info)
+        row=QHBoxLayout();layout.addLayout(row)
+        self.freeze=QCheckBox("Freeze reference frame");row.addWidget(self.freeze);self.freeze.toggled.connect(self.toggle)
+        for label,fn in (("Fit",self.fit),("Zoom +",lambda:self.zoom(1.25)),("Zoom −",lambda:self.zoom(.8))):
+            b=QPushButton(label);row.addWidget(b);b.clicked.connect(fn)
+        window.frame_changed.connect(self.refresh);window.scope_changed.connect(self.clear)
+    def toggle(self,checked):
+        self.frozen=checked
+        if not checked:self.refresh()
+        elif self.frame is not None:self.info.setText(f"Frozen reference: frame {self.frame}")
+    def clear(self):
+        self.freeze.blockSignals(True);self.freeze.setChecked(False);self.freeze.blockSignals(False)
+        self.frozen=False;self.frame=None;self.image.setPixmap(QPixmap());self.info.setText("Open registered video")
+    def refresh(self):
+        if self.frozen:return
+        state=self.window.workspace.state;pix=self.window.viewer.surface.original
+        if not state.frame_ready or pix is None:self.clear();return
+        first=self.frame is None;self.frame=state.frame_index;self.image.setPixmap(pix)
+        self.scene.setSceneRect(self.image.boundingRect())
+        self.info.setText(f"Linked source frame {self.frame} · independent viewport")
+        if first:self.fit()
+    def fit(self):
+        if not self.image.pixmap().isNull():self.view.fitInView(self.image,Qt.KeepAspectRatio)
+    def zoom(self,factor):
+        if not self.image.pixmap().isNull() and .02<=self.view.transform().m11()*factor<=32:self.view.scale(factor,factor)
