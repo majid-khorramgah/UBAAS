@@ -44,11 +44,13 @@ class AnnotationSelectionService:
             raise InvalidAnnotationError("Selection timestamp outside video")
         return video
 
-    def catalog(self, context):
+    def catalog(self, context, *, video_only=False):
         self._video(context)
-        rows = self.session.scalars(select(Subject).where(
-            Subject.project_id == context.project_id, Subject.is_active.is_(True)
-        ).order_by(Subject.subject_code, Subject.id).execution_options(populate_existing=True)).all()
+        query=select(Subject).where(Subject.project_id == context.project_id, Subject.is_active.is_(True))
+        if video_only:
+            from src.services.subject_video_service import subject_membership
+            query=query.where(subject_membership(context.video_id,context.project_id))
+        rows = self.session.scalars(query.order_by(Subject.subject_code, Subject.id).execution_options(populate_existing=True)).all()
         subjects = tuple(_subject(s) for s in rows)
         by_id = {s.subject_id:s for s in subjects}
         tracks = self.session.scalars(select(Track).where(
@@ -111,5 +113,5 @@ class AnnotationSelectionService:
             if _track(track,subjects[0] if subjects else None)!=token.track:
                 raise StaleAnnotationSelection("Track changed")
             if not track.start_time <= start_time <= end_time <= track.end_time:
-                raise InvalidAnnotationError("Annotation interval outside selected track")
+                raise InvalidAnnotationError(f"Annotation interval {start_time:g}–{end_time:g}s outside selected track {track.start_time:g}–{track.end_time:g}s")
         return token

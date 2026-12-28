@@ -13,7 +13,7 @@ class MediaPanel(QWidget):
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
         self.videos.itemDoubleClicked.connect(lambda _:window.guarded(self.open_video))
         for commands in ((("Refresh",self.reload),("Import",self.import_video),("Open",self.open_video)),
-                         (("Rename",self.rename),("Relink",self.relink),("Archive / Restore",self.toggle_archive))):
+                         (("Rename",self.rename),("Relink",self.relink),("Archive / Restore",self.toggle_archive),("Delete empty archived",self.delete_empty))):
             row=QHBoxLayout();layout.addLayout(row)
             for title,handler in commands:
                 button=QPushButton(title);row.addWidget(button)
@@ -52,6 +52,10 @@ class MediaPanel(QWidget):
     def relink(self):
         r=self.selected();path,_=QFileDialog.getOpenFileName(self,"Relink identical managed video")
         if path:self.service().update(r,relink=path);self.reload()
+    def delete_empty(self):
+        from src.gui.features.catalogue_deletion import delete_empty
+        r=self.selected()
+        if delete_empty(self.window,"video",self.project_id(),r.id):self.reload()
     def toggle_archive(self):
         r=self.selected()
         if QMessageBox.question(self,"Change media state","Restore video?" if r.archived else "Archive video and preserve its research data?")!=QMessageBox.Yes:return

@@ -1,0 +1,20 @@
+test_duplicate_and_invalid (test_phase18_21_1_pure.ExchangeTests.test_duplicate_and_invalid) ... ok
+test_empty_template (test_phase18_21_1_pure.ExchangeTests.test_empty_template) ... ok
+test_no_unknown_research_fields (test_phase18_21_1_pure.ExchangeTests.test_no_unknown_research_fields) ... ok
+test_roundtrip (test_phase18_21_1_pure.ExchangeTests.test_roundtrip) ... ok
+test_xlsx_formula_rejected (test_phase18_21_1_pure.ExchangeTests.test_xlsx_formula_rejected) ... ok
+test_clamp_end (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_end) ... ok
+test_clamp_move (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_move) ... ok
+test_clamp_start (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_start) ... ok
+test_invalid_kind_change (test_phase18_21_1_pure.LiveTimelineTests.test_invalid_kind_change) ... ok
+test_invalid_span (test_phase18_21_1_pure.LiveTimelineTests.test_invalid_span) ... ok
+test_move_preserves_span_and_grab (test_phase18_21_1_pure.LiveTimelineTests.test_move_preserves_span_and_grab) ... ok
+test_nonfinite (test_phase18_21_1_pure.LiveTimelineTests.test_nonfinite) ... ok
+test_point_move (test_phase18_21_1_pure.LiveTimelineTests.test_point_move) ... ok
+test_resize_end (test_phase18_21_1_pure.LiveTimelineTests.test_resize_end) ... ok
+test_resize_start (test_phase18_21_1_pure.LiveTimelineTests.test_resize_start) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.557s
+
+OK

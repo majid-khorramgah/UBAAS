@@ -8,7 +8,7 @@ from datetime import datetime
 from types import MappingProxyType
 from collections.abc import Mapping
 
-from sqlalchemy import BigInteger, String, cast, func, literal, or_, select, tuple_, union_all
+from sqlalchemy import BigInteger, String, cast, func, literal, or_, select, tuple_, union_all, case
 from sqlalchemy.dialects.postgresql import JSONB, array
 
 from src.database.models import Track, ResearchBoundingBox, BoundingBoxRevision
@@ -54,6 +54,10 @@ class RevisionCursor:
     created_at: datetime
     journal: str
     row_id: int
+    order_time: datetime | None = None
+    domain: str | None = None
+    entity_id: int | None = None
+    order_sequence: int | None = None
 
 
 @dataclass(frozen=True)
@@ -73,14 +77,17 @@ class UnifiedRevisionEntry:
     entity_revision: int | None  # only the box-local revision
     target_id: int | None  # original row in domain journal; absent for box undo
     details: Mapping
+    order_time: datetime
+    order_sequence: int
 
     @property
     def cursor(self):
-        return RevisionCursor(self.created_at, self.journal, self.row_id)
+        return RevisionCursor(self.created_at, self.journal, self.row_id, self.order_time, self.domain, self.entity_id, self.order_sequence)
 
     def to_dict(self):
         result = {key: _thaw(getattr(self, key)) for key in self.__dataclass_fields__}
         result["created_at"] = self.created_at.isoformat()
+        result["order_time"] = self.order_time.isoformat()
         return result
 
 
@@ -218,7 +225,7 @@ class UnifiedRevisionService:
         self._session_factory = session_factory
 
     def history(self, project_id, video_id, *, track_id=None, domain=None, after=None, limit=100):
-        """Ascending deterministic timestamp/journal/ID keyset page.
+        """Ascending causal display keyset page; independent journals use recorded time when possible.
 
         This is display ordering, not commit ordering or a global undo stack.
         Each page is one SQL statement; cursor reuse is for the same scope/filter.
@@ -235,12 +242,27 @@ class UnifiedRevisionService:
                 raise EntityNotFoundError("Track not found in video.")
             statements = list(_history_statements(video_id, track_id, domain))
             stream = (union_all(*statements) if len(statements) > 1 else statements[0]).subquery()
-            key = tuple_(stream.c.created_at, stream.c.journal, stream.c.row_id)
-            q = select(stream)
+            # Journal clocks may tie or move backwards (VM wall clock changes;
+            # transaction-start timestamps). Preserve actual recorded stamps while
+            # projecting a monotone causal display timestamp per domain/entity.
+            seq = case((stream.c.journal == "topology_decision", literal(0)),
+                       else_=func.coalesce(stream.c.entity_revision,stream.c.track_revision,stream.c.row_id))
+            ordered = select(stream,seq.label("order_sequence"),
+                func.max(stream.c.created_at).over(
+                    partition_by=(stream.c.domain,stream.c.entity_id),
+                    order_by=(seq,stream.c.journal,stream.c.row_id),
+                    rows=(None,0)).label("order_time")).subquery()
+            columns=(ordered.c.order_time,ordered.c.domain,ordered.c.entity_id,
+                     ordered.c.order_sequence,ordered.c.journal,ordered.c.row_id)
+            key=tuple_(*columns)
+            q=select(ordered)
             if after is not None:
-                q = q.where(key > tuple_(after.created_at, after.journal, after.row_id))
-            rows = session.execute(q.order_by(stream.c.created_at, stream.c.journal,
-                                               stream.c.row_id).limit(limit + 1)).mappings().all()
+                # Resolve against the scoped projection, including old three-field cursors.
+                anchor=session.execute(select(*columns).where(ordered.c.created_at==after.created_at,
+                    ordered.c.journal==after.journal,ordered.c.row_id==after.row_id)).one_or_none()
+                if anchor is None:raise ValidationError("History cursor no longer matches scope.")
+                q=q.where(key>tuple_(*anchor))
+            rows=session.execute(q.order_by(*columns).limit(limit+1)).mappings().all()
             entries = tuple(UnifiedRevisionEntry(
                 project_id=project_id, video_id=video_id, **{
                     **dict(row), "track_ids": tuple(row["track_ids"]), "details": _freeze(row["details"])

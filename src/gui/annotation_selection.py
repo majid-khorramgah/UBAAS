@@ -95,6 +95,25 @@ class AnnotationSelectionPanel(QWidget):
             for control in controls: control.blockSignals(False)
         self._candidate_changed()
 
+    def restore_explicit(self,token):
+        """Restore a previously explicit selection only from this fresh catalogue."""
+        if self.catalog is None or token.context!=self.catalog.context:
+            raise BehaviourDomainError("Selection belongs to another frame")
+        if token.mode is SelectionMode.TRACK:
+            expected=self.catalog.select_track(token.track_id)
+        elif token.mode is SelectionMode.SUBJECT:
+            expected=self.catalog.select_subject(token.subject_id)
+        else:
+            expected=self.catalog.select_participants(token.participant_ids)
+        if expected!=token:raise BehaviourDomainError("Selection changed")
+        self.mode_combo.setCurrentIndex(self.mode_combo.findData(token.mode.value))
+        if token.mode is SelectionMode.TRACK:self.track_combo.setCurrentIndex(self.track_combo.findData(token.track_id))
+        elif token.mode is SelectionMode.SUBJECT:self.subject_combo.setCurrentIndex(self.subject_combo.findData(token.subject_id))
+        else:
+            for i in range(self.participant_list.count()):
+                item=self.participant_list.item(i);item.setSelected(item.data(Qt.ItemDataRole.UserRole) in token.participant_ids)
+        self._apply()
+
     def clear_selection(self):
         self._invalidate()
         self.subject_combo.setCurrentIndex(0)

@@ -3481,3 +3481,64 @@ See [verification](docs/verification/PHASE_18_20.md).
 Connects annotation review, validation findings, reject/approve/reopen and revision history to the selected video through existing services. Historical restore and undo/redo append pending revisions. Unsaved duration drafts require confirmation at application close. Batch review and complete acceptance remain pending.
 
 See [verification](docs/verification/PHASE_18_21.md).
+
+
+## Phase 18.21.1 — Research Workspace Upgrade (integration candidate)
+An incremental redesign improvement package on the Phase 18.21 base. It adds video-local subject membership, colour-aware geometry proposal review, atomic box/centre saves, Ethogram exchange and audited desktop history, keyboard command profiles, quick annotations and live track-aware timeline editing. See [workspace guide](docs/PHASE_18_21_1_WORKSPACE_UPGRADE.md), [verification](docs/verification/PHASE_18_21_1.md) and [all 148 backlog requirements](docs/verification/PHASE_18_21_1_FIX_MATRIX.csv).
+This release candidate is not yet a full V2 acceptance: 40 requirements have substantial candidate implementations; 68 are partial; 33 remain open; five are retained baseline/extension entries and two are consolidated references. Only 15 portable tests and syntax compilation have been executed in the packaging environment. PostgreSQL, full regression, genuine models and native Windows acceptance are pending. Apply the migration to the isolated test DB first.
+
+## Phase 18.21.2 — Cumulative Research Workspace Corrections
+
+Integration candidate extending Phase 18.21.1: persistent duration drafts, hierarchical and typed Ethogram metadata, alternate behaviour shortcuts, capture reopen history, shared subject colours, transactional geometry and review batches, trajectory recovery, timeline fit/loop/filter controls, workspace profiles, and read-only research quality reporting. See [workspace guide](docs/PHASE_18_21_2_RESEARCH_WORKSPACE.md), [verification](docs/verification/PHASE_18_21_2.md) and [148-item status matrix](docs/verification/PHASE_18_21_2_FIX_MATRIX.csv). PostgreSQL and native GUI acceptance remain pending; not all backlog items are closed.
+
+## Phase 18.21.3 — Workspace correction and continuity review (integration candidate)
+
+Adds persistent timeline lane controls, observed-frame coverage, atomic batch
+timeline corrections, explicit cross-domain recovery, A/B revision comparison,
+observed track extension, audited subject attributes and conservative identity
+split/merge, anchored interpolation controls, overlay profiles, and a desktop
+review queue for existing continuity hypotheses. The original annotation and
+research validation services remain authoritative. New Alembic head:
+`18213a1e0001`. Portable acceptance: 52 cumulative cases passed. Windows
+PostgreSQL/Qt integration, full regression, native GUI and real-model checks
+remain pending. Not all backlog requirements are complete; see traceability.
+
+- [Workflow and limitations](docs/PHASE_18_21_3_RESEARCH_WORKSPACE.md)
+- [Verification](docs/verification/PHASE_18_21_3.md)
+- [148-item status matrix](docs/verification/PHASE_18_21_3_FIX_MATRIX.csv)
+
+## Phase 18.21.4 — Cumulative workspace correction candidate
+
+- Adds CSV/Excel column mapping, sortable/filterable Ethogram catalogue,
+  selected definition export and direct annotation-to-Ethogram navigation.
+- Adds typed subject fields and atomic bulk field patches.
+- Adds conservative audited duration partition, retains same-video timeline
+  selection and view, and includes subject/shared active behaviour labels.
+- Expands quality filtering/CSV, review navigation, configurable keyframe
+  commands and time display preferences.
+- No new migration; head remains `18213a1e0001`.
+- 65 portable tests passed. PostgreSQL/Qt and real desktop/model acceptance
+  pending for this revision. Remaining partial requirements are recorded.
+
+[Workflow](docs/PHASE_18_21_4_RESEARCH_WORKSPACE.md) ·
+[Verification](docs/verification/PHASE_18_21_4.md) ·
+[148-item matrix](docs/verification/PHASE_18_21_4_FIX_MATRIX.csv)
+
+## Phase 18.21.5 — Cumulative research workspace corrections (candidate)
+
+Adds multi-stroke keyboard profiles and prefix conflict checks, versioned
+Ethogram templates and preview validation, bulk definition metadata and
+field-level revision comparison, persistent scoped timeline creation lanes,
+exact frame entry, explicit timeline-to-form draft transfer, conservative
+pending event merge, observed capture-boundary duration closure, and
+trajectory point placement choices. No schema or model change.
+
+Portable acceptance: 85 tests passed; newly supplied PostgreSQL/Qt integration
+tests and Windows native GUI acceptance remain pending. Of 148 backlog rows,
+86 have source implementation candidates (not native acceptance), 57 remain
+partial, three are baseline-only and two are reference items.
+
+[Workflow](docs/PHASE_18_21_5_RESEARCH_WORKSPACE.md) ·
+[Verification](docs/verification/PHASE_18_21_5.md) ·
+[FIX-001–148 matrix](docs/verification/PHASE_18_21_5_FIX_MATRIX.csv) ·
+[Remaining register](docs/verification/PHASE_18_21_5_REMAINING.csv)

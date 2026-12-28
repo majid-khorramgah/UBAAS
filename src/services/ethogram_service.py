@@ -1,12 +1,13 @@
 """Project-scoped ethogram editing. Caller owns commit/rollback."""
 from dataclasses import asdict
+from src.annotation.ethogram_extensions import validate_hierarchy
 from sqlalchemy import select
 from src.annotation.ethogram import EthogramDefinition, social_group_definitions
 from src.database.models import Project, BehaviourCategory
 
 
 def category_snapshot(category):
-    return {key: getattr(category, key) for key in ('code', 'name', 'definition', 'dimension', 'exclusive_group', 'color', 'shortcut', 'is_active', 'definition_version', 'operational_profile')}
+    return {key: getattr(category, key) for key in ('code', 'name', 'definition', 'dimension', 'exclusive_group', 'color', 'shortcut', 'is_active', 'definition_version', 'operational_profile','parent_code','event_kind','alternate_shortcuts','custom_fields')}
 
 
 class EthogramService:
@@ -24,13 +25,14 @@ class EthogramService:
         return list(self.session.scalars(query.order_by(BehaviourCategory.code).execution_options(populate_existing=True)))
 
     def _check(self, project_id, spec, exclude=None):
-        for row in self.list(project_id):
-            if row.id == exclude:
-                continue
-            if row.code.upper() == spec.code:
-                raise ValueError('Duplicate behaviour code')
-            if spec.is_active and row.is_active and spec.shortcut and row.shortcut and row.shortcut.upper() == spec.shortcut:
-                raise ValueError('Shortcut already assigned')
+        rows=self.list(project_id)
+        validate_hierarchy({**{row.code:row.parent_code for row in rows},spec.code:spec.parent_code})
+        keys=set(spec.alternate_shortcuts)|({spec.shortcut} if spec.shortcut else set())
+        for row in rows:
+            if row.id==exclude:continue
+            if row.code.upper()==spec.code:raise ValueError("Duplicate behaviour code")
+            other=set(row.alternate_shortcuts or [])|({row.shortcut.upper()} if row.shortcut else set())
+            if spec.is_active and row.is_active and keys&other:raise ValueError("Shortcut already assigned")
 
     def create(self, project_id, spec):
         if not isinstance(spec, EthogramDefinition):

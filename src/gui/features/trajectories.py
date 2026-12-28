@@ -1,5 +1,5 @@
 """Researcher-reviewed image-plane trajectory editing and endpoint inspection."""
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QPushButton,QPlainTextEdit,QInputDialog
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QPushButton,QPlainTextEdit,QInputDialog,QMessageBox
 from src.services.trajectory_calculation_service import TrajectoryCalculationService
 from src.services.trajectory_endpoint_service import endpoints_from_report
 from src.services.trajectory_point_edit_service import TrajectoryPointEditService
@@ -12,12 +12,73 @@ class TrajectoryPanel(QWidget):
         self.info=QPlainTextEdit();self.info.setReadOnly(True);layout.addWidget(self.info)
         for label,fn in (("Preview observed centres",lambda:self.preview(False)),
                          ("Inspect stored path",lambda:self.preview(True)),
-                         ("Store observed centre at frame",self.store),
+                         ("Store observed centre at frame",self.store),("Choose manual / bottom-centre point",self.store_manual),("Drag point on current frame",self.drag_mode),("Generate centres in range",self.batch),
                          ("Move stored point",lambda:self.change("move")),
                          ("Delete stored point",lambda:self.change("delete")),
-                         ("Restore stored point",lambda:self.change("restore"))):
+                         ("Restore stored point",lambda:self.change("restore")),
+                         ("Trajectory history and recovery",self.recover),("Undo latest trajectory change",lambda:self.recover("undo")),("Redo immediate trajectory recovery",lambda:self.recover("redo"))):
             b=QPushButton(label);layout.addWidget(b);b.clicked.connect(lambda _,f=fn:window.guarded(f))
+        window.viewer.surface.trajectory_moved.connect(lambda tid,frame,xy:window.guarded(lambda:self.dragged(tid,frame,xy)))
+        window.viewer.surface.trajectory_picked.connect(lambda tid,frame:window.guarded(lambda:self.seek_point(tid,frame)))
         window.scope_changed.connect(self.info.clear);window.research_changed.connect(self.info.clear)
+    def drag_mode(self):
+        self.window.viewer.pause();self.window.overlays.points.setChecked(True);self.window.viewer.surface.set_point_edit_mode()
+        self.info.setPlainText("Drag a stored point from the displayed frame. Release to confirm a manual correction; pan/box mode exits point editing.")
+    def dragged(self,tid,frame,xy):
+        self.window.viewer.pause();ctx=self.window.workspace.capture_context()
+        if frame!=ctx.frame_index:raise ValueError("Seek to point frame first")
+        self.window.tracks.pick(tid)
+        self.change("move",coordinates=xy)
+    def store_manual(self):
+        from src.trajectory import TrajectoryPointData
+        from src.services.bounding_box_service import BoundingBoxService
+        self.window.viewer.pause();ctx,key=self.target()
+        box=BoundingBoxService(self.window.db()).list_boxes(*key,after_frame=ctx.frame_index-1,limit=1)
+        from src.annotation.point_placement import proposed_point
+        options=["Manual coordinates (ground contact only if verified)"]
+        if box and box[0].frame_number==ctx.frame_index:options=["Box centre (derived)", "Bottom centre (manual evidence)",*options]
+        mode,ok=QInputDialog.getItem(self,"Point placement","Choose source",options,editable=False)
+        if not ok:return
+        if mode=="Box centre (derived)":self.store();return
+        suggestion=""
+        if mode=="Bottom centre (manual evidence)":
+            x,y=proposed_point(box[0].coordinates,"bottom");suggestion=f"{x},{y}"
+        coord,ok=QInputDialog.getText(self,"Manual image-plane point","Verified x,y pixels. Bottom centre does not prove ground contact.",text=suggestion)
+        if not ok:return
+        x,y=(float(v.strip()) for v in coord.split(","))
+        point=TrajectoryPointData(ctx.frame_index,ctx.scope.timestamp(ctx.frame_index),x,y,"manual")
+        reason,ok=QInputDialog.getText(self,"Confirm manual point","Observed evidence/reason (pixel point only)")
+        if not ok:return
+        self.window.workspace.require_current(ctx)
+        svc=TrajectoryPointEditService(self.window.db());snap=svc.read(*key,after_frame=ctx.frame_index-1,limit=1,include_deleted=True)
+        svc.add_point(*key,point=point,expected_track_revision=snap.track_revision,expected_trajectory_revision=snap.trajectory_revision,confirmed=True,reviewer_id=self.window.scope_panel.actor(),reason=reason)
+        self.window.tracks.changed(key[2]);self.preview(True)
+    def seek_point(self,tid,frame):
+        self.window.viewer.pause();self.window.viewer.seek(frame);self.window.tracks.pick(tid)
+    def recover(self,mode=None):
+        from src.services.trajectory_revision_service import TrajectoryRevisionService
+        self.window.viewer.pause();ctx,key=self.target();svc=TrajectoryRevisionService(self.window.db())
+        history=svc.history(*key)
+        if not history.entries:raise ValueError("No trajectory history")
+        latest=history.entries[-1]
+        if mode=="undo":target=history.trajectory_revision-1
+        elif mode=="redo":
+            if latest.operation!="recover":raise ValueError("Redo requires immediate prior recovery")
+            target=history.trajectory_revision-1
+        else:
+            labels=[f"{e.trajectory_revision} · {e.operation} · {e.reviewer_id} · {e.reason}" for e in history.entries if e.trajectory_revision<history.trajectory_revision]
+            if history.earliest_revision<history.trajectory_revision:labels.insert(0,f"{history.earliest_revision} · earliest")
+            if not labels:raise ValueError("No earlier trajectory revision")
+            label,ok=QInputDialog.getItem(self,"Trajectory history","Select earlier revision",labels,editable=False)
+            if not ok:return
+            target=int(label.split(" · ")[0])
+        plan=svc.preview(*key,target_revision=target)
+        reason,ok=QInputDialog.getText(self,"Confirm trajectory recovery",f"Restore revision {target}; {len(plan.changes)} point changes as new revision. Reason")
+        if not ok:return
+        self.window.workspace.require_current(ctx)
+        svc.recover(*key,target_revision=target,expected_track_revision=plan.track_revision,expected_trajectory_revision=plan.trajectory_revision,
+            confirmed=True,reviewer_id=self.window.scope_panel.actor(),reason=reason)
+        self.window.tracks.changed(key[2]);self.preview(True)
     def target(self):
         ctx=self.window.workspace.capture_context();record=self.window.tracks.selected()
         return ctx,(ctx.scope.project_id,ctx.scope.video_id,record.track.track_id)
@@ -40,13 +101,25 @@ class TrajectoryPanel(QWidget):
             expected_trajectory_revision=snapshot.trajectory_revision,confirmed=True,
             reviewer_id=self.window.scope_panel.actor(),reason="Researcher accepted observed centre")
         self.window.tracks.changed(key[2]);self.preview(True)
-    def change(self,op):
+    def batch(self):
+        self.window.viewer.pause();ctx,key=self.target()
+        text,ok=QInputDialog.getText(self,"Generate centres from reviewed boxes","First,last frame (existing points are preserved)",text=f"0,{ctx.frame_index}")
+        if not ok:return
+        first,last=(int(x.strip()) for x in text.split(","))
+        reason,ok=QInputDialog.getText(self,"Confirm range","Reason for deriving centres from observed boxes")
+        if not ok:return
+        self.window.workspace.require_current(ctx)
+        from src.services.geometry_review_service import store_observed_centres
+        count,skip=store_observed_centres(self.window.db(),ctx.scope,key[2],first,last,actor=self.window.scope_panel.actor(),reason=reason,confirmed=True)
+        self.window.tracks.changed(key[2]);self.info.setPlainText(f"Created {count}; preserved {skip} existing points. Image-plane pixels.")
+    def change(self,op,coordinates=None):
         self.window.viewer.pause();ctx,key=self.target()
         svc=TrajectoryPointEditService(self.window.db())
         snap=svc.read(*key,after_frame=ctx.frame_index-1,limit=1,include_deleted=True)
         if not snap.points or snap.points[0].data.frame_number!=ctx.frame_index:raise ValueError("No stored point at displayed frame")
         p=snap.points[0];kwargs={}
-        if op=="move":
+        if op=="move" and coordinates is not None:kwargs["coordinates"]=coordinates
+        elif op=="move":
             coord,ok=QInputDialog.getText(self,"Move centre","Original pixel x, y",text=f"{p.data.x},{p.data.y}")
             if not ok:return
             kwargs["coordinates"]=tuple(float(x.strip()) for x in coord.split(","))

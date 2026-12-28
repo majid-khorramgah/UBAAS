@@ -176,6 +176,10 @@ class AnnotationService:
             video.duration,
         )
 
+        from src.annotation.ethogram_extensions import validate_kind
+        try:validate_kind(category.event_kind,start_time,end_time)
+        except ValueError as exc:raise InvalidAnnotationError(str(exc)) from exc
+
         # 4. Validate confidence
         self._validate_confidence(confidence)
 

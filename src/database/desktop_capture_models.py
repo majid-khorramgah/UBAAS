@@ -12,6 +12,7 @@ class DesktopTrackCapture(Base):
     track_id:Mapped[int]=mapped_column(ForeignKey("tracks.id",ondelete="CASCADE"),primary_key=True)
     first_frame:Mapped[int]=mapped_column(BigInteger,nullable=False)
     last_observed_frame:Mapped[int]=mapped_column(BigInteger,nullable=False)
+    capture_revision:Mapped[int]=mapped_column(Integer,server_default="1",nullable=False)
     started_by:Mapped[str]=mapped_column(String(80),nullable=False)
     end_frame:Mapped[int|None]=mapped_column(BigInteger)
     end_reason:Mapped[str|None]=mapped_column(String(20))

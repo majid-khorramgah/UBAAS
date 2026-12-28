@@ -31,7 +31,12 @@ class ManualHistoryPanel(QWidget):
     def preview(self,*_):
         self.confirm.setChecked(False);self.reason.clear()
         source=next((r for r in self.rows if r.revision==self.picker.currentData()),None)
-        self.details.setPlainText(json.dumps({'history':[{'revision':r.revision,'action':r.action,'actor':r.actor,'reason':r.reason,'time':str(r.recorded_at)} for r in self.rows], 'differences':compare_states(self.rows[-1].after,source.after) if source else {}},ensure_ascii=False,indent=2,default=str))
+        lines=[f"Revision {r.revision} · {r.action} · {r.actor} · {r.recorded_at}\n  {r.reason}" for r in self.rows]
+        if source:
+            lines.append(f"\nCurrent → revision {source.revision} (historical comparison)")
+            for field,(before,after) in compare_states(self.rows[-1].after,source.after).items():
+                lines.append(f"{field.replace('_',' ').title()}: {before} → {after}")
+        self.details.setPlainText("\n".join(lines))
         for b in self.buttons:b.setEnabled(bool(source) and not self.busy)
     def submit(self,mode):
         if self.busy or self.target is None:return

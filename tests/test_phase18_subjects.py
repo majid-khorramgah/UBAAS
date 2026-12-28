@@ -15,6 +15,8 @@ def test_select_subject_from_existing_catalogue(qtbot,tmp_path):
     w=MainWindow(session_factory=SessionLocal,settings=QSettings(str(tmp_path/"prefs"),QSettings.IniFormat))
     qtbot.addWidget(w);c=w.workspace;c.select_project(p.id)
     c.complete_video(c.request_video(vid),VideoScope(p.id,vid,100,100,10,20));c.complete_frame(c.request_frame(0),0)
+    from src.services.subject_video_service import SubjectVideoService
+    SubjectVideoService(SessionLocal).link(p.id,vid,r.subject_id,actor="tester",reason="Observed identity",confirmed=True)
     w.subjects.reload();w.subjects.items.setCurrentRow(0);w.subjects.select()
     assert c.state.selection.subject_id==r.subject_id
     w.subjects.clear_selection()

@@ -28,7 +28,7 @@ class ProjectPanel(QWidget):
         self.projects.itemDoubleClicked.connect(lambda _:window.guarded(self.open_project))
         self.archived.toggled.connect(lambda _:window.guarded(self.reload))
         for commands in ((("Refresh",self.reload),("New",self.create),("Open",self.open_project)),
-                         (("Edit",self.edit),("Archive / Restore",self.toggle_archive))):
+                         (("Edit",self.edit),("Archive / Restore",self.toggle_archive),("Delete empty archived",self.delete_empty))):
             row=QHBoxLayout(); layout.addLayout(row)
             for label,handler in commands:
                 button=QPushButton(label); row.addWidget(button)
@@ -63,6 +63,10 @@ class ProjectPanel(QWidget):
     def edit(self):
         current=self.selected(); dialog=ProjectDialog(self,current)
         if dialog.exec(): self.service().update(current,**dialog.values()); self.reload()
+    def delete_empty(self):
+        from src.gui.features.catalogue_deletion import delete_empty
+        r=self.selected()
+        if delete_empty(self.window,"project",r.id,r.id):self.reload()
     def toggle_archive(self):
         current=self.selected()
         if QMessageBox.question(self,"Change project state","Restore this project?" if current.archived else "Archive this project and keep all data?")!=QMessageBox.Yes:return

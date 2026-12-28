@@ -1,0 +1,57 @@
+test_duplicate_and_invalid (test_phase18_21_1_pure.ExchangeTests.test_duplicate_and_invalid) ... ok
+test_empty_template (test_phase18_21_1_pure.ExchangeTests.test_empty_template) ... ok
+test_no_unknown_research_fields (test_phase18_21_1_pure.ExchangeTests.test_no_unknown_research_fields) ... ok
+test_roundtrip (test_phase18_21_1_pure.ExchangeTests.test_roundtrip) ... ok
+test_xlsx_formula_rejected (test_phase18_21_1_pure.ExchangeTests.test_xlsx_formula_rejected) ... ok
+test_clamp_end (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_end) ... ok
+test_clamp_move (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_move) ... ok
+test_clamp_start (test_phase18_21_1_pure.LiveTimelineTests.test_clamp_start) ... ok
+test_invalid_kind_change (test_phase18_21_1_pure.LiveTimelineTests.test_invalid_kind_change) ... ok
+test_invalid_span (test_phase18_21_1_pure.LiveTimelineTests.test_invalid_span) ... ok
+test_move_preserves_span_and_grab (test_phase18_21_1_pure.LiveTimelineTests.test_move_preserves_span_and_grab) ... ok
+test_nonfinite (test_phase18_21_1_pure.LiveTimelineTests.test_nonfinite) ... ok
+test_point_move (test_phase18_21_1_pure.LiveTimelineTests.test_point_move) ... ok
+test_resize_end (test_phase18_21_1_pure.LiveTimelineTests.test_resize_end) ... ok
+test_resize_start (test_phase18_21_1_pure.LiveTimelineTests.test_resize_start) ... ok
+test_cycle (test_phase18_21_2_pure.DefinitionTests.test_cycle) ... ok
+test_duplicate_shortcut (test_phase18_21_2_pure.DefinitionTests.test_duplicate_shortcut) ... ok
+test_missing_parent (test_phase18_21_2_pure.DefinitionTests.test_missing_parent) ... ok
+test_parent_first (test_phase18_21_2_pure.DefinitionTests.test_parent_first) ... ok
+test_rich_roundtrip (test_phase18_21_2_pure.DefinitionTests.test_rich_roundtrip) ... ok
+test_typed_fields (test_phase18_21_2_pure.DefinitionTests.test_typed_fields) ... ok
+test_wrong_kind (test_phase18_21_2_pure.DefinitionTests.test_wrong_kind) ... ok
+test_draft_identity_independent_of_timestamp (test_phase18_21_2_pure.DraftTests.test_draft_identity_independent_of_timestamp) ... ok
+test_participant_roundtrip (test_phase18_21_2_pure.DraftTests.test_participant_roundtrip) ... ok
+test_refuse_different_video (test_phase18_21_2_pure.DraftTests.test_refuse_different_video) ... ok
+test_refuse_equal_end (test_phase18_21_2_pure.DraftTests.test_refuse_equal_end) ... ok
+test_refuse_other_researcher (test_phase18_21_2_pure.DraftTests.test_refuse_other_researcher) ... ok
+test_refuse_stale_definition (test_phase18_21_2_pure.DraftTests.test_refuse_stale_definition) ... ok
+test_refuse_stale_subject (test_phase18_21_2_pure.DraftTests.test_refuse_stale_subject) ... ok
+test_roundtrip (test_phase18_21_2_pure.DraftTests.test_roundtrip) ... ok
+test_same_identity_later_frame (test_phase18_21_2_pure.DraftTests.test_same_identity_later_frame) ... ok
+test_track_roundtrip (test_phase18_21_2_pure.DraftTests.test_track_roundtrip) ... ok
+test_empty (test_phase18_21_2_pure.PresenceTests.test_empty) ... ok
+test_invalid_fps (test_phase18_21_2_pure.PresenceTests.test_invalid_fps) ... ok
+test_invalid_observation (test_phase18_21_2_pure.PresenceTests.test_invalid_observation) ... ok
+test_union_subject_frames_and_no_fill_gaps (test_phase18_21_2_pure.PresenceTests.test_union_subject_frames_and_no_fill_gaps) ... ok
+test_invalid_batch_refused (test_phase18_21_3_pure.BatchTests.test_invalid_batch_refused) ... ok
+test_move (test_phase18_21_3_pure.BatchTests.test_move) ... ok
+test_operational_requires_review (test_phase18_21_3_pure.BatchTests.test_operational_requires_review) ... ok
+test_resize_end (test_phase18_21_3_pure.BatchTests.test_resize_end) ... ok
+test_snap (test_phase18_21_3_pure.BatchTests.test_snap) ... ok
+test_gap_units (test_phase18_21_3_pure.EvidenceAndAppearanceTests.test_gap_units) ... ok
+test_gaps_preserved (test_phase18_21_3_pure.EvidenceAndAppearanceTests.test_gaps_preserved) ... ok
+test_overlay_strict (test_phase18_21_3_pure.EvidenceAndAppearanceTests.test_overlay_strict) ... ok
+test_subject_attrs (test_phase18_21_3_pure.EvidenceAndAppearanceTests.test_subject_attrs) ... ok
+test_distinct_keys (test_phase18_21_3_pure.LayoutTests.test_distinct_keys) ... ok
+test_invalid_layout (test_phase18_21_3_pure.LayoutTests.test_invalid_layout) ... ok
+test_reorder_hide_and_new_lane (test_phase18_21_3_pure.LayoutTests.test_reorder_hide_and_new_lane) ... ok
+test_roundtrip (test_phase18_21_3_pure.LayoutTests.test_roundtrip) ... ok
+test_distinct_domains (test_phase18_21_3_pure.RecoveryTests.test_distinct_domains) ... ok
+test_invalid_recovery (test_phase18_21_3_pure.RecoveryTests.test_invalid_recovery) ... ok
+test_topology_requires_revision_mapping (test_phase18_21_3_pure.RecoveryTests.test_topology_requires_revision_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.280s
+
+OK

@@ -77,6 +77,7 @@ class Video(Base, TimestampMixin):
     __tablename__ = "videos"
 
     __table_args__ = (
+        UniqueConstraint("id", "project_id", name="uq_video_id_project"),
         CheckConstraint(
             "duration IS NULL OR duration >= 0",
             name="ck_video_duration",
@@ -227,6 +228,8 @@ class Subject(Base, TimestampMixin):
 
     notes: Mapped[Optional[str]] = mapped_column(Text)
 
+    research_attributes: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"), nullable=False)
+
     is_active: Mapped[bool] = mapped_column(
         Boolean, server_default=text("true"), nullable=False,
     )
@@ -334,6 +337,9 @@ class BehaviourCategory(Base, TimestampMixin):
             "code",
             name="uq_behaviour_project_code",
         ),
+        ForeignKeyConstraint(["project_id","parent_code"],["behaviour_categories.project_id","behaviour_categories.code"],name="fk_behaviour_parent_code"),
+        CheckConstraint("event_kind IN ('any','point','state')",name="ck_behaviour_event_kind"),
+        CheckConstraint("parent_code IS NULL OR parent_code <> code",name="ck_behaviour_not_own_parent"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -370,6 +376,11 @@ class BehaviourCategory(Base, TimestampMixin):
     exclusive_group: Mapped[Optional[str]] = mapped_column(String(50))
     definition_version: Mapped[int] = mapped_column(Integer, server_default="1", nullable=False)
     operational_profile: Mapped[Optional[str]] = mapped_column(String(50))
+    parent_code: Mapped[Optional[str]] = mapped_column(String(50))
+    event_kind: Mapped[str] = mapped_column(String(10),server_default="any",nullable=False)
+    alternate_shortcuts: Mapped[list] = mapped_column(JSONB,server_default=text("'[]'::jsonb"),nullable=False)
+    custom_fields: Mapped[dict] = mapped_column(JSONB,server_default=text("'{}'::jsonb"),nullable=False)
+
 
     project: Mapped["Project"] = relationship(
         back_populates="behaviour_categories"
@@ -620,3 +631,15 @@ from src.database.behaviour_revision_models import BehaviourEventRevision
 
 # Explicit desktop capture metadata registered in Base.metadata.
 from src.database.desktop_capture_models import DesktopTrackCapture
+
+from src.database.subject_video_models import SubjectVideoMembership  # noqa: E402,F401
+
+from src.database.ethogram_history_models import EthogramDefinitionRevision  # noqa: E402,F401
+
+from src.database.catalogue_deletion_models import CatalogueDeletion  # noqa: E402,F401
+
+from src.database.duration_draft_models import DesktopDurationDraft  # noqa: E402,F401
+
+from src.database.capture_history_models import CaptureDecision  # noqa: E402,F401
+
+from src.database.subject_workspace_models import SubjectWorkspaceDecision  # noqa: E402,F401

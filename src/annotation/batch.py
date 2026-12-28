@@ -91,6 +91,10 @@ class EthogramRow:
     color: str
     shortcut: str | None
     is_active: bool
+    parent_code: str | None=None
+    event_kind: str="any"
+    alternate_shortcuts: tuple=()
+    custom_fields: dict | None=None
 
 
 @dataclass(frozen=True, slots=True)

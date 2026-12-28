@@ -2,12 +2,15 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QTreeWidget,QTreeWidgetItem,QPushButton,QLineEdit
 from sqlalchemy import select
+from src.services.subject_video_service import subject_membership
 from src.database.models import Subject,Track,BehaviouralEvent,BehaviourCategory,SpatialSegment
 
 def rows(factory,pid,vid):
     with factory() as s:
+        subject_q=select(Subject).where(Subject.project_id==pid,Subject.is_active.is_(True))
+        if vid is not None:subject_q=subject_q.where(subject_membership(vid,pid))
         groups={
-            "Subjects": tuple((str(x.id),x.subject_code) for x in s.scalars(select(Subject).where(Subject.project_id==pid,Subject.is_active.is_(True)).order_by(Subject.id).limit(1000))),
+            "Subjects": tuple((str(x.id),x.subject_code) for x in s.scalars(subject_q.order_by(Subject.id).limit(1000))),
             "Ethogram": tuple((str(x.id),x.name) for x in s.scalars(select(BehaviourCategory).where(BehaviourCategory.project_id==pid,BehaviourCategory.is_active.is_(True)).order_by(BehaviourCategory.id).limit(1000))),
         }
         if vid is not None:

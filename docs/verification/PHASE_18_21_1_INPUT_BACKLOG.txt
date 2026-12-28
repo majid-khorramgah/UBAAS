@@ -1,0 +1,182 @@
+﻿UBAAS — V2 DEVELOPMENT BACKLOG
+Baseline: Phase 18.21 review in progress / Phase 18.20 researcher feedback | 148 tracked requirements (including baseline-extension and consolidated references) | V2 enhancements OPEN / not implemented
+Target: after completion and acceptance of Phase 18.0–18.39.
+Phase references identify affected components, not mandatory implementation order.
+Revision note: Phase 18.20 baseline capabilities reported working by researcher; retain them rather than rebuild. FIX-110 and FIX-111 are consolidated/reference entries, not separate V2 implementation tasks. Baseline-extension entries require only missing enhancements. No independent source or Windows regression verification is claimed.
+
+A. Project, media and research scope
+FIX-001 | 18.4,18.37 | Permanent project deletion with dependency preview, confirmation and recovery policy.
+FIX-002 | 18.5,18.37 | Permanent video deletion; distinguish database record and physical media deletion.
+FIX-010 | 18.6,18.7,18.13,18.14 | Filter subjects by active video by default, including track assignment dialogs; clear invalid selections on scope change.
+FIX-011 | 18.13,18.14,18.25 | Explicit subject-video membership; allow deliberate reuse of identity across videos; retain optional all-project view.
+
+B. Workspace, shortcuts and visualization
+FIX-003 | 18.2,18.3,18.37 | Add/change/remove shortcuts, alternate bindings, conflict detection, reset and profile import/export.
+FIX-005 | 18.3,18.37 | Customizable toolbar, dock layout and workspace profiles.
+FIX-006 | 18.11,18.37 | Overlay color, font, thickness, opacity, history length and visibility settings.
+FIX-007 | 18.12,18.38 | Multiple independent/linked viewports, crop views, zoom and synchronized videos; measurement tools.
+FIX-021 | 18.14,18.11 | Clickable color swatch beside each track.
+FIX-022 | 18.14,18.37 | Color picker with palette, RGB/HEX and reset.
+FIX-023 | 18.14,18.37 | Persist track color across sessions; update box, label and path together.
+FIX-024 | 18.10,18.14,18.15 | Draw and edit drafts in active track color before saving.
+FIX-025 | 18.10,18.11,18.15 | Distinguish draft/prediction by dashed outline or label rather than fixed color.
+FIX-030 | 18.13,18.14 | Optional shared color for tracks of same subject; color is not identity.
+
+C. Subject and track lifecycle
+FIX-008 | 18.10,18.13,18.27 | Create subject directly from canvas bounding box.
+FIX-009 | 18.13,18.25,18.37 | Merge/split/delete subjects safely, preserve history; bulk edits and custom attributes.
+FIX-014 | 18.14 | Edit track code and metadata.
+FIX-015 | 18.14,18.37 | Controlled track deletion and restoration.
+FIX-016 | 18.14 | Reopen ended tracks with validation.
+FIX-017 | 18.14,18.25 | Interactive merge/split tracks with dependency checks.
+FIX-018 | 18.14,18.25 | Correct assigned subject after track creation.
+FIX-019 | 18.10,18.13,18.14 | Create subject and track together from canvas.
+FIX-020 | 18.14,18.16 | Correct start/end times and termination reason with consistency checks.
+FIX-031 | 18.13,18.14,18.25 | Display all tracks belonging to one subject.
+FIX-032 | 18.25,18.28 | Suggest returning subject identity via Re-ID; human confirmation/rejection and provenance.
+
+D. Navigation and timeline
+FIX-026 | 18.8,18.14,18.20 | Jump to selected track start/end and keyframes.
+FIX-027 | 18.14,18.20,18.37 | Double-click and configurable shortcuts for track navigation; single-click selection without unwanted seek.
+FIX-028 | 18.8,18.20 | Play and loop selected track range.
+FIX-029 | 18.20 | Zoom timeline to selected track range.
+FIX-042 | 18.15,18.20 | Display and manage keyframes on timeline.
+
+E. Interpolation and direct editing
+FIX-034 | 18.15 | Configurable maximum gap in frames/seconds or unlimited between valid keyframes; support 0/100/300 example; no extrapolation or silent bridging of uncertainty.
+FIX-035 | 18.15 | Select linear/nonlinear interpolation method with documented assumptions.
+FIX-036 | 18.15,18.28 | Accept, edit or reject proposed geometry directly; preserve provenance.
+FIX-037 | 18.15,18.28 | Batch review/acceptance with provenance and explicit confirmation.
+FIX-038 | 18.10,18.15 | Select and edit saved boxes directly on canvas.
+FIX-039 | 18.15,18.37 | Configurable keyframe tool shortcuts.
+FIX-041 | 18.14,18.15,18.16 | Controlled modification of first/last keyframes and dependent track boundaries.
+FIX-043 | 18.15,18.38 | Remove 1000-box read limitation via scoped nearest-neighbor queries/pagination.
+FIX-045 | 18.15 | Accept button below Preview in keyframe panel; save proposal without redrawing.
+FIX-046 | 18.15 | Reject button in keyframe panel; no geometry saved.
+FIX-047 | 18.10,18.15 | Floating accept/edit/reject controls beside proposed box; same commands as panel.
+FIX-048 | 18.15 | Move/resize proposed box directly before acceptance.
+FIX-049 | 18.15,18.20 | Accept & Next frame command.
+FIX-050 | 18.15 | Optional live preview on frame change/playback.
+FIX-051 | 18.15,18.28 | Batch interpolation across selected range; proposals remain unreviewed until accepted.
+FIX-052 | 18.15,18.37 | Configurable preview/accept/edit/reject/accept-next shortcuts with conflict checks.
+
+F. Revision, provenance and scientific analysis
+FIX-004 | 18.38 | Unified undo/redo across editing domains with transactional consistency.
+FIX-012 | 18.38 | Investigate intermittent revision ordering failure; establish cause and regression test, do not weaken assertions.
+FIX-013 | 18.11,18.28 | Distinguish reviewed and unreviewed overlays using actual review status.
+FIX-033 | 18.34 | Separate unique subject counts, track counts and observed presence duration; handle gaps and overlapping tracks.
+FIX-040 | 18.15,18.38 | Integrate box revisions into global undo/redo.
+FIX-044 | 18.15,18.21 | Show revision history, actor, time and reason for each correction.
+
+G. Trajectory and integrated geometry review
+FIX-053 | 18.16 | Batch generate trajectory points from valid boxes.
+FIX-054 | 18.16 | Display and directly edit trajectory points on canvas by dragging.
+FIX-055 | 18.16,18.17 | Choose box centre, bottom centre or manually verified ground contact point.
+FIX-056 | 18.16 | Display and edit multiple trajectories simultaneously.
+FIX-057 | 18.16 | Interactive entry/exit point management with distinct markers and evidence.
+FIX-058 | 18.11,18.16 | Configure trajectory visibility and line thickness.
+FIX-059 | 18.16,18.38 | Interactive trajectory undo/redo.
+FIX-060 | 18.15,18.16 | Synchronize paths with box corrections while preserving manual edits.
+FIX-061 | 18.16 | Display movement direction arrows.
+FIX-062 | 18.16,18.17 | Choose pixel or calibrated trajectory; metric output only with valid calibration.
+FIX-063 | 18.16 | Display stored trajectory points interactively on video.
+FIX-064 | 18.11,18.16 | Configure point color, size and visibility.
+FIX-065 | 18.16,18.20 | Click trajectory point to seek corresponding frame.
+FIX-066 | 18.15,18.16,18.24,18.28 | Automatically propose trajectory point alongside interpolated, tracked or AI-proposed box; support manual drawing too.
+FIX-067 | 18.15,18.16 | Accept and save box and point together in one action.
+FIX-068 | 18.16,18.28 | Floating joint accept/reject controls on canvas, synchronized with panel controls.
+FIX-069 | 18.16 | Independently accept, edit or reject box and point; validate dependencies.
+FIX-070 | 18.16 | Automatically update derived point when proposed box moves or resizes.
+FIX-071 | 18.16 | Protect manually corrected points; ask before overwriting.
+FIX-072 | 18.11,18.16 | Independent checkbox to show/hide trajectory lines without changing data.
+FIX-073 | 18.11,18.16 | Independent visibility controls for boxes, IDs, points, lines, entry/exit, predicted paths, direction arrows and selected track only.
+FIX-074 | 18.16 | Display full, past-to-playhead, recent or custom frame-range trajectory.
+FIX-075 | 18.15,18.16,18.28 | Batch review and accept paired boxes and points; accept both and next frame; preserve provenance.
+FIX-076 | 18.16,18.38 | Atomic paired box/point persistence and rollback on failure.
+FIX-077 | 18.16,18.37 | Configurable joint review shortcuts and shared panel, context-menu and canvas commands.
+
+H. Ethogram and behaviour management
+FIX-078 | 18.18 | Graphical colour picker with palette, RGB and HEX input, preview and validation.
+FIX-079 | 18.18 | Hierarchical behaviour categories and subcategories; prevent cycles and preserve stable identifiers.
+FIX-080 | 18.18 | Researcher-defined custom behaviour fields with types, validation and controlled schema changes.
+FIX-081 | 18.18 | Create, save, reuse and transfer versioned Ethogram templates between projects without transferring unrelated research records.
+FIX-082 | 18.18,18.36 | Bulk Ethogram import/export in Excel (.xlsx), CSV and JSON. Support 10, 50, 100 or more definitions in one operation; downloadable blank and example templates; column mapping; preview and row selection; validate codes, required fields, colours, shortcuts, hierarchy, custom fields, event types and exclusivity; report row-level errors; explicit skip/update/review conflict policies; preserve revision history; transactional import with rollback; export all or selected definitions; round-trip fidelity with documented format limitations. Never silently overwrite existing definitions or import unrelated observations.
+FIX-083 | 18.18 | Multi-select and bulk edit, archive, reactivate and controlled delete behaviours; preview affected records and confirm destructive actions.
+FIX-084 | 18.18 | Search, filter and sort by code, name, dimension, group, event type, shortcut and active status.
+FIX-085 | 18.18,18.19,18.20,18.34 | Support instantaneous Point Events and duration-based State Events with distinct annotation, timeline, validation and analysis semantics; preserve historical event definitions.
+FIX-086 | 18.18,18.37 | Multiple configurable shortcuts per behaviour; detect conflicts with other behaviours and global commands; support removal and reset.
+FIX-087 | 18.18,18.21 | Display scientific definition revision history, actor, timestamp, reason and before/after values; retain links to historical annotations.
+FIX-088 | 18.18 | Controlled permanent deletion of unreferenced behaviour definitions only; dependency preview, explicit confirmation and audit record; archive referenced definitions instead.
+
+I. Dynamic behaviour annotation and interactive timeline
+FIX-089 | 18.19 | Quick behaviour palette with dedicated buttons for each active definition.
+FIX-090 | 18.19 | One-click start/stop for duration events and one-click point events; explicit save/review policy.
+FIX-091 | 18.11,18.19 | Show active behaviour labels beside bounding boxes with independent visibility controls.
+FIX-092 | 18.10,18.19 | Select subject or track directly from a bounding box.
+FIX-093 | 18.19 | Retain selection during playback; validate identity and scope at each operation.
+FIX-094 | 18.19,18.37 | Execute configurable Ethogram shortcuts with conflict detection.
+FIX-095 | 18.19 | Annotate during playback using actual displayed frame timestamps.
+FIX-096 | 18.19,18.37 | Persist open drafts and recover after restart; distinguish drafts from reviewed data.
+FIX-097 | 18.19 | Stop all active behaviours with preview and confirmation where appropriate.
+FIX-098 | 18.14,18.19 | Suggest closing open behaviours on track exit; require researcher confirmation.
+FIX-099 | 18.19 | Bulk annotate selected participants with explicit identity and event semantics.
+FIX-100 | 18.19 | Display live start time and elapsed duration for active behaviours.
+FIX-101 | 18.19,18.21 | Retain existing event editing and revision support; extend with controlled delete/restore and dependency checks.
+FIX-102 | 18.19,18.20 | Undo/redo behaviour edits through unified revision history.
+FIX-103 | 18.18,18.19 | Create behaviour definitions directly from video annotation workspace.
+FIX-104 | 18.19 | Configurable quick annotation and full research form modes; preserve required evidence.
+FIX-105 | 18.8,18.19,18.20 | Readable timestamp formatting with configurable precision and frame number; retain full underlying precision.
+FIX-106 | 18.19,18.20 | Retain the existing annotation form and integrated multi-lane timeline; extend with immediate bidirectional updates through shared event services.
+FIX-107 | 18.10,18.13,18.14,18.19,18.20 | Automatically load relevant events and lanes when selecting canvas box, subject, track, participant group or event; scope to active project/video; clear stale selections.
+FIX-108 | 18.20 | Add Lane button for manual creation; automatically create one behaviour lane per selected identity when first event is added; reuse lane for repeated intervals.
+FIX-109 | 18.20 | Show concurrent behaviours in parallel lanes; support multiple subjects/tracks grouped in expandable sections and optional all/selected views.
+FIX-110 | 18.19,18.20 | Consolidated into FIX-123: direct creation of duration and point events on empty lanes; no duplicate implementation.
+FIX-111 | 18.20 | Existing baseline: mouse resize-start, resize-end and move with proposed outline and validation. Retain these operations; replace outline-only interaction with FIX-124 and FIX-130–132. No duplicate implementation.
+FIX-112 | 18.8,18.20 | Retain existing video/timeline playhead synchronization and click-to-seek; extend with frame-accurate live scrubbing during edits (FIX-130), identity highlighting and form synchronization.
+FIX-113 | 18.20 | Double-click to edit; context menu for edit, controlled delete, split and merge compatible events; preserve provenance and revision history.
+FIX-114 | 18.20 | Multi-select events and batch edit with preview; configurable shortcuts including delete and undo/redo.
+FIX-115 | 18.20 | Retain existing timeline zoom and scroll; extend with pan, fit range, frame snapping, precise frame/time editing and long-video support.
+FIX-116 | 18.20,18.37 | Reorder, hide, lock, collapse and customize lanes; persist workspace preferences; removing a display lane must not delete research events.
+FIX-117 | 18.19,18.20 | Retain existing timeline display; add immediate updates during recording, playback and form edits without manual reload. Distinguish drafts, pending, reviewed and predicted events by status labels or styling without replacing live edited bars with dashed ghost outlines.
+FIX-118 | 18.19,18.20,18.21 | Validate identity, track coverage, event type, temporal bounds, exclusive groups and concurrent edits; never silently overwrite or promote predictions to reviewed data.
+FIX-119 | 18.20,18.38 | Load timeline efficiently for large datasets using scoped queries, virtualization and incremental updates; no silent truncation.
+
+FIX-120 | 18.8,18.20 | Retain existing playback controls; ensure a complete toolbar directly below video: play/pause, stop, previous/next frame, seek, current frame/time, total duration, jump to start/end and optional loop. Verify existing controls before implementing only missing items.
+FIX-121 | 18.8,18.20 | Retain any existing playback speed controls; extend to 0.25x, 0.5x, 1x, 1.5x, 2x and custom speed where missing. Speed must not change source timestamps or annotation durations.
+FIX-122 | 18.19,18.20 | Add Lane opens behaviour selector and creates an empty lane for selected identity, using Ethogram colour; reuse existing lane; never invent a default event or duration.
+FIX-123 | 18.19,18.20 | Create a new solid Ethogram-coloured interval directly by pressing and dragging on an empty lane; the actual draft bar grows or shrinks live, not a separate dashed outline. Support reverse drag, frame snapping, cancellation, configurable confirmation and live video scrubbing (FIX-130); point events use single click.
+FIX-124 | 18.19,18.20 | Upgrade existing resize-start, resize-end and move: the selected coloured bar itself changes geometry continuously during dragging; no stationary original bar plus dashed-only proposal. Opposite edge stays fixed on resize; duration stays fixed on move. Update start/end/frame/duration live; retain repeated/concurrent intervals, validation, revisions and undo/redo.
+FIX-125 | 18.8,18.19,18.20 | Retain existing playback/playhead synchronization; extend with configurable pause-on-edit, auto-scroll, loop selected interval and frame-accurate seeking. Preserve selection and drafts during playback and speed changes; live editing scrubbing follows FIX-130.
+
+FIX-126 | 18.19,18.20 | Support manual time/frame entry, direct mouse-based timeline drawing and editing, panel-based Start/Stop/Save, and customizable keyboard shortcuts concurrently in the same workspace; keep all methods available without forcing a single workflow.
+FIX-127 | 18.19,18.20 | Bidirectionally synchronize manual fields, annotation panel, timeline intervals, video playhead and keyboard actions through the same event identity and shared state; reflect changes immediately without duplicate events.
+FIX-128 | 18.19,18.20 | Allow switching input methods mid-annotation without losing identity, start/end times, open drafts or unsaved edits; e.g. start from panel, stop with shortcut, resize with mouse, refine exact time manually.
+FIX-129 | 18.19,18.20,18.21 | Use a shared event data model, validation, transactional persistence and unified undo/redo history for all input methods; preserve provenance and review status; test mixed-method workflows and prevent duplicate records.
+
+FIX-130 | 18.8,18.19,18.20,18.38 | Live video scrubbing throughout mouse drag, not only on release: resize-start follows moving start, resize-end follows moving end, move follows the grabbed temporal offset within the interval (proposed default), and new interval drawing follows the moving endpoint. Update actual decoded frame, playhead and frame/time readouts together; support forward/backward motion, coalesce stale seek requests, keep UI responsive and ensure final displayed frame matches final target. Pause ordinary playback while scrubbing to avoid competing seeks.
+FIX-131 | 18.19,18.20,18.21 | Maintain a shared live edit draft during drag; on release retain the solid bar at its new position and synchronize all manual/panel fields. Commit once per completed accepted edit, with configurable confirmation and required review evidence; never write a revision for each mouse movement. Escape/cancel restores prior interval and playhead; invalid edits cannot persist. Preserve event identity, provenance, pending/review status and unified undo/redo.
+FIX-132 | 18.20,18.38,18.39 | Acceptance tests for solid-bar live start/end resize, whole-bar move with constant duration, new interval drawing, bidirectional frame scrubbing, synchronized panel fields, final frame accuracy, cancellation, invalid bounds, one revision per accepted gesture, and responsive native Windows operation on long videos. Preserve existing filters, zoom, scroll, selection and manual/panel workflows.
+
+J. Annotation review and quality control (proposed items; confirmation pending)
+FIX-133 | 18.20,18.21 | Direct approve/reject from timeline with required evidence and confirmation.
+FIX-134 | 18.21 | Batch review selected events with per-event validation and explicit confirmation.
+FIX-135 | 18.21 | Readable graphical revision history instead of raw JSON.
+FIX-136 | 18.20,18.21 | Compare two revisions visually on timeline and video.
+FIX-137 | 18.21,18.34 | Quality dashboard and counts of events awaiting review.
+FIX-138 | 18.20,18.21 | Navigate next/previous event requiring review.
+FIX-139 | 18.21,18.37 | Approve and advance via button or configurable shortcut.
+FIX-140 | 18.21 | Advanced validation error, warning and finding filters.
+FIX-141 | 18.21,18.39 | Integrated quality control across subjects, tracks, boxes, trajectories and behaviours.
+
+K. Track-aware live timeline editing (user confirmed)
+FIX-142 | 18.14,18.20 | Display actual selected track start/end boundaries in timeline, using authoritative frame/time values.
+FIX-143 | 18.20 | Shade regions outside selected track coverage; update when identity or scope changes; distinguish gaps from valid coverage.
+FIX-144 | 18.19,18.20,18.21 | Validate live resize-start, resize-end, move and new interval drawing against track coverage and video bounds; show validity immediately; apply same validation to manual and panel edits. Preserve FIX-118 and FIX-130–132.
+FIX-145 | 18.20,18.37 | Configurable boundary interaction: clamp moving edge or whole interval to valid limits, or allow red invalid draft with save disabled. Preserve opposite edge on resize and duration on move; never silently persist invalid intervals.
+FIX-146 | 18.19,18.20,18.21 | Show actionable domain errors with attempted interval, permitted track range and relevant frame/time values; avoid exposing sensitive internal details. Cover InvalidAnnotationError: Annotation interval outside selected track.
+FIX-147 | 18.14,18.15,18.20,18.21 | Offer controlled track extension from timeline only with verified pedestrian presence, valid geometry/coverage, explicit researcher confirmation and revision history; no automatic fabrication of observations or bypass of validation. Revalidate dependent annotations and preserve atomicity.
+FIX-148 | 18.14,18.20 | Display track coverage and dependent behaviour intervals in separate aligned lanes; synchronize selection, playhead and scope; support multiple tracks without confusing subject identity.
+
+Cross-cutting acceptance: 18.39 and V2 release gate. Preserve project/video isolation, audit history, prediction provenance, and database integrity. Test native Windows, full regression, migrations on isolated DB, backup/restore, and researcher workflows. New findings from subsequent phases must be appended with unique FIX IDs. Critical data integrity defects must be resolved before V1 release. This is a requirements backlog, not a claim of implementation or source verification.
+
+Git release plan: finish feature/phase18-redesign; preserve backup/phase18-legacy; inspect divergence from main; merge via reviewed PR or create explicit replacement-tree merge commit if needed (no force push); verify final tree; tag v1.0.0; publish GitHub Release; branch feature/ubaas-v2 from v1.0.0; implement grouped fixes with tests and commits; merge and tag v2.0.0 after acceptance.

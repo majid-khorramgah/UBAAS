@@ -52,7 +52,7 @@ class BatchAnnotationService:
 
 def _row(row):
     return EthogramRow(row.project_id,_choice(row),row.dimension,row.exclusive_group,
-                       row.color,row.shortcut,row.is_active)
+                       row.color,row.shortcut,row.is_active,row.parent_code,row.event_kind,tuple(row.alternate_shortcuts or []),row.custom_fields)
 
 
 class EditableEthogramService:

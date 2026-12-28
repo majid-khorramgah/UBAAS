@@ -1289,3 +1289,52 @@ See [verification](verification/PHASE_18_20.md).
 Connects annotation review, validation findings, reject/approve/reopen and revision history to the selected video through existing services. Historical restore and undo/redo append pending revisions. Unsaved duration drafts require confirmation at application close. Batch review and complete acceptance remain pending.
 
 See [verification](verification/PHASE_18_21.md).
+
+
+## Phase 18.21.1 — Research Workspace Upgrade
+Base archive: c636826399c55c3886c7389a4dc07ffafeb1e3df. This corrective candidate applies a substantial subset of the 148-entry researcher backlog before future GUI phases. The implementation and remaining scope are itemized in the verification CSV. The migration is additive. Only portable logic/export tests (15 passed) and syntax compilation were executed here. The database/Qt suite and actual researcher workflow must be verified on the user's isolated Windows environment. Do not treat this candidate as full Phase 18 or V2 completion.
+
+## Phase 18.21.2 — Cumulative corrective candidate
+
+Base is the Phase 18.21 archive, including the previous 18.21.1 candidate's source changes. Implemented the additional workflows described in `PHASE_18_21_2_RESEARCH_WORKSPACE.md`. The portable test suite passed 36 cases. Integration and operational validation are outstanding; see `verification/PHASE_18_21_2.md` and the updated 148-item matrix for open/partial work.
+
+## Phase 18.21.3 — Workspace correction and continuity review (integration candidate)
+
+Adds persistent timeline lane controls, observed-frame coverage, atomic batch
+timeline corrections, explicit cross-domain recovery, A/B revision comparison,
+observed track extension, audited subject attributes and conservative identity
+split/merge, anchored interpolation controls, overlay profiles, and a desktop
+review queue for existing continuity hypotheses. The original annotation and
+research validation services remain authoritative. New Alembic head:
+`18213a1e0001`. Portable acceptance: 52 cumulative cases passed. Windows
+PostgreSQL/Qt integration, full regression, native GUI and real-model checks
+remain pending. Not all backlog requirements are complete; see traceability.
+
+- [Workflow and limitations](PHASE_18_21_3_RESEARCH_WORKSPACE.md)
+- [Verification](verification/PHASE_18_21_3.md)
+- [148-item status matrix](verification/PHASE_18_21_3_FIX_MATRIX.csv)
+
+## Phase 18.21.4 — Cumulative corrective increment (candidate)
+
+Adds explicit spreadsheet header mapping, definition catalogue browse and
+multi-export, typed atomic subject field patches, conservative duration
+partition, same-scope timeline view retention, scoped active behaviour labels,
+quality filters/CSV, sequential review navigation, keyframe command registration,
+and persisted time display preferences. No migration. 65 portable tests passed;
+native integration and unresolved requirements remain gated.
+See [workflow](PHASE_18_21_4_RESEARCH_WORKSPACE.md),
+[verification](verification/PHASE_18_21_4.md) and
+[FIX-001–148 matrix](verification/PHASE_18_21_4_FIX_MATRIX.csv).
+
+## Phase 18.21.5 — Cumulative corrective increment (candidate)
+
+Phase 18.21.4 predecessor accepted by reported Windows regression (4469 passed,
+1 skipped, 67 subtests). Phase 18.21.5 implements additional keyboard,
+Ethogram exchange, timeline, selection and geometry workflow improvements.
+No database migration or model changes. 85 portable tests passed; new native
+acceptance remains pending.
+
+- [Workflow](PHASE_18_21_5_RESEARCH_WORKSPACE.md)
+- [Verification](verification/PHASE_18_21_5.md)
+- [148-item traceability](verification/PHASE_18_21_5_FIX_MATRIX.csv)
+- [Remaining register](verification/PHASE_18_21_5_REMAINING.csv)

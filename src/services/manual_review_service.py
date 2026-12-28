@@ -64,3 +64,18 @@ class ManualReviewService:
                 event.validation_status = 'pending'
                 # Existing journal contract: status-only correction, no definition refresh.
                 return self.revisions._record(event, 'correct', actor, reason, before)
+
+    def decide_many(self,requests):
+        """One video, distinct targets, explicit individual revisions; all or none."""
+        requests=tuple(requests)
+        if not requests or len(requests)>100 or not all(isinstance(r,ReviewRequest) for r in requests):
+            raise InvalidAnnotationError("Select 1–100 explicit review requests")
+        first=requests[0]
+        if len({r.target.event_id for r in requests})!=len(requests) or any(
+            (r.target.project_id,r.target.video_id,r.actor)!=(first.target.project_id,first.target.video_id,first.actor) for r in requests):
+            raise InvalidAnnotationError("Batch requires one scope/researcher and distinct events")
+        with self.session.begin_nested():
+            self.revisions._serialize(first.target.video_id)
+            for r in requests:self.inspect(r.target)
+            # Each approve rechecks against previous approvals in this same transaction.
+            return tuple(self.decide(r) for r in sorted(requests,key=lambda r:r.target.event_id))

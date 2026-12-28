@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 from src.gui.design_system import MODES, configure_application
 from src.gui.workspace import WorkspaceController, WorkingMode
 
-FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser", "src.gui.features.playback", "src.gui.features.overlays", "src.gui.features.inspector", "src.gui.features.subjects", "src.gui.features.tracks", "src.gui.features.keyframes", "src.gui.features.trajectories", "src.gui.features.regions", "src.gui.features.ethogram", "src.gui.features.annotations", "src.gui.features.timeline", "src.gui.features.review")
+FEATURES = ("src.gui.features.projects", "src.gui.features.media", "src.gui.features.scope", "src.gui.features.browser", "src.gui.features.playback", "src.gui.features.overlays", "src.gui.features.inspector", "src.gui.features.subjects", "src.gui.features.tracks", "src.gui.features.keyframes", "src.gui.features.trajectories", "src.gui.features.regions", "src.gui.features.ethogram", "src.gui.features.annotations", "src.gui.features.timeline", "src.gui.features.review", "src.gui.features.recovery", "src.gui.features.continuity_review", "src.gui.features.workspace_profiles", "src.gui.features.shortcuts")
 
 
 class MainWindow(QMainWindow):
@@ -26,7 +26,7 @@ class MainWindow(QMainWindow):
         self.settings = settings if settings is not None else QSettings("UBAAS", "ResearchWorkspace")
         self.workspace = WorkspaceController()
         self.session_factory = session_factory
-        self.docks = {}
+        self.docks = {};self.command_actions=[]
         self.setDockNestingEnabled(True)
         self.setDockOptions(QMainWindow.AnimatedDocks | QMainWindow.AllowNestedDocks | QMainWindow.AllowTabbedDocks)
         self.file_menu = self.menuBar().addMenu("&File")
@@ -59,6 +59,7 @@ class MainWindow(QMainWindow):
             importlib.import_module(module).install(self)
         self.default_state = self.saveState(18)
         self._restore_layout()
+        self.profiles.restore_toolbar()
 
     def db(self):
         if self.session_factory is None:
@@ -68,6 +69,8 @@ class MainWindow(QMainWindow):
 
     def add_action(self, menu, name, handler, shortcut=None, toolbar=False):
         action = QAction(name, self)
+        action.setObjectName(name)
+        self.command_actions.append(action)
         if shortcut:
             action.setShortcut(shortcut)
         action.triggered.connect(lambda checked=False: self.guarded(handler))
@@ -82,7 +85,10 @@ class MainWindow(QMainWindow):
         except Exception as err:
             self.statusBar().showMessage(f"Operation failed: {type(err).__name__}", 10000)
             # Avoid exposing connection URLs, secrets or SQL parameter dumps.
-            QMessageBox.warning(self, "UBAAS", f"Operation failed ({type(err).__name__}). Check configuration or current selection.")
+            from src.annotation.domain import BehaviourDomainError
+            from src.services.exceptions import InvalidAnnotationError
+            detail=str(err) if isinstance(err,(BehaviourDomainError,InvalidAnnotationError)) else f"Operation failed ({type(err).__name__}). Check configuration or current selection."
+            QMessageBox.warning(self, "UBAAS", detail)
             return None
 
     def add_panel(self, name, title, widget, area=Qt.RightDockWidgetArea):
@@ -138,7 +144,7 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self,event):
         if hasattr(self,"annotations") and self.annotations.drafts:
-            if QMessageBox.question(self,"Unsaved duration drafts","Close and discard unsaved duration drafts?") != QMessageBox.Yes:
+            if QMessageBox.question(self,"Unsaved duration drafts","Close workspace? Open duration drafts remain stored separately and can be recovered.") != QMessageBox.Yes:
                 event.ignore();return
         if hasattr(self,"viewer"): self.viewer.close_media()
         self.settings.setValue("geometry",self.saveGeometry())

@@ -55,6 +55,9 @@ class BehaviouralEventRepository:
         snapshot = {key: getattr(category, key) for key in (
             "code", "name", "definition", "dimension", "exclusive_group", "color",
             "shortcut", "is_active", "definition_version")}
+        for name,default in (("parent_code",None),("event_kind","any"),("alternate_shortcuts",[]),("custom_fields",{})):
+            value=getattr(category,name)
+            if value!=default:snapshot[name]=value
         if category.operational_profile is not None:
             snapshot["operational_profile"] = category.operational_profile
         return snapshot
@@ -85,6 +88,8 @@ class BehaviouralEventRepository:
         if is_multi_subject and (subject_id is not None or track_id is not None):
             raise BehaviourDomainError("Shared event cannot have a primary subject or track")
         snapshot = self._ethogram_snapshot(behaviour_category_id, project_id)
+        from src.annotation.ethogram_extensions import validate_kind
+        validate_kind((snapshot or {}).get("event_kind","any"),start_time,end_time)
         validate_operational_event((snapshot or {}).get("operational_profile"), operational_evidence,
                                    is_multi_subject=is_multi_subject, start_time=start_time, end_time=end_time)
         if operational_evidence is not None:
@@ -256,6 +261,8 @@ class BehaviouralEventRepository:
                                        is_multi_subject=False, start_time=fields.get("start_time", event.start_time),
                                        end_time=fields.get("end_time", event.end_time))
             event.ethogram_snapshot = snapshot
+        from src.annotation.ethogram_extensions import validate_kind
+        validate_kind((event.ethogram_snapshot or {}).get("event_kind","any"),fields.get("start_time",event.start_time),fields.get("end_time",event.end_time))
         for field, value in fields.items():
             setattr(event, field, value)
 

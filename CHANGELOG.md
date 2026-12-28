@@ -1051,3 +1051,65 @@ See [verification](docs/verification/PHASE_18_20.md).
 Connects annotation review, validation findings, reject/approve/reopen and revision history to the selected video through existing services. Historical restore and undo/redo append pending revisions. Unsaved duration drafts require confirmation at application close. Batch review and complete acceptance remain pending.
 
 See [verification](docs/verification/PHASE_18_21.md).
+
+
+## Phase 18.21.1 — Workspace corrections (candidate, verification pending)
+- Add explicit video membership and video-scoped GUI subjects; preserve global identity and recorded track/event relations.
+- Add geometry bracket queries, adjustable gap, smoothstep option, direct review, paired centre transaction, trajectory overlays and selected-track navigation/colour.
+- Add controlled empty archived catalogue deletion with an audit receipt; never remove physical media.
+- Add definition-only JSON/CSV/XLSX exchange, conflict preview, desktop definition edit history, command shortcut configuration and quick annotation palette.
+- Add solid-bar timeline drawing and editing, track interval guidance, live scrubbing and causal revision display ordering.
+- Add migration 18211a1e0001, pure tests, integration tests and a requirements/verification matrix. Full backlog and platform acceptance remain incomplete.
+
+## Phase 18.21.2 — Cumulative Research Workspace Corrections (candidate)
+
+- Added persistent duration drafts, rich Ethogram definitions and import/export metadata, capture decision history and controlled reopening.
+- Added selected geometry/annotation review batches, subject colour preference, trajectory recovery and point drag, timeline navigation and workspace profiles.
+- Added scoped quality reporting, portable tests and integration acceptance cases.
+- Added migration 18212a1e0001. Database/native GUI acceptance not yet performed; consult the updated 148-item matrix.
+
+## Phase 18.21.3 — Workspace correction and continuity review (integration candidate)
+
+Adds persistent timeline lane controls, observed-frame coverage, atomic batch
+timeline corrections, explicit cross-domain recovery, A/B revision comparison,
+observed track extension, audited subject attributes and conservative identity
+split/merge, anchored interpolation controls, overlay profiles, and a desktop
+review queue for existing continuity hypotheses. The original annotation and
+research validation services remain authoritative. New Alembic head:
+`18213a1e0001`. Portable acceptance: 52 cumulative cases passed. Windows
+PostgreSQL/Qt integration, full regression, native GUI and real-model checks
+remain pending. Not all backlog requirements are complete; see traceability.
+
+- [Workflow and limitations](docs/PHASE_18_21_3_RESEARCH_WORKSPACE.md)
+- [Verification](docs/verification/PHASE_18_21_3.md)
+- [148-item status matrix](docs/verification/PHASE_18_21_3_FIX_MATRIX.csv)
+
+## Phase 18.21.4 — Cumulative workspace correction candidate
+
+- Adds CSV/Excel column mapping, sortable/filterable Ethogram catalogue,
+  selected definition export and direct annotation-to-Ethogram navigation.
+- Adds typed subject fields and atomic bulk field patches.
+- Adds conservative audited duration partition, retains same-video timeline
+  selection and view, and includes subject/shared active behaviour labels.
+- Expands quality filtering/CSV, review navigation, configurable keyframe
+  commands and time display preferences.
+- No new migration; head remains `18213a1e0001`.
+- 65 portable tests passed. PostgreSQL/Qt and real desktop/model acceptance
+  pending for this revision. Remaining partial requirements are recorded.
+
+[Workflow](docs/PHASE_18_21_4_RESEARCH_WORKSPACE.md) ·
+[Verification](docs/verification/PHASE_18_21_4.md) ·
+[148-item matrix](docs/verification/PHASE_18_21_4_FIX_MATRIX.csv)
+
+### Phase 18.21.5 — Cumulative research workspace corrections (2026-12-28)
+
+- Add global shortcut chords, prefix detection, individual reset and validated profiles.
+- Add versioned definition-only templates, prospective import checks, bulk metadata
+  editing and field-level definition history.
+- Persist video-specific creation lanes; add explicit draft transfer to the full
+  form, exact nominal frame entry and shared time display.
+- Add conservative pending-duration merge with supersession lineage and
+  confirmed observed-capture-end draft closure.
+- Improve observed-frame navigation, coverage shading and point placement.
+- 85 portable tests passed; native PostgreSQL/Qt, real models and full regression
+  pending. No new migration. Unfinished items tracked separately.

@@ -1,5 +1,6 @@
 """Validated editable ethogram metadata; dimensions are not global exclusions."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from .ethogram_extensions import normalize_fields, normalize_shortcuts
 import re
 
 from .operational import operational_rule
@@ -22,6 +23,10 @@ class EthogramDefinition:
     shortcut: str | None = None
     is_active: bool = True
     operational_profile: str | None = None
+    parent_code: str | None = None
+    event_kind: str = "any"
+    alternate_shortcuts: list = field(default_factory=list)
+    custom_fields: dict = field(default_factory=dict)
 
     def __post_init__(self):
         token(self.code, 'code')
@@ -46,6 +51,12 @@ class EthogramDefinition:
                     or self.exclusive_group is not None):
                 raise ValueError("Operational profile requires its own code/dimension and no exclusive group")
             object.__setattr__(self, "operational_profile", rule.profile.value)
+        if self.parent_code is not None:
+            token(self.parent_code, "parent code")
+            if self.parent_code==self.code:raise ValueError("Behaviour cannot parent itself")
+        if self.event_kind not in ("any","point","state"):raise ValueError("Choose any, point or state")
+        object.__setattr__(self,"alternate_shortcuts",normalize_shortcuts(self.shortcut,self.alternate_shortcuts))
+        object.__setattr__(self,"custom_fields",normalize_fields(self.custom_fields))
         if type(self.is_active) is not bool:
             raise ValueError('is_active must be boolean')
 
