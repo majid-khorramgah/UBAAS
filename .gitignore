@@ -112,5 +112,3 @@ Thumbs.db
 *.pth.tar
 models/reid/*.pt2.json
 .venv-osnet-legacy/
-
-/UBAAS.code-workspace
