@@ -3,7 +3,7 @@ import cv2
 from PySide6.QtCore import Qt,QPointF,QRectF,Signal
 from PySide6.QtGui import QImage,QPixmap,QPainter,QPen,QColor
 from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsPixmapItem,QGraphicsRectItem
-from src.gui.box_draft import BoxDraft,normalized_box
+from src.gui.box_draft import BoxDraft,normalized_box,box_edit_mode,edit_box
 
 class VideoCanvas(QGraphicsView):
     view_changed=Signal()
@@ -27,6 +27,7 @@ class VideoCanvas(QGraphicsView):
         self.draft_item.setPen(pen);self.draft_item.setZValue(100)
         self.scene().addItem(self.draft_item);self.draft_item.hide()
         self.setMinimumSize(320,220)
+        self.setMouseTracking(True);self.viewport().setMouseTracking(True)
         self.setBackgroundBrush(Qt.black)
         self.setRenderHint(QPainter.SmoothPixmapTransform)
         self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
@@ -91,6 +92,7 @@ class VideoCanvas(QGraphicsView):
         self.point_edit_enabled=False;self.cancel_point_drag()
         self.draw_enabled=bool(enabled)
         self.setDragMode(QGraphicsView.NoDrag if enabled else QGraphicsView.ScrollHandDrag)
+        self.viewport().unsetCursor()
 
     def set_point_edit_mode(self):
         self.set_draw_mode(False);self.point_edit_enabled=True
@@ -142,35 +144,31 @@ class VideoCanvas(QGraphicsView):
         point=self.mapToScene(event.position().toPoint())
         if not self.sceneRect().contains(point):return
         self._start=point;self._initial=self.draft.xyxy if self.draft else None
-        self._edit_mode="draw"
-        if self._initial is not None:
-            x1,y1,x2,y2=self._initial
-            threshold=8/max(self.transform().m11(),.001)
-            for name,x,y in (("tl",x1,y1),("tr",x2,y1),("bl",x1,y2),("br",x2,y2)):
-                if abs(point.x()-x)<=threshold and abs(point.y()-y)<=threshold:
-                    self._edit_mode=name;break
-            else:
-                if x1<=point.x()<=x2 and y1<=point.y()<=y2:self._edit_mode="move"
+        threshold=8/max(abs(self.transform().m11()),.001)
+        self._edit_mode=box_edit_mode(self._initial,(point.x(),point.y()),threshold)
         event.accept()
 
     def _candidate(self,point):
-        if self._edit_mode=="draw":
-            return normalized_box((self._start.x(),self._start.y()),(point.x(),point.y()),self.original.width(),self.original.height())
-        x1,y1,x2,y2=self._initial
-        if self._edit_mode=="move":
-            dx=max(-x1,min(self.original.width()-x2,point.x()-self._start.x()))
-            dy=max(-y1,min(self.original.height()-y2,point.y()-self._start.y()))
-            return x1+dx,y1+dy,x2+dx,y2+dy
-        if self._edit_mode[0]=="t":y1=min(point.y(),y2-1)
-        else:y2=max(point.y(),y1+1)
-        if self._edit_mode[1]=="l":x1=min(point.x(),x2-1)
-        else:x2=max(point.x(),x1+1)
-        return normalized_box((x1,y1),(x2,y2),self.original.width(),self.original.height())
+        return edit_box(self._initial,self._edit_mode,(self._start.x(),self._start.y()),
+            (point.x(),point.y()),self.original.width(),self.original.height())
+
+    def _update_edit_cursor(self,event):
+        if not self.draw_enabled or self.original is None:
+            return
+        point=self.mapToScene(event.position().toPoint())
+        mode=box_edit_mode(self.draft.xyxy if self.draft else None,(point.x(),point.y()),
+            8/max(abs(self.transform().m11()),.001))
+        cursors={"move":Qt.SizeAllCursor,"l":Qt.SizeHorCursor,"r":Qt.SizeHorCursor,
+            "t":Qt.SizeVerCursor,"b":Qt.SizeVerCursor,"tl":Qt.SizeFDiagCursor,
+            "br":Qt.SizeFDiagCursor,"tr":Qt.SizeBDiagCursor,"bl":Qt.SizeBDiagCursor}
+        self.viewport().setCursor(cursors.get(mode,Qt.CrossCursor))
 
     def mouseMoveEvent(self,event):
         if self._point_drag:
             x,y=self.point_coordinates(event);self._point_preview.setRect(x-5,y-5,10,10);event.accept();return
-        if self._start is None:return super().mouseMoveEvent(event)
+        if self._start is None:
+            self._update_edit_cursor(event)
+            return super().mouseMoveEvent(event)
         try:
             coords=self._candidate(self.mapToScene(event.position().toPoint()))
             self._show_box(coords);self.draft_moving.emit(coords)

@@ -1352,3 +1352,14 @@ native PostgreSQL/Qt, real model and Windows regression remain outstanding.
 - [Verification](verification/PHASE_18_21_6.md)
 - [Twenty groups](verification/PHASE_18_21_6_GROUP_ASSESSMENT.md)
 - [FIX-001–148 matrix](verification/PHASE_18_21_6_FIX_MATRIX.csv)
+
+## 2026-12-28 — Phase 18.21.6 Hotfix 1
+
+The researcher reported 4512 tests passed, 1 skipped and 92 subtests
+passed for the prior Phase 18.21.6 candidate, plus 29 successful native
+timeline checks. Feedback requested compact timeline controls, movable
+proposal action toolbar/box and one-click geometry acceptance. This
+hotfix implements those changes with the previous data safeguards.
+Portable suite: 102 passed. New Qt/PostgreSQL tests and native acceptance
+remain to be run on the Windows workstation. See
+docs/verification/PHASE_18_21_6_HOTFIX_1.md.

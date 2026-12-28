@@ -1126,3 +1126,11 @@ remain pending. Not all backlog requirements are complete; see traceability.
   deletion, quality finding navigation and local OSNet evidence review.
 - 95 cumulative portable tests passed. Native and isolated database acceptance
   pending; remaining limits recorded in the 20-group and FIX matrices.
+
+### Phase 18.21.6 Hotfix 1
+
+- Compact wrapping timeline field, filter and action rows.
+- Movable geometry proposal controls, edge/corner resize and body drag.
+- Remove repetitive reason prompts from explicit geometry proposal
+  acceptance; preserve reviewer and factual reason in the audit journal.
+- No migration or model changes.

@@ -3563,3 +3563,12 @@ recorded.
 [Verification](docs/verification/PHASE_18_21_6.md) ·
 [20-group assessment](docs/verification/PHASE_18_21_6_GROUP_ASSESSMENT.md) ·
 [148-item matrix](docs/verification/PHASE_18_21_6_FIX_MATRIX.csv)
+
+### Phase 18.21.6 Hotfix 1 — Compact timeline and direct proposal review
+
+The timeline uses horizontal, wrapping control rows. Geometry proposals
+can be moved or resized directly, and their Accept/Edit/Reject toolbar can
+be independently dragged out of the way. Accept records factual audit
+metadata without a repetitive free-text prompt. Destructive and explicit
+revision safeguards remain intact. No schema or model changes.
+See [native acceptance](docs/verification/PHASE_18_21_6_HOTFIX_1.md).

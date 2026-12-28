@@ -5,7 +5,8 @@ from PySide6.QtWidgets import QWidget,QVBoxLayout,QPushButton,QLabel,QGraphicsRe
 from src.services.bounding_box_service import BoundingBoxService
 from src.services.revision_service import RevisionService
 from src.services.geometry_review_service import propose, accept, preview_batch, accept_batch
-from PySide6.QtWidgets import QCheckBox,QSpinBox,QComboBox,QInputDialog,QMenu,QScrollArea,QDoubleSpinBox,QFrame,QHBoxLayout
+from src.gui.proposal_controls import ProposalControls
+from PySide6.QtWidgets import QCheckBox,QSpinBox,QComboBox,QInputDialog,QMenu,QScrollArea,QDoubleSpinBox
 
 def interpolation(factory,scope,tid,frame,max_gap=20):
     p=propose(factory,scope,tid,frame,max_gap)
@@ -42,11 +43,9 @@ class KeyframePanel(QWidget):
         window.viewer.surface.draft_changed.connect(self.update_point)
         window.viewer.surface.draft_moving.connect(self.update_point)
         surface=window.viewer.surface
-        self.floating=QFrame(surface.viewport());self.floating.setFrameShape(QFrame.StyledPanel);self.floating.setAutoFillBackground(True)
-        tools=QHBoxLayout(self.floating);tools.setContentsMargins(3,3,3,3)
-        for label,handler in (("Accept",self.accept),("Edit",self.edit_proposal),("Reject",self.reject)):
-            b=QPushButton(label);tools.addWidget(b);b.clicked.connect(lambda _,f=handler:window.guarded(f))
-        self.floating.hide()
+        commands=[(label,lambda f=handler:window.guarded(f)) for label,handler in
+                  (("Accept",self.accept),("Edit",self.edit_proposal),("Reject",self.reject))]
+        self.floating=ProposalControls(surface.viewport(),commands,self.position_tools)
         surface.view_changed.connect(self.position_tools);surface.horizontalScrollBar().valueChanged.connect(self.position_tools);surface.verticalScrollBar().valueChanged.connect(self.position_tools)
     def max_gap(self,scope):
         from src.annotation.interpolation_gap import max_gap_frames
@@ -56,9 +55,7 @@ class KeyframePanel(QWidget):
         if self.proposal is None or surface.draft is None or not surface.draft_item.isVisible():self.floating.hide();return
         rect=surface.mapFromScene(surface.draft_item.rect()).boundingRect()
         if not surface.viewport().rect().intersects(rect):self.floating.hide();return
-        self.floating.adjustSize()
-        self.floating.move(max(0,min(rect.left(),surface.viewport().width()-self.floating.width())),max(0,min(rect.bottom()+5,surface.viewport().height()-self.floating.height())))
-        self.floating.show();self.floating.raise_()
+        self.floating.place(rect)
 
     def on_frame(self):
         self.clear()
@@ -140,8 +137,10 @@ class KeyframePanel(QWidget):
         proposal=self.proposal;ctx=draft.context;record=self.window.tracks.selected()
         if (ctx.scope,ctx.frame_index,record.track.track_id)!=(proposal.scope,proposal.frame,proposal.track_id):
             raise ValueError("Selection changed; preview again")
-        reason,ok=QInputDialog.getText(self,"Confirm observed geometry","Reason for accepting proposed box"+(" and centre" if self.pair.isChecked() else ""))
-        if not ok:return
+        # Clicking Accept is explicit confirmation; record factual action metadata
+        # instead of requiring a free-text reason on every reviewed frame.
+        reason=("Researcher accepted adjusted proposal" if tuple(draft.xyxy)!=tuple(proposal.coordinates)
+                else "Researcher accepted unchanged proposal")
         self.window.workspace.require_current(ctx)
         accept(self.window.db(),proposal,coordinates=draft.xyxy,with_point=self.pair.isChecked(),
             confirmed=True,actor=self.window.scope_panel.actor(),reason=reason)
@@ -156,11 +155,10 @@ class KeyframePanel(QWidget):
         if (draft.context.scope,draft.context.frame_index,self.window.tracks.selected().track.track_id)!=(proposal.scope,proposal.frame,proposal.track_id):
             raise ValueError("Selection changed")
         x1,y1,x2,y2=draft.xyxy
-        text,ok=QInputDialog.getText(self,"Verify point only","Confirm actual observed point x,y in source pixels (box will not be stored)",text=f"{(x1+x2)/2},{(y1+y2)/2}")
+        text,ok=QInputDialog.getText(self,"Verify point only","Verify actual observed point x,y in source pixels (box will not be stored). OK accepts the point; cancel if uncertain.",text=f"{(x1+x2)/2},{(y1+y2)/2}")
         if not ok:return
         x,y=(float(v.strip()) for v in text.split(","))
-        reason,ok=QInputDialog.getText(self,"Point review","Observed evidence/reason; do not approve an unobserved estimated point")
-        if not ok:return
+        reason="Researcher confirmed source-pixel point; box not stored"
         self.window.workspace.require_current(draft.context)
         accept_point_only(self.window.db(),proposal,(x,y),actor=self.window.scope_panel.actor(),reason=reason,confirmed=True)
         self.window.tracks.changed(proposal.track_id)
@@ -189,13 +187,12 @@ class KeyframePanel(QWidget):
                 self.window.viewer.surface.set_draft(p.coordinates[:2],p.coordinates[2:])
         table.cellDoubleClicked.connect(lambda row,col:self.window.guarded(lambda:inspect(row,col)))
         layout.addWidget(QLabel("Double-click proposal row to display its actual video frame and proposed box in the workspace."))
-        buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);layout.addWidget(buttons);buttons.accepted.connect(dialog.accept);buttons.rejected.connect(dialog.reject)
+        buttons=QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel);buttons.button(QDialogButtonBox.Ok).setText("Accept checked proposals");layout.addWidget(buttons);buttons.accepted.connect(dialog.accept);buttons.rejected.connect(dialog.reject)
         accepted=dialog.exec();self.window.viewer.surface.clear_draft()
         if not accepted:return
         frames=[p.frame for i,p in enumerate(batch.proposals) if table.item(i,0).checkState()==Qt.Checked]
         if not frames:return
-        reason,ok=QInputDialog.getText(self,"Confirm paired batch" if self.pair.isChecked() else "Confirm batch",f"Save {len(frames)} verified frames atomically. Research evidence/reason")
-        if not ok:return
+        reason=f"Researcher accepted {len(frames)} explicitly selected proposals in batch"
         if self.window.workspace.state.scope!=batch.scope or self.window.tracks.selected().track.track_id!=batch.track_id:raise ValueError("Scope changed")
         accept_batch(self.window.db(),batch,frames,with_point=self.pair.isChecked(),confirmed=True,actor=self.window.scope_panel.actor(),reason=reason)
         self.window.tracks.changed(batch.track_id);self.info.setText(f"Accepted {len(frames)} proposals atomically.")

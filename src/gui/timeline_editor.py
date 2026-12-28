@@ -6,8 +6,9 @@ from src.annotation.timeline_drafts import DraftLedger
 from src.annotation.lane_preferences import lane_key,LanePreference,decode_preferences,presentation_groups
 from src.annotation.timeline import TimelineRow
 from PySide6.QtGui import QPainter,QColor,QPen,QPolygonF
-from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QFormLayout,QLabel,QLineEdit,
+from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,
     QComboBox,QPushButton,QScrollArea,QSlider,QCheckBox,QMessageBox)
+from src.gui.compact_controls import CompactControls
 from src.annotation import (TimelineSnapshot,TimelineOperation,TimelineSegmentPolicy,
     TimelineEdit,ValidationStatus,EventKind,layout_rows,edited_interval)
 
@@ -329,22 +330,25 @@ class TimelineEditorPanel(QWidget):
         super().__init__(parent)
         self.snapshot=None;self.selected=None;self.busy=False;self._gesture=False;self._last_draft=None;self.lanes=[];self.new_pending=None;self.fixed_view=None;self.identity_filter=None;self.lane_preferences=()
         self.drafts=DraftLedger();self._scope_drafts={};self._field_pending=None;self._field_invalid=False;self._saved_ids=()
-        layout=QVBoxLayout(self)
-        controls=QHBoxLayout();layout.addLayout(controls)
+        layout=QVBoxLayout(self);layout.setContentsMargins(4,4,4,4);layout.setSpacing(4)
+        controls=CompactControls();layout.addLayout(controls)
         self.subject=QComboBox();self.category=QComboBox();self.status_filter=QComboBox()
         for label,widget in (("Subject",self.subject),("Behaviour",self.category),("Status",self.status_filter)):
-            controls.addWidget(QLabel(label));controls.addWidget(widget)
+            widget.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            widget.setMinimumContentsLength(8)
+            controls.add_field(label,widget,1)
         self.reload_button=QPushButton("Reload (keep drafts)");controls.addWidget(self.reload_button)
         self.add_lane=QPushButton("Add Lane");controls.addWidget(self.add_lane);self.add_lane.clicked.connect(self.add_lane_requested)
         self.remove_lane=QPushButton("Remove creation lanes");controls.addWidget(self.remove_lane);self.remove_lane.clicked.connect(self.clear_lanes)
         self.manage_lanes=QPushButton("Manage lanes");controls.addWidget(self.manage_lanes);self.manage_lanes.clicked.connect(self.edit_lane_layout)
         self.status_filter.addItem("All",None)
         for status in ValidationStatus:self.status_filter.addItem(status.value.title(),status.value)
-        zoom=QHBoxLayout();layout.addLayout(zoom)
+        zoom=CompactControls();layout.addLayout(zoom)
         self.zoom=QSlider(Qt.Orientation.Horizontal);self.zoom.setRange(1,20);self.zoom.setValue(1)
         self.pan=QSlider(Qt.Orientation.Horizontal);self.pan.setRange(0,1000)
-        zoom.addWidget(QLabel("Zoom"));zoom.addWidget(self.zoom)
-        zoom.addWidget(QLabel("Scroll"));zoom.addWidget(self.pan)
+        self.zoom.setMinimumWidth(100);self.pan.setMinimumWidth(100)
+        zoom.add_field("Zoom",self.zoom,1)
+        zoom.add_field("Scroll",self.pan,1)
         self.group_behaviours=QCheckBox("Behaviour lanes");zoom.addWidget(self.group_behaviours)
         self.group_behaviours.toggled.connect(self._render)
         self.clamp=QCheckBox("Clamp drag to coverage");zoom.addWidget(self.clamp)
@@ -354,11 +358,11 @@ class TimelineEditorPanel(QWidget):
         self.clamp.toggled.connect(lambda checked:setattr(self.canvas,"clamp",checked))
         self.cancel.clicked.connect(lambda:self.canvas.cancel_draft())
         self.canvas=TimelineCanvas()
-        scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.canvas);layout.addWidget(scroll,1)
+        scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.canvas);scroll.setMinimumHeight(120);layout.addWidget(scroll,1)
         pick=QHBoxLayout();layout.addLayout(pick)
-        pick.addWidget(QLabel("Event"));self.event_picker=QComboBox();pick.addWidget(self.event_picker,1)
+        pick.addWidget(QLabel("Event"));self.event_picker=QComboBox();self.event_picker.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon);self.event_picker.setMinimumContentsLength(16);pick.addWidget(self.event_picker,1)
         self.info=QLabel("Select an event. Drag the body to move; drag an edge to resize.");self.info.setWordWrap(True);layout.addWidget(self.info)
-        form=QFormLayout();layout.addLayout(form)
+        form=CompactControls();layout.addLayout(form)
         self.operation=QComboBox()
         for label,op in (("Move (new start)",TimelineOperation.MOVE),("Resize start",TimelineOperation.RESIZE_START),("Resize end",TimelineOperation.RESIZE_END)):
             self.operation.addItem(label,op.value)
@@ -367,15 +371,17 @@ class TimelineEditorPanel(QWidget):
         for label,policy in (("Keep existing segment",TimelineSegmentPolicy.KEEP),("Resolve automatically",TimelineSegmentPolicy.AUTOMATIC),("Unassigned",TimelineSegmentPolicy.UNASSIGNED)):
             self.segment.addItem(label,policy.value)
         self.actor=QLineEdit();self.reason=QLineEdit()
+        self.timestamp.setMaximumWidth(110);self.actor.setMinimumWidth(80);self.reason.setMinimumWidth(110)
+        for combo,length in ((self.operation,17),(self.segment,21)):
+            combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon);combo.setMinimumContentsLength(length)
         self.confirm=QCheckBox("Reconfirm recorded operational cues for every interval being applied")
         for label,widget in (("Operation",self.operation),("Target time (s)",self.timestamp),
             ("Segment",self.segment),("Researcher",self.actor),("Reason",self.reason)):
-            form.addRow(label,widget)
-        form.addRow(self.confirm)
-        actions=QHBoxLayout();layout.addLayout(actions)
-        self.preview=QLabel();self.preview.setWordWrap(True);actions.addWidget(self.preview,1)
+            form.add_field(label,widget,1 if widget is self.reason else 0)
+        self.preview=QLabel();self.preview.setWordWrap(True);layout.addWidget(self.preview)
+        actions=CompactControls();layout.addLayout(actions);actions.addWidget(self.confirm)
         self.apply=QPushButton("Apply selected");actions.addWidget(self.apply)
-        draft_actions=QHBoxLayout();layout.addLayout(draft_actions)
+        draft_actions=actions
         self.draft_count=QLabel("0 drafts");draft_actions.addWidget(self.draft_count)
         self.apply_all=QPushButton("Apply all");draft_actions.addWidget(self.apply_all);self.apply_all.clicked.connect(lambda:self._save_all())
         self.undo_draft=QPushButton("Undo draft");draft_actions.addWidget(self.undo_draft);self.undo_draft.clicked.connect(lambda:self._undo_redo(False))
