@@ -5,6 +5,17 @@ verification status; they do not imply a public release or scientific validation
 
 ## Unreleased
 
+### v0.3.1 — native desktop packaging preview (2026-12-29)
+
+- Add platform-native PyInstaller packaging, Windows Inno Setup, Linux DEB
+  and portable archive, Apple Silicon DMG, checksum manifests and draft-release CI.
+- Add graphical PostgreSQL connection and storage setup, explicit fresh-schema
+  initialization and compatibility checks. No new schema revision is required.
+- Preserve the Phase 18.21.6 Hotfix 2 source development entry point.
+- CPU-only inference runtime; model weights, server and research data excluded.
+- See docs/DESKTOP_RELEASE.md and docs/verification/DESKTOP_RELEASE_0_3_1.md
+  for verification, limitations, and native acceptance gates.
+
 ### Phase 6.2.2 — YOLO Detector Implementation (2026-12-20)
 
 - Add a lazy, optional Ultralytics-backed YOLO detector conforming to

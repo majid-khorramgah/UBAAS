@@ -100,7 +100,9 @@ class ContinuityReview:
         if not path:return
         digest,ok=QInputDialog.getText(self.w,"Trusted model digest","Expected SHA-256 from independently trusted export manifest")
         if not ok:return
-        device,ok=QInputDialog.getItem(self.w,"Model device","Export device",["cpu","cuda:0"],editable=False)
+        import sys
+        devices=["cpu"] if getattr(sys,"frozen",False) else ["cpu","cuda:0"]
+        device,ok=QInputDialog.getItem(self.w,"Model device","Export device",devices,editable=False)
         if not ok:return
         if QMessageBox.question(self.w,"Trust model","Only load an export you trust. Compare two crops locally, without automatic identity assignment?")!=QMessageBox.Yes:return
         config=OSNetConfig(Path(path),digest.strip(),Path(path).stem,device)
@@ -132,4 +134,10 @@ class ContinuityReview:
 def install(window):
     window.continuity_review=ContinuityReview(window)
     window.add_action(window.research_menu,"Review tracking continuity candidates",window.continuity_review.open)
-    window.add_action(window.ai_menu,"Compare observed boxes using local OSNet",window.continuity_review.appearance)
+    action=window.add_action(window.ai_menu,"Compare observed boxes using local OSNet",window.continuity_review.appearance)
+    import sys
+    if getattr(sys,"frozen",False):
+        from src.desktop_release.launcher import build_info
+        if build_info()["profile"]!="cpu":
+            action.setEnabled(False)
+            action.setToolTip("OSNet inference is unavailable in the manual-only desktop edition.")

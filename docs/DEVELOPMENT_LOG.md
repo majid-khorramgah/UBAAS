@@ -1374,3 +1374,13 @@ responsive controls and fit/manual video viewports address the request
 without altering research state. The portable cumulative suite (105 cases)
 and Qt5 compatibility smoke passed. PySide6 native and full regression are
 pending on the workstation. See verification/PHASE_18_21_6_HOTFIX_2.md.
+
+## 2026-12-29 — Native desktop packaging preview v0.3.1
+
+- Base: Phase 18.21.6 Hotfix 2, commit 83377a5.
+- Add native desktop builds without modifying research data models.
+- Separate GUI startup from source development and isolated test configuration.
+- Require explicit empty-schema confirmation, existing PostgreSQL server and
+  writable data directory. No production DB mutation performed during verification.
+- Tag-driven independent native builds and checksum-gated draft prerelease.
+- Acceptance and known limitations: docs/verification/DESKTOP_RELEASE_0_3_1.md.

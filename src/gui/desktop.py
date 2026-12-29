@@ -143,7 +143,8 @@ class MainWindow(QMainWindow):
         self.settings.setValue("theme",theme)
 
     def _about(self):
-        QMessageBox.information(self,"UBAAS","Urban Behaviour Analysis and Annotation System\nAI proposes; the researcher reviews and approves.")
+        from src.desktop_release.version import VERSION, DEVELOPMENT_PHASE
+        QMessageBox.information(self,"UBAAS",f"Urban Behaviour Analysis and Annotation System\nVersion {VERSION} — Development Preview\n{DEVELOPMENT_PHASE}\nAI proposes; the researcher reviews and approves.")
 
     def _restore_layout(self):
         if self.settings.contains("geometry"):

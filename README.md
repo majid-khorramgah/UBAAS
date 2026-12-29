@@ -5,6 +5,18 @@
 
 ---
 
+## Desktop release preview v0.3.1
+
+Native packaging for the Phase 18.21.6 Hotfix 2 workspace is available through
+the [Desktop release workflow](.github/workflows/desktop-release.yml).
+Targets: Windows x64 (setup/ZIP), Ubuntu 24.04 x64 (DEB/tar.gz), macOS
+Apple Silicon (DMG). See [Desktop installation and build guide](docs/DESKTOP_RELEASE.md).
+PostgreSQL and local data storage are configured graphically at startup.
+CPU-only OSNet comparison uses externally supplied trusted exports. All
+existing research and source-development workflows remain available.
+No real research data or model weights are bundled. This is an unsigned
+development preview, not a fully validated scientific or production release.
+
 ## 1. Overview
 
 UBAAS (Urban Behaviour Analysis and Annotation System) is an extensible, research-oriented desktop application designed to support the systematic analysis of pedestrian behaviour in urban public spaces.

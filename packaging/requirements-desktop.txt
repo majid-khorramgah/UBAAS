@@ -1,0 +1,17 @@
+# Native preview bundle; install CPU torch separately, as documented.
+PySide6==6.10.2
+opencv-python-headless==4.12.0.88
+numpy==2.2.6
+SQLAlchemy==2.0.59
+psycopg[binary]==3.3.11
+alembic==1.20.1
+python-dotenv==1.2.5
+scipy==1.18.1
+openpyxl==3.1.5
+pandas==2.3.3
+matplotlib==3.11.2
+pyqtgraph==0.14.0
+psutil==7.2.2
+packaging==26.4
+pyinstaller==6.22.3
+tzdata==2026.6

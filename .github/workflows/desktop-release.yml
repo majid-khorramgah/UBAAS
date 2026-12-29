@@ -1,0 +1,134 @@
+name: Desktop release (Windows, Linux, macOS)
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to build
+        required: true
+        default: v0.3.1
+      create_draft:
+        description: Create a GitHub draft prerelease after all builds pass
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: windows-x64
+          - os: ubuntu-24.04
+            target: linux-x64
+          - os: macos-14
+            target: macos-arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ format('refs/tags/{0}', github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name) }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source tag
+        shell: bash
+        run: |
+          python -c "from src.desktop_release.version import VERSION;import os;assert os.environ['TAG']=='v'+VERSION"
+          test "$(git rev-parse HEAD)" = "$(git rev-list -n1 "$TAG")"
+      - name: Linux runtime dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libegl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-xinerama0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0 libfontconfig1 libnss3 libglib2.0-0t64
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          python -m pip install -r packaging/requirements-desktop.txt
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            python -m pip install torch==2.6.0
+          else
+            python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          fi
+          python -m pip check
+          python -m unittest discover -s tests -p test_desktop_release_pure.py -v
+      - name: Windows native installer compiler
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (!(Test-Path $iscc)) { throw "Inno Setup missing" }
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: python packaging/build_desktop.py --output "$env:RUNNER_TEMP/ubaas-release" --iscc "$env:ISCC" --tag "$env:TAG"
+      - name: Build macOS
+        if: runner.os == 'macOS'
+        run: python packaging/build_desktop.py --output "$RUNNER_TEMP/ubaas-release" --tag "$TAG"
+      - name: Linux database and native build
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -d --name ubaas-release-test -e POSTGRES_DB=ubaas_test_release -e POSTGRES_USER=ubaas_test_release -e POSTGRES_PASSWORD=ci_ephemeral_only -p 127.0.0.1:55432:5432 postgres:16
+          trap 'docker stop ubaas-release-test || true' EXIT
+          for i in {1..60}; do
+            if docker exec ubaas-release-test pg_isready -U ubaas_test_release -d ubaas_test_release; then break; fi
+            sleep 2
+          done
+          docker exec ubaas-release-test pg_isready -U ubaas_test_release -d ubaas_test_release
+          export DATABASE_URL=postgresql+psycopg://unused@127.0.0.1:1/unused
+          export UBAAS_TEST_DATABASE_URL=postgresql+psycopg://ubaas_test_release:ci_ephemeral_only@127.0.0.1:55432/ubaas_test_release
+          export STORAGE_ROOT="$RUNNER_TEMP/ubaas-unused"
+          export UBAAS_TEST_STORAGE_ROOT="$RUNNER_TEMP/ubaas-test-data"
+          export UBAAS_TEST_MODE=1
+          python packaging/build_desktop.py --output "$RUNNER_TEMP/ubaas-release" --tag "$TAG" --database-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UBAAS-${{ matrix.target }}
+          path: ${{ runner.temp }}/ubaas-release/artifacts/*
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: diagnostics-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/ubaas-release/artifacts/*.json
+            ${{ runner.temp }}/ubaas-release/work/UBAAS/warn-UBAAS.txt
+          if-no-files-found: ignore
+  draft:
+    needs: build
+    if: github.event_name == 'push' || inputs.create_draft
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: UBAAS-*
+          merge-multiple: true
+          path: release-assets
+      - name: Create new draft only (never overwrite a release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-assets
+          for sums in *-SHA256SUMS.txt; do sha256sum -c "$sums"; done
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "A release already exists. Review it and attach verified assets manually; no overwrite."
+            exit 1
+          fi
+          gh release create "$TAG" --verify-tag --draft --prerelease --title "UBAAS $TAG — Desktop preview" --notes "Native desktop preview. Requires PostgreSQL and a research data directory. CPU-only; model weights are not bundled. Unsigned/not notarized. Review installation, checksums, third-party licensing and native acceptance before publishing." ./*

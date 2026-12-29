@@ -112,3 +112,6 @@ Thumbs.db
 *.pth.tar
 models/reid/*.pt2.json
 .venv-osnet-legacy/
+
+# Native release build artifacts (outside source recommended)
+/build-release/
