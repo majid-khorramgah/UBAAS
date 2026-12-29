@@ -24,17 +24,17 @@ jobs:
             target: windows-x64
           - os: ubuntu-24.04
             target: linux-x64
-          - os: macos-14
+          - os: macos-15
             target: macos-arm64
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ format('refs/tags/{0}', github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name) }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Validate source tag
@@ -91,13 +91,13 @@ jobs:
           export UBAAS_TEST_STORAGE_ROOT="$RUNNER_TEMP/ubaas-test-data"
           export UBAAS_TEST_MODE=1
           python packaging/build_desktop.py --output "$RUNNER_TEMP/ubaas-release" --tag "$TAG" --database-smoke
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: UBAAS-${{ matrix.target }}
           path: ${{ runner.temp }}/ubaas-release/artifacts/*
           compression-level: 0
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: diagnostics-${{ matrix.target }}
@@ -116,7 +116,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: UBAAS-*
           merge-multiple: true
